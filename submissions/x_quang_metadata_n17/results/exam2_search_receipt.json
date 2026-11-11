@@ -1,0 +1,288 @@
+{
+  "search_date": "2026-11-11",
+  "review_type": "Targeted project review, not an exhaustive systematic review",
+  "pubmed_batches": [
+    {
+      "searched_on": "2026-11-11",
+      "query": "((chest radiograph*[Title/Abstract] OR chest x-ray*[Title/Abstract]) AND (left ventricular[Title/Abstract] OR metadata[Title/Abstract]) AND (deep learning[Title/Abstract] OR multimodal[Title/Abstract])) AND (2021:2026[pdat])",
+      "request_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=100&term=((chest%20radiograph*%5BTitle%2FAbstract%5D%20OR%20chest%20x-ray*%5BTitle%2FAbstract%5D)%20AND%20(left%20ventricular%5BTitle%2FAbstract%5D%20OR%20metadata%5BTitle%2FAbstract%5D)%20AND%20(deep%20learning%5BTitle%2FAbstract%5D%20OR%20multimodal%5BTitle%2FAbstract%5D))%20AND%20(2021%3A2026%5Bpdat%5D)",
+      "reported_hits": 31,
+      "retained_pmids": [
+        "38503537",
+        "41007703",
+        "37422342",
+        "35007705"
+      ],
+      "title_screening": [
+        {
+          "pmid": "42927257",
+          "title": "CardioCLIP: sequential multimodal prediction of echocardiographic abnormalities and natriuretic peptide elevation from electrocardiogram and chest radiographs.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42905014",
+          "title": "Interpretable Deep Learning for Opportunistic Screening of Left Ventricular Dysfunction Screening Using Chest Radiographs.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42753041",
+          "title": "IgeaNet: a deep learning model for opportunistic osteoporosis screening from chest X-ray images.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42643135",
+          "title": "[Artificial intelligence in cardiovascular prevention: a strategic opportunity for risk prediction and early diagnosis].",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42428196",
+          "title": "A Pilot Study Protocol for AI-Assisted Interpretation of Chest X-rays for Pulmonary Abnormalities in Uganda.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42340188",
+          "title": "Impact of Exposure Parameters on Deep Learning Models in Chest Radiography and Implications for Deployment.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42173668",
+          "title": "Diagnostic Performance of Plasma Levels of sST2 (Soluble Suppression of Tumorigenicity 2) in the Evaluation of Hypervolemia in Hemodialysis Patients: A Comparative Analysis With Traditional and Alternative Biomarkers.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "42131554",
+          "title": "Creation of an Open-Access Lung POCUS Image Database for Deep Learning and Neural Network Applications.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "41982697",
+          "title": "Lightweight hybrid foundation model for lung cancer prognosis based on low-dose chest X-ray images.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "41957286",
+          "title": "Multimodal Learning with Privileged Report Supervision for Generalizable Tuberculosis Detection on Chest Radiographs.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "41828010",
+          "title": "Scalable Unimodal and Multimodal Deep Learning for Multi-Label Chest Disease Detection: A Comparative Analysis.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "41415638",
+          "title": "The Application of Foundation Models in Radiology: Bridging Images, Reports, and Beyond.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "41123640",
+          "title": "Deep learning models for radiography body-part classification and chest radiograph projection/orientation classification: a multi-institutional study.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "41007703",
+          "title": "Encoding of Demographic and Anatomical Information in Chest X-Ray-Based Severe Left Ventricular Hypertrophy Classifiers.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "40933514",
+          "title": "Cardiac magnetic resonance as the key to uncovering unusual disseminated histoplasmosis: a case report.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "40890593",
+          "title": "\"I had a knot in my heart\": unusual complication after implantation of a Swan-Ganz catheter.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "40846653",
+          "title": "Covid-19 diagnosis using privacy-preserving data monitoring: an explainable AI deep learning model with blockchain security.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "40040114",
+          "title": "Advancing Chest X-ray Diagnostics via Multi-Modal Neural Networks with Attention.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "39341871",
+          "title": "Multimodal masked siamese network improves chest X-ray representation learning.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "39136826",
+          "title": "A Deep-Learning-Enabled Electrocardiogram and Chest X-Ray for Detecting Pulmonary Arterial Hypertension.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "38545066",
+          "title": "Research and implementation of multi-disease diagnosis on chest X-ray based on vision transformer.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "38527415",
+          "title": "A deep learning solution to detect left ventricular structural abnormalities with chest X-rays: towards trustworthy AI in cardiology.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "38503537",
+          "title": "Deep learning to detect left ventricular structural abnormalities in chest X-rays.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "38296576",
+          "title": "Multimodality Risk Assessment of Patients with Ischemic Heart Disease Using Deep Learning Models Applied to Electrocardiograms and Chest X-rays.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "37422342",
+          "title": "Artificial intelligence-based model to classify cardiac functions from chest radiographs: a multi-institutional, retrospective model development and validation study.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "35007705",
+          "title": "Detection of Left Ventricular Systolic Dysfunction Using an Artificial Intelligence-Enabled Chest X-Ray.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "34640976",
+          "title": "Deep Mining Generation of Lung Cancer Malignancy Models from Chest X-ray Images.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "34229276",
+          "title": "Classification of cardioembolic stroke based on a deep neural network using chest radiographs.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "33972606",
+          "title": "Searching for pneumothorax in x-ray images using autoencoded deep features.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "33609716",
+          "title": "Deep Learning for Detection of Elevated Pulmonary Artery Wedge Pressure Using Standard Chest X-Ray.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "33459907",
+          "title": "Automated processing of social media content for radiologists: applied deep learning to radiological content on twitter during COVID-19 pandemic.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        }
+      ]
+    },
+    {
+      "searched_on": "2026-11-11",
+      "query": "(10.1093/eurheartj/ehad782[aid] OR 10.1038/s41746-020-00341-z[aid] OR 10.1371/journal.pmed.1002683[aid] OR 10.1038/s41591-021-01595-0[aid] OR 10.1038/s41591-018-0240-2[aid] OR 10.1038/s41591-021-01335-4[aid] OR 10.1186/s12916-019-1466-7[aid] OR 10.1136/bmj-2023-078378[aid] OR 10.1136/bmj-2024-082505[aid])",
+      "request_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=100&term=(10.1093%2Feurheartj%2Fehad782%5Baid%5D%20OR%2010.1038%2Fs41746-020-00341-z%5Baid%5D%20OR%2010.1371%2Fjournal.pmed.1002683%5Baid%5D%20OR%2010.1038%2Fs41591-021-01595-0%5Baid%5D%20OR%2010.1038%2Fs41591-018-0240-2%5Baid%5D%20OR%2010.1038%2Fs41591-021-01335-4%5Baid%5D%20OR%2010.1186%2Fs12916-019-1466-7%5Baid%5D%20OR%2010.1136%2Fbmj-2023-078378%5Baid%5D%20OR%2010.1136%2Fbmj-2024-082505%5Baid%5D)",
+      "reported_hits": 9,
+      "retained_pmids": [
+        "38503537",
+        "33083571",
+        "30399157",
+        "34893776",
+        "33958795",
+        "31842878",
+        "38626948",
+        "40127903"
+      ],
+      "title_screening": [
+        {
+          "pmid": "40127903",
+          "title": "PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "38626948",
+          "title": "TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "38503537",
+          "title": "Deep learning to detect left ventricular structural abnormalities in chest X-rays.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "34893776",
+          "title": "Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs in under-served patient populations.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "33958795",
+          "title": "Artificial intelligence-enabled electrocardiograms for identification of patients with low ejection fraction: a pragmatic, randomized clinical trial.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "33083571",
+          "title": "Fusion of medical imaging and electronic health records using deep learning: a systematic review and implementation guidelines.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "31842878",
+          "title": "Calibration: the Achilles heel of predictive analytics.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        },
+        {
+          "pmid": "30617318",
+          "title": "Screening for cardiac contractile dysfunction using an artificial intelligence-enabled electrocardiogram.",
+          "retained": false,
+          "reason": "Not retained in this targeted matrix; less direct relevance or redundant context"
+        },
+        {
+          "pmid": "30399157",
+          "title": "Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study.",
+          "retained": true,
+          "reason": "Direct matrix inclusion"
+        }
+      ]
+    }
+  ],
+  "direct_arxiv_records": [
+    {
+      "id": "2509.12287v1",
+      "url": "https://arxiv.org/abs/2509.12287v1",
+      "records_screened": 1,
+      "retained": true
+    }
+  ],
+  "unique_papers_retained": 12,
+  "deduplication": "4 + 8 - 1 shared PubMed record + 1 arXiv preprint = 12"
+}

@@ -9,6 +9,17 @@ paired chest X-ray examinations. Logistic regression combines their two
 probabilities. The target is the CheXchoNet composite label for severe left
 ventricular hypertrophy or a dilated left ventricle, not all cardiovascular disease.
 
+## Progress Test 2
+
+The English Exam 2 response is [report/kiem_tra_lan_2.md](report/kiem_tra_lan_2.md),
+prepared for branch `gd5-proposed-model`. It includes A1–D, a 12-paper review,
+the current aggregate results, a proposed timeline and a documented self-assessment.
+Related receipts are `results/exam2_*.json`; validate the document and arithmetic
+with `python src/verify_exam2.py`. This does not retrain or clinically validate a model.
+Members must review the content and agree future task ownership before submitting.
+Exam 2 is submitted through the fork and the SHA confirmation on issue #20,
+not through a new Pull Request. Do not publish patient-level files.
+
 ## Current results
 
 The current aggregate test export gives the following results. These are
