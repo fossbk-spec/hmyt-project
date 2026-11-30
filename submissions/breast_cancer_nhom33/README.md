@@ -3,7 +3,7 @@
 - **Đề tài:** Predicting Breast Cancer Outcomes 
 - **Nhóm:** 33
 - **Mô hình chính:** XGBoost, Gradient Boosting, Logistic Regression, 
-- **Kết quả nổi bật:** Tesst ROC-AUC = '0.8015', Test PR-AUC ='0.7103', Brief Score = '0.6481'
+- **Kết quả nổi bật:** Tesst ROC-AUC = '0.8015', Test PR-AUC ='0.7103', Brier Score = '0.6481'
 
 ## Cấu trúc thư mục
 
