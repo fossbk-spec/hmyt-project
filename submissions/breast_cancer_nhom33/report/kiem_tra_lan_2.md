@@ -2,8 +2,8 @@
 
 - Fork: 'https://github.com/imissh3r-tester/hmyt-project' · Nhánh: Breast_Cancer_N33
 - Thành viên (MSSV hoặc alias) và vai trò:
-  - Trần Hải Đăng (202414830 /Team Lead / Data & Preprocessing Engineer): Trích xuất dữ liệu SEER*Stat, xây dựng pipeline chống rò rỉ cấp bệnh nhân (`StratifiedGroupKFold`), xử lý mã quy ước SEER, tối ưu hóa bộ nhớ ma trận thưa và tự đánh giá FAIR / PROBAST+AI..
-  - Đặng Gia Khánh (202414846 / ML Modeling & Clinical Evaluation Engineer): Tổng quan tài liệu (Literature Review), phân tích Y học thực chứng (EBM Odds Ratio), huấn luyện LightGBM / Logistic Regression, hiệu chỉnh ngưỡng Youden's J và đánh giá Calibration.
+  - (202414830 /Team Lead / Data & Preprocessing Engineer): Trích xuất dữ liệu SEER*Stat, xây dựng pipeline chống rò rỉ cấp bệnh nhân (`StratifiedGroupKFold`), xử lý mã quy ước SEER, tối ưu hóa bộ nhớ ma trận thưa và tự đánh giá FAIR / PROBAST+AI..
+  - (202414846 / ML Modeling & Clinical Evaluation Engineer): Tổng quan tài liệu (Literature Review), phân tích Y học thực chứng (EBM Odds Ratio), huấn luyện LightGBM / Logistic Regression, hiệu chỉnh ngưỡng Youden's J và đánh giá Calibration.
 
 ## A. Literature Review và research gaps
 
