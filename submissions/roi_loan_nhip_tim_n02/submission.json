@@ -1,0 +1,12 @@
+{
+  "topic_slug": "roi_loan_nhip_tim",
+  "topic_id": "1.2",
+  "group_code": "n02",
+  "members": [
+    "20233789",
+    "20233778"
+  ],
+  "submitted_at": "2026-11-30",
+  "milestone": "m4",
+  "repo_link_optional": "https://github.com/jater522005-ops/ecg-arrhythmia-multilabel"
+}
