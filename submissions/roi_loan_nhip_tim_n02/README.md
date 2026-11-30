@@ -4,38 +4,34 @@ Dự án phân loại đa nhãn ECG 12 chuyển đạo từ bộ dữ liệu [PT
 
 Pipeline gồm khám phá dữ liệu, chuẩn hóa ECG theo từng bản ghi và từng chuyển đạo, kết hợp ECG với thông tin tuổi/giới tính, rồi huấn luyện, đánh giá và giải thích mô hình (XAI) trên năm nhóm chẩn đoán PTB-XL.
 
-## Cấu trúc project
+## Cấu trúc thư mục nộp bài
 
 ```text
-ecg-arrhythmia-multilabel/
-├── .github/
-│   └── agents/
-│       └── ptbxl-eda.agent.md       # Hướng dẫn agent hỗ trợ EDA PTB-XL
+submissions/roi_loan_nhip_tim_n02/
 ├── notebooks/
 │   ├── 1_eda.ipynb                          # Khám phá metadata và phân bố nhãn
 │   ├── 2_preprocessing.ipynb                # Tạo nhãn, kiểm tra split, chuẩn hóa ECG/clinical
-│   ├── 3_model_training_and_evaluation.ipynb # Dataset, model, train/validation/test và tối ưu ngưỡng
-│   └── 4_xai_and_results_visualization.ipynb # Trực quan hóa kết quả (ROC/PR, Confusion Matrix) và XAI (1D Grad-CAM, Lead Saliency)
+│   ├── 3_model_training_and_evaluation.ipynb # Dataset, model, train/validation/test, ablation và tối ưu ngưỡng
+│   └── 4_xai_and_results_visualization.ipynb # Trực quan hóa kết quả (ROC/PR, Calibration, Fairness) và XAI (1D Grad-CAM, Lead Occlusion)
+├── references/                              # 10 bài báo tham khảo PDF trích dẫn trong báo cáo
+├── report/
+│   ├── kiem_tra_lan_2.md                    # Báo cáo tổng hợp (M1–M4)
+│   └── references.bib                       # Danh mục trích dẫn BibTeX có DOI
+├── slides/
+│   └── roi_loan_nhip_tim_n02_slides.pdf     # Slide báo cáo của nhóm
 ├── src/
-│   ├── data.py                      # Dataset đa phương thức và kiểm tra leakage
-│   ├── engine.py                    # Vòng lặp train/evaluation và metrics
-│   └── models.py                    # InceptionTime + BiGRU classifier
-├── tests/
-│   └── test_training_components.py  # Unit tests cho data/model/training
-├── data/                            # Tự tải PTB-XL và sinh dữ liệu tiền xử lý (không commit)
-│   └── processed/
-├── models/
-│   └── checkpoints/                 # Checkpoint sinh khi train (không commit)
-├── figures/                         # Hình kết quả cục bộ (không commit)
-├── reports/                         # Báo cáo cục bộ (không commit)
-├── requirements.txt                 # Thư viện phân tích và tiền xử lý
-├── requirements-train.txt           # PyTorch và pytest
-├── .gitignore
-├── LICENSE
+│   ├── __init__.py
+│   ├── data.py                              # Dataset đa phương thức và kiểm tra leakage
+│   ├── engine.py                            # Vòng lặp train/evaluation và metrics
+│   ├── models.py                            # InceptionTime + BiGRU classifier và ResNet1D baseline
+│   └── test_training_components.py          # Unit tests cho data/model/training/ablation
+├── requirements.txt                         # Thư viện phân tích và tiền xử lý
+├── requirements-train.txt                   # PyTorch và pytest
+├── submission.json                          # Metadata nộp bài (topic_slug, group_code, members MSSV)
 └── README.md
 ```
 
-Các thư mục `data/`, `models/`, `figures/` và `reports/` được loại khỏi Git. Bộ dữ liệu ECG và checkpoint không được phân phối trong repository; người dùng cần tự tải dữ liệu theo điều khoản PTB-XL và tạo các artifact cần thiết.
+Các thư mục dữ liệu và artifact lớn (`data/`, `models/`, `figures/`, `runs/`) không được commit lên Git. Bộ dữ liệu ECG và checkpoint không được phân phối trong repository; người dùng cần tự tải dữ liệu theo điều khoản PTB-XL và tạo các artifact cần thiết.
 
 ## Mô hình và dữ liệu
 
@@ -111,10 +107,10 @@ Full training trong notebook yêu cầu CUDA; khi đã có sẵn checkpoint `mod
 
 ## Chạy tests
 
-Từ thư mục gốc dự án:
+Từ thư mục gốc bài nộp (`submissions/roi_loan_nhip_tim_n02/`):
 
 ```powershell
-python -m pytest tests -q
+python -m pytest src -q
 ```
 
 ## Giấy phép
