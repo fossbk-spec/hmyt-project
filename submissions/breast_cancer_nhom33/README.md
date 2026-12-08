@@ -11,7 +11,7 @@
 ## Cấu trúc thư mục
 
 - `report/` — báo cáo dạng Word 
-- `src/` — 'eda.ipynb', 'preprocessing.ipynb', 'Model_selection.ipynb'
+- `src/` — 'source.md' (đường link dẫn đến các file code được đề cập tại đây)
 
 ## Cách chạy lại (reproducibility)
 Dataset: Incidence - SEER Research Data, 17 Registries, Nov 2024 Sub (2000-2022)
