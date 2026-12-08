@@ -1,0 +1,11 @@
+# Môi trường PHÂN TÍCH (src/Code/01_metrics_per_seed.py, 02_stats_tests.py, 03_figures.py) - chạy CPU.
+# Mục tiêu: dùng `pip freeze` (hoặc pip_freeze_full.txt trong code_snapshot.zip, do src/Code/snapshot_env.py sinh ra)
+# trên máy đã chạy phân tích rồi thay các dòng dưới bằng phiên bản chính xác dạng `numpy==x.y.z`.
+# Báo cáo (Chương 3, Chương 5) ghi rõ: phiên bản thư viện lúc chạy CHƯA được ghi lại.
+python>=3.9
+numpy
+scipy
+scikit-learn
+pandas
+matplotlib
+# Môi trường HUẤN LUYỆN (Kaggle, GPU T4): torch, torchvision, timm - xem pip_freeze_full.txt của code_snapshot.zip.

@@ -1,6 +1,6 @@
 # Diabetic Retinopathy Risk Classification Using SLO and OCT Imaging: Controlled Reproduction, Fairness Evaluation on Harvard-FairVision, and OLIVES Auditing
 )
-- **Topic Slug:** `Classification_the_risk_of_diabetic_retinopathy_using_OCT_images`
+- **Topic Slug:** `classification_the_risk_of_diabetic_retinopathy_using_oct_images`
 - **Team Code:** `nhom14`
 - **Team Members (Student IDs):** `202414858`, `202414861`, `202414864`
 
@@ -61,7 +61,7 @@ All experiments use strictly de-identified, publicly available datasets. Raw ima
 | **3D OCT** — `r3d_18` From Scratch | 3 | $93.28 \pm 0.21$ | $86.29$ | $88.4$ | Without Kinetics-400 weights |
 | **3D OCT** — `r3d_18` Baseline (Kinetics-400) | 3 | $94.98 \pm 0.23$ | $87.61 \pm 0.77$ | $89.2$ | +2.76 AUC over reference paper |
 | **3D OCT** — `r3d_18` + FIS ($c = 0.5$) | 3 | $95.35 \pm 0.21$ | $89.62 \pm 0.56$ | **$91.0$** | Black AUC **+1.81** ($p < 0.05$) |
-| **Multimodal Fusion** — `3D Baseline + SLO Stacking` | 3 | $95.33 \pm 0.27$ | — | — | Consistent gain ($p_{\text{DeLong}} \le 0.002$) |
+| **Multimodal Fusion** — `3D Baseline + SLO Stacking` | 3 | $95.33 \pm 0.25$ | — | — | Consistent gain ($p_{\text{DeLong}} \le 0.002$) |
 | **Multimodal Fusion** — `3D FIS + SLO Stacking` | 3 | **$95.64 \pm 0.16$** | **$90.09$** | — | Best overall diagnostic AUC |
 
 *Calibration Note:* Post-hoc Platt scaling fitted on validation reduces test ECE by 56%–65% (from $0.050 \to 0.018$ for ImageNet SLO and $0.032 \to 0.014$ for MAE SLO).
@@ -82,9 +82,32 @@ All experiments use strictly de-identified, publicly available datasets. Raw ima
 
 ### Directory Layout
 ```text
-submissions/Classification_the_risk_of_diabetic_retinopathy_using_OCT_images_nhom14/
-├── submission.json          # Project metadata, topic slug, team code, and student IDs
-├── README.md                # Project documentation, methodology, and results summary
-├── report/                  # IEEE-format final technical report (PDF)
-├── slides/                  # Final defense presentation slides (PPTX)
-└── src/                     # Source code for preprocessing, training, evaluation, and auditing
+submissions/classification_the_risk_of_diabetic_retinopathy_using_oct_images_nhom14/
+├── submission.json          # topic_id 2.2, group_code nhom14, milestone m4, MSSV
+├── README.md
+├── requirements.txt         # môi trường phân tích (xem ghi chú về phiên bản trong file)
+├── report/
+│   ├── do_an_dr_slo_oct_nhom14.docx   # báo cáo đồ án đầy đủ
+│   ├── et4248e_n14.pdf                # bài báo định dạng IEEE
+│   ├── kiem_tra_lan_2.md              # biên bản kiểm tra lần 2 (kết quả validator + review_project)
+│   └── references.bib                 # 36 tài liệu theo danh mục của báo cáo
+├── slides/                  # slide bảo vệ (PPTX)
+├── results/                 # số liệu đối chiếu với báo cáo (xem results/README.md)
+└── src/Code/                # mã phân tích, vá và chạy lại SLO, ghi chú tái lập (src/Code/README.md)
+```
+
+### How to Run
+Phân tích thống kê (CPU) tính lại số liệu SLO từ các `results_*.zip` (đầu ra gốc, lưu trên Drive của nhóm):
+```bash
+pip install -r requirements.txt
+cd src/Code
+sh run_all.sh <thu_muc_chua_results_zip> out      # 01_metrics_per_seed.py + 02_stats_tests.py
+python 03_figures.py --results <thu_muc_chua_results_zip> --out out
+python 04_verify_results.py                        # đối chiếu TB ± SD trong results/ với từng seed
+```
+Huấn luyện SLO (Kaggle, GPU T4): xem `src/Code/README.md` (cell1–cell4, `apply_patches.py`, `run_slo.py`).
+
+### Known limitations of this repository
+- Mã nền huấn luyện `oct_dr_pipeline_v7/proj/*.py` (train.py, models.py, ...) và các cell chạy OCT 3D / FIS / OLIVES nằm trong dataset Kaggle và notebook của nhóm, **chưa được đưa vào repo này**; `src/Code/README.md` mục 2 mô tả cách lấy.
+- Phiên bản thư viện lúc chạy chưa được ghi lại (báo cáo, Chương 5); `requirements.txt` chưa cố định phiên bản.
+- Chưa có Grad-CAM; phân tích lỗi ở mức nhóm/ngưỡng, chưa ở mức từng ảnh (báo cáo, Mục 4.6.3 và Chương 5).
