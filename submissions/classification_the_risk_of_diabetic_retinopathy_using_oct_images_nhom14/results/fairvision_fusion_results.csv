@@ -1,0 +1,7 @@
+oct3d_config,seed,auc_3d_alone,w_selected_on_val,auc_weighted_avg,auc_stacking,delong_p_weighted,delong_p_stacking,source
+baseline,0,95.16,0.15,95.56,95.55,0.001,<0.001,Bang 4.15
+baseline,1,94.72,0.05,94.88,95.06,<0.001,0.002,Bang 4.15
+baseline,2,95.07,0.05,95.21,95.37,<0.001,0.001,Bang 4.15
+fis_c05,0,95.43,0.0,95.43,95.66,n/a,<0.001,Bang 4.15
+fis_c05,1,95.12,0.1,95.42,95.47,<0.001,<0.001,Bang 4.15
+fis_c05,2,95.51,0.05,95.64,95.78,<0.001,0.007,Bang 4.15

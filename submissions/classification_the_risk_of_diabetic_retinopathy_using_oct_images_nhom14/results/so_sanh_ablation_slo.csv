@@ -1,0 +1,9 @@
+﻿so_sanh_A_tru_B,n_seed,hieu_tb_diem,ci95_thap,ci95_cao,p_t,p_wilcoxon,p_holm,ket_luan,ban_ghi
+ImageNet 0.5 co TC - MAE co TC,5,-0.49,-1.92,0.94,0.4,0.44,1.0,Khong khac biet do duoc (ANOVA p = 0.14),"Bang 4.5, 4.7"
+ImageNet 0.5 khong TC - MAE co TC,5,-0.19,-1.24,0.86,0.64,0.63,1.0,Khong khac biet,Bang 4.5
+ImageNet 0.5 khong TC - ImageNet 0.5 co TC,5,0.3,-0.68,1.27,0.44,0.81,1.0,Tang cuong khong tac dong do duoc,"Bang 4.5, 4.7"
+MAE khong TC - MAE co TC,3,0.01,-0.16,0.17,0.91,,1.0,Tang cuong khong tac dong do duoc,"Bang 4.5, 4.7"
+ImageNet 0.5 co TC - ImageNet norm sai co TC,3,1.64,-2.24,5.52,0.21,,1.0,"Huong nhat quan, chua du y nghia",Bang 4.5
+ImageNet 0.5 khong TC - ImageNet norm sai khong TC,3,2.24,-0.66,5.15,0.08,,0.64,"Huong nhat quan, chua du y nghia",Bang 4.5
+"Chuan hoa dau vao (norm 0.5 - norm sai), gop",3,1.94,-0.77,4.65,0.09,,,6/6 cap duong; DeLong seed 2: Holm 0.0125 va 0.021,Bang 4.7
+Epoch (MAE seed 0): 50 epoch - 20 epoch,1,-0.07,,,,,,83.25 so voi 83.32; khong cai thien,Bang 4.7

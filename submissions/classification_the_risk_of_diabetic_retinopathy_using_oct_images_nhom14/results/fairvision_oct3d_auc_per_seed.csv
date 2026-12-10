@@ -1,0 +1,10 @@
+config,seed,test_auc_pct,source
+r3d18_kinetics_baseline,0,95.16,Bang 4.9
+r3d18_kinetics_baseline,1,94.72,Bang 4.9
+r3d18_kinetics_baseline,2,95.07,Bang 4.9
+r3d18_kinetics_fis_c05,0,95.43,Bang 4.9
+r3d18_kinetics_fis_c05,1,95.12,Bang 4.9
+r3d18_kinetics_fis_c05,2,95.51,Bang 4.9
+r3d18_scratch,0,93.51,Bang 4.9
+r3d18_scratch,1,93.1,Bang 4.9
+r3d18_scratch,2,93.24,Bang 4.9

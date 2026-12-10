@@ -1,0 +1,9 @@
+﻿chi_tieu,"r3d_18 (OCT 3D, 64x128x128, T4)",ViT-B/16 (SLO 224x224)
+So tham so,33.15 trieu (do),khoang 86 trieu (theo [14]; chua do lai)
+GFLOPs moi benh nhan,415.4 (do),chua do
+"Do tre fp32, batch 1 / batch 8 (ms/benh nhan)",118.7-127.4 / 121.3-137.8,chua do
+"Do tre fp16, batch 1 / batch 8 (ms/benh nhan)",30.0-32.7 / 27.6-30.4,chua do
+Chenh AUC fp16 so voi fp32 (seed 0),1.7e-5,chua do
+Dung luong checkpoint,khoang 133 MB,chua do
+Thoi gian huan luyen,95-105 phut/seed (5 epoch),"18.5 phut/seed (ImageNet), 21 phut/seed (MAE); 20 epoch"
+Thoi gian huan luyen biomarker,—,"khoang 10.3 phut/seed (ResNet-18, 8 epoch)"

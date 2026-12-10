@@ -1,0 +1,7 @@
+features,model,auc_overall,ci95_low,ci95_high,bacc_pct,auc_first_visit,auc_last_visit,source
+BCVA+CST,logistic,0.86,0.808,0.908,79.5,0.986,0.776,Bang 4.16
+BCVA+CST,MLP,0.847,0.794,0.897,76.6,0.963,0.752,Bang 4.16
+16_biomarker,logistic,0.779,0.728,0.829,71.4,0.806,0.762,Bang 4.16
+16_biomarker,MLP,0.743,0.689,0.792,67.2,0.769,0.715,Bang 4.16
+BCVA+CST+biomarker,logistic,0.893,0.853,0.935,82.2,0.981,0.832,Bang 4.16
+BCVA+CST+biomarker,MLP,0.834,0.787,0.878,76.9,0.947,0.74,Bang 4.16

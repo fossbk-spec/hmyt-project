@@ -1,0 +1,19 @@
+LINK TAI DU LIEU - Nhom 14, de tai 2.2
+
+1) Harvard-FairVision (tap con DR)
+   Ma nguon + huong dan tai: https://github.com/Harvard-Ophthalmology-AI-Lab/FairVision
+   Ma nguon nhom doi chieu: commit f16fa27 (16/09/2026) - bao cao, tai lieu [21]
+   Giay phep ghi trong README cua nhom: CC BY-NC-ND 4.0
+   Chia tap chinh thuc: 6.000 train / 1.000 validation / 3.000 test
+
+
+2) OLIVES
+   Ma nguon + huong dan tai: https://github.com/olivesgatech/OLIVES_Dataset
+   Bai gioi thieu: Prabhushankar va cong su, NeurIPS 2022, Datasets and Benchmarks (arXiv:2209.11195)
+
+
+3) Cache do nhom tu tao tren Kaggle (dung de chay nhanh SLO)
+   Ten dataset Kaggle (bao cao, Chuong 3 va src/Code/README.md): fairvision-dr-cache
+
+4) Dau ra goc cua cac lan chay (results_*.zip: cau hinh, du doan, log tung seed)
+   Link Google Drive cua nhom: https://drive.google.com/drive/folders/1ZgG7kbRO7hXLU06RzcMUa2F1UjN8mTGC?usp=drive_link

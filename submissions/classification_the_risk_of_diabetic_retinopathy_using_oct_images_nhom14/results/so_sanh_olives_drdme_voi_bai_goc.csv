@@ -1,0 +1,18 @@
+﻿nguon,giao_thuc,chi_so,ket_qua,so_thang_duoc,ban_ghi
+OLIVES [6] (bai goc),"B-scan lan dau va cuoi; chia theo mat, test 20 mat; ResNet-18 khong pretrain; muc B-scan",bAcc,70.15 ± 4.69,Moc,Bang 4.20
+OLIVES [6],MLP tren BCVA + CST,bAcc,75.49 ± 1.98,Moc,Bang 4.20
+OLIVES [6],MLP tren biomarker,bAcc,79.87 ± 3.03,Moc,Bang 4.20
+OLIVES [6],OCT + biomarker,bAcc,82.33 ± 3.59,Moc,Bang 4.20
+Nhom 14,5 fold theo benh nhan; ResNet-18 khong pretrain; muc volume; 1 seed,bAcc / AUC,67.7 / 79.0 (nam trong ±1 SD cua bai),Gan (khac muc va cach chia),"Bang 4.18, 4.20"
+Nhom 14,ResNet-18 pretrain ImageNet; tat ca lan kham; 5 seed; muc volume,bAcc,82.8 ± 1.7,"Khong (pretrain, theo benh nhan)",Bang 4.18
+Nhom 14,Nhu tren,AUC volume,90.55 ± 0.95 (gop 5 seed: 91.0 [86.0; 95.5]),Khong,Bang 4.18
+Nhom 14,Nhu tren,AUC B-scan,88.7 ± 0.8,Khong,Bang 4.18
+Nhom 14,"Nhu tren, chi lan kham dau",AUC volume,97.6 ± 1.0 (gop: 98.1 [94.9; 100]),Khong,Bang 4.18
+Nhom 14,"Nhu tren, chi lan kham cuoi",AUC volume,82.8 ± 1.2 (gop: 83.3 [74.4; 91.8]),Khong,Bang 4.18
+Nhom 14,MLP BCVA + CST; MLP 16 biomarker (5 fold theo benh nhan),bAcc,76.6; 67.2,Gan,"Bang 4.16, 4.20"
+Nhom 14,Logistic BCVA + CST (duong co so sieu du lieu),AUC [CI 95%],0.860 [0.808; 0.908]; lan dau 0.986; lan cuoi 0.776,—,Bang 4.16
+Nhom 14,Logistic BCVA + CST + biomarker,AUC [CI 95%],0.893 [0.853; 0.935],—,Bang 4.16
+MIRAGE [9],Theo benh nhan; B-scan trung tam; linear probe,AUROC,"Lan dau 98.8 (RETFound); lan cuoi 94.0 (RETFound), 80.2 (MIRAGE)",Khong,Bang 4.20
+VLFAT [8],"Volume, moi lan kham; theo benh nhan; 80/10/10",bAcc / AUROC,VLFAT 0.95/0.97; ViT/FAT 0.95/0.99; FE ViViT 0.93/0.98; ResNet-18 gop TB 0.72/0.83,Khong,Bang 4.20
+EyeMoSt+ [10],"8:1:1, khong noi chia theo benh nhan",Accuracy,0.93 den 1.00 (nghi ro ri),Khong,Bang 4.20
+Fowler va cs [7],Theo mat 76/20; moi lan kham; hai phac do dieu tri khac nhau,Accuracy,> 90% (muc B-scan),Khong,Bang 4.20
