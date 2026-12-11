@@ -22,3 +22,9 @@
 2. **Cài đặt thư viện cần thiết:**
    ```bash
    pip install -r requirements.txt
+   ```
+3. **Lệnh chạy lại kết quả:** Chạy lệnh sau trong terminal (tại thư mục chứa notebook) để thực thi toàn bộ mã nguồn với `RANDOM_STATE = 42` và tái lập toàn bộ bảng số liệu, biểu đồ:
+   ```bash
+   jupyter nbconvert --to notebook --execute --inplace Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb
+   ```
+   *(Hoặc mở trực tiếp tệp `Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb` trên Google Colab / Jupyter Notebook và chọn **Runtime → Run all**.)*
