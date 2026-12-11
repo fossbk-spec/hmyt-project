@@ -1,0 +1,4 @@
+Configuration,ROC_AUC,Diff_AUC_vs_Full,Balanced_Acc,Brier_Score,Diff_Brier_vs_Full
+Full LightGBM (Expanded + class_weight='balanced'),0.8072,0.0,0.7322,0.1822,0.0
+Ablation 1: Remove Expanded Lifestyle/Socioeconomic vars (Core only),0.8026,-0.0046,0.7281,0.1853,0.0031
+Ablation 2: Remove class_weight='balanced' (Unweighted),0.8073,0.0001,0.5302,0.0915,-0.0907
