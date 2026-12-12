@@ -49,6 +49,9 @@ The STEW dataset contains recordings from 48 subjects, with 96 EEG files in tota
 - Subjects were separated between training and testing sets in each fold.
 - Feature scaling was implemented inside the machine-learning Pipeline and fitted using training data only.
 - This evaluation protocol was designed to prevent subject-level data leakage.
+This study represents internal validation using the STEW dataset.
+The results should not be interpreted as evidence of clinical
+validity or generalization to real-world driving conditions.
 
 ## Model comparison
 
@@ -64,7 +67,10 @@ Results below are reported as mean ± standard deviation across the subject-inde
 
 ## Extended evaluation
 
-Additional evaluation metrics are available in `results/b1_results_with_ci.csv`.
+Additional evaluation metrics, including AUC, balanced accuracy,
+recall, precision, Brier score, calibration metrics, and bootstrap
+95% confidence intervals, are available in
+`results/b1_results_with_ci.csv`.
 
 For the proposed Logistic Regression model:
 
@@ -72,6 +78,7 @@ For the proposed Logistic Regression model:
 - AUC 95% CI: [0.850, 0.922].
 - Brier score: 0.1434.
 - Brier 95% CI: [0.115, 0.175].
+-  Calibration in the large: -0.2654.
 - Calibration slope: 0.5637.
 - Calibration slope 95% CI: [0.458, 0.702].
 
