@@ -1,6 +1,6 @@
 # Progress Test 2 — n20 — eeg_mental_workload
 
-- Fork: https://github.com/Anhthoa110206/hmyt-project · Branch: gd5-proposed-model
+- Fork: https://github.com/Anhthoa110206/hmyt-project · Branch: EEG_Mental_Workload_N20 (renamed from gd5-proposed-model on 2026-12-08)
 - Members (student ID or alias) and roles:
   - 202414870 — team leader: pipeline, experiments, PROBAST+AI, FAIR, TRIPOD+AI
   - 202414866 — literature search, literature matrix, citation check
