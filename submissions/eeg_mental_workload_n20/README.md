@@ -57,6 +57,8 @@ validity or generalization to real-world driving conditions.
 
 Results below are reported as mean ± standard deviation across the subject-independent evaluation folds.
 
+Note on the two sources of numbers: this table (`results/pipeline/10_model_comparison.csv`) averages the metric over the 8 subject-level folds, so it differs slightly from the headline figures in `results/b1_results_with_ci.csv`, which are computed once on the pooled out-of-fold predictions with cluster-bootstrap 95% CIs (e.g. Logistic Regression balanced accuracy 0.803 fold mean vs 0.8013 pooled; precision (High) 0.787 vs 0.778). The report uses `results/b1_results_with_ci.csv` as its single source for the main results table.
+
 | Model | Balanced Accuracy | Recall (High) | Precision (High) | Macro-F1 |
 |---|---:|---:|---:|---:|
 | Dummy (most frequent) | 0.500 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.341 ± 0.007 |
@@ -144,9 +146,9 @@ Note: The model comparison table reports fold-level mean ± standard deviation, 
    https://ieee-dataport.org/open-access/stew-simultaneous-task-eeg-workload-dataset  
    DOI: 10.21227/44r8-ya50.
 
-2. Install Python 3.10 or later and the required packages:
+2. Install Python 3.10 or later and the pinned packages:
 
-   `numpy scipy pandas scikit-learn matplotlib`
+   `pip install -r requirements.txt`
 
 3. Run the main pipeline:
 
