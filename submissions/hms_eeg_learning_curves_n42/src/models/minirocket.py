@@ -9,7 +9,8 @@ TRAINING windows, so nothing is fitted on validation or test windows.
 The transform is a PyTorch reimplementation of aeon's MiniRocket (aeon 1.6.0, BSD-3-Clause,
 aeon/transformations/collection/convolution_based/_minirocket.py), written so it runs on the GPU
 and needs no extra package on Kaggle. With the same parameters it gives the same features as
-aeon (checked by tests/test_minirocket.py).
+aeon (checked by tests/test_minirocket.py). aeon's BSD-3-Clause copyright notice and disclaimer are
+reproduced in the LICENSE file of the submission folder.
 
 The head is a multinomial logistic regression trained on the vote shares (soft cross-entropy, the
 same objective as the other models), with L2 strength 1/C chosen on the high-quality validation

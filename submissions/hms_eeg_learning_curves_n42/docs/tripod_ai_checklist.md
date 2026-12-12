@@ -42,7 +42,7 @@ Status: **R** reported, **P** partly reported, **N** not reported, **NA** not ap
 | 12a | Use and partitioning of the data | R | III-C | 10 patient folds, validation fold, nested training subsets |
 | 12b | Handling of predictors | R | III-B | Median/IQR standardisation, clipping, log and relative power |
 | 12c | Model type, building, tuning, internal validation | R | III-D, Table I | Tuning budget declared per model; choices on validation patients only |
-| 12d | Heterogeneity across clusters | R | IV-C, Fig. 4 | Patients as clusters in the bootstrap; per-fold KL |
+| 12d | Heterogeneity across clusters | R | IV-C, Fig. 5 | Patients as clusters in the bootstrap; per-fold KL |
 | 12e | Performance measures | R | III-C, III-E | KL, Brier, AUC, PR-AUC, F1, sensitivity, specificity, calibration curves, calibration-in-the-large and slope, 95% CI over patients. No clinical-utility analysis |
 | 12f | Model updating | NA | - | None |
 | 12g | How predictions are computed | R | Data and Code Availability | `src/run.py` and `src/models/` |

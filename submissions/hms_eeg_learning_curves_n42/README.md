@@ -44,7 +44,9 @@ committed results (Kaggle runs of 17–19 November).
 ## Folder
 
 - `report/`: final paper (`N42_final_paper.pdf`, `.docx`), Lab 1 report, literature matrix (`.md`, `.xlsx`),
-  `references.bib`, Milestone 2 report, progress test 2 (`kiem_tra_lan_2.md`)
+  `references.bib`, Milestone 2 report, progress test 2 (`kiem_tra_lan_2.md`); `figures/fig_pipeline.py` draws the
+  paper's pipeline diagram (Fig. 1); Fig. 2 is `figures/lab1_figure_1.png` (Lab 1); Figs. 3–9 come from
+  `results/final_cv/analysis/report_figures.py`
 - `src/`: data preparation and split, scoring, metrics, explainability, run scripts, models, curve notebook, tests,
   analysis scripts (`src/README.md`)
 - `results/`: `final_cv/` (the final results: 560 runs over 10 folds, tables, figures and the scripts behind every number
@@ -54,6 +56,8 @@ committed results (Kaggle runs of 17–19 November).
 - `docs/reproducibility_checklist.md`: the course checklist, filled in; `docs/ai_disclosure_log.md`: how AI tools were used
 - `docs/datasheet.md`, `docs/tripod_ai_checklist.md`, `docs/probast_ai_self_appraisal.md`: data, reporting and risk of
   bias, as asked by the course appendix on FAIR, TRIPOD+AI and PROBAST+AI (section "FAIR, TRIPOD+AI, PROBAST+AI" below)
+- `LICENSE`: MIT for the code of this folder; `src/models/minirocket.py` is a port of aeon's MiniRocket and also
+  carries aeon's BSD-3-Clause notice (reproduced in the same file). The HMS data are not covered (see Data).
 
 ## Data
 
@@ -113,7 +117,7 @@ The quick checklist of the course appendix (section 7), with where each item is 
 | Outcome, label, T0, variables at T0 | Done | `docs/tripod_ai_checklist.md` (top) |
 | Split by patient; preprocessing fitted on training data only | Done, with an `assert` on disjoint patients | `src/hms_data.py`; paper III-B, III-C |
 | Logistic regression baseline | Done (band power, MiniRocket features, both) | paper III-D, Tables II-III |
-| AUC, calibration curve, calibration-in-the-large, slope, Brier, 95% CI | Done | paper III-E, IV-D, Fig. 5; `results/final_cv/analysis/m4_common.csv` |
+| AUC, calibration curve, calibration-in-the-large, slope, Brier, 95% CI | Done | paper III-E, IV-D, Fig. 6; `results/final_cv/analysis/m4_common.csv` |
 | Sample size and applicability | Training size is the studied variable; 1,053 test patients; PROBAST+AI: high risk of bias from the data (one centre, selected segments), low for the analysis | `docs/probast_ai_self_appraisal.md` |
 
 The paper also compares its results with published ones (Section V-A, Table IV: SPaRCNet, VIPEEGNet, the
