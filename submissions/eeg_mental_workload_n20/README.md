@@ -122,9 +122,9 @@ Self-reported workload scores were available for 45 subjects.
 
 ![Result 1](results/ketqua.png)
 
-![Result 2](results/ketqua1.png)
+![Result 2](results/ketqua2.png)
 
-![Result 3](results/ketqua2.png)
+![Result 3](results/ketqua3.png)
 Note: The model comparison table reports fold-level mean ± standard deviation, while the extended evaluation file contains additional aggregate metrics and confidence intervals. These metrics should be interpreted according to their respective evaluation procedures.
 
 ## Folder structure
