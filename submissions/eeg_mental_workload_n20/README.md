@@ -82,6 +82,13 @@ For the proposed Logistic Regression model:
 - Calibration slope: 0.5637.
 - Calibration slope 95% CI: [0.458, 0.702].
 
+## Visualization of Results
+
+![Result 1](results/ketqua.png)
+
+![Result 2](results/ketqua1.png)
+
+![Result 3](results/ketqua2.png)
 Note: The model comparison table reports fold-level mean ± standard deviation, while the extended evaluation file contains additional aggregate metrics and confidence intervals. These metrics should be interpreted according to their respective evaluation procedures.
 
 ## Ablation study
