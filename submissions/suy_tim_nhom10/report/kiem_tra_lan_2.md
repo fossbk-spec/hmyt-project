@@ -83,11 +83,13 @@ Tính áp dụng cho bài toán của nhóm em: Khá cao vì cùng dự báo tá
 |Baseline 1 (Mốc 2) — Logistic Regression|Validation; patient-level split; n=14.010 admissions, 5.745 patients; prevalence≈25.0%|ROC-AUC=0.6586; 95% CI: chưa tính cho baseline|PR-AUC=0.4063; tại threshold 0.50: Sens=0.0991, Spec=0.9762, Precision=0.5812, F1=0.1693; best F1 tại threshold 0.21: Sens=0.6957, Spec=0.5167, F1=0.4424|`03_train_baseline.py`; kết quả Validation|
 |Mô hình đề xuất (Mốc 3) — Tuned XGBoost|Final Test; patient-level holdout; n=14.011 admissions, 5.727 patients; prevalence=24.99%; threshold=0.30 khóa từ Validation|ROC-AUC=0.6633 \[0.6492–0.6772]; PR-AUC=0.4143 \[0.3831–0.4459]|Sens=0.6519 \[0.6282–0.6746]; Spec=0.5707 \[0.5569–0.5852]; Precision=0.3360; NPV=0.8311; F1=0.4435; Accuracy=0.5910; Brier=0.1791; calibration slope=1.0102; intercept=-0.3749|`07_tune_xgboost.py`, `09_final_test_xgboost.py`, `10_evaluate_ci_calibration.py`; `xgboost_final_test_metrics_95ci.csv`|
 
-### B2. Ablation (Mốc 3)
+# B2. Ablation (Mốc 3)
 
 |Cấu hình (bỏ / đổi thành phần nào)|Metric chính|Chênh lệch so với mô hình đầy đủ|Nguồn|
 |-|-|-|-|
-|Chưa thực hiện — nhóm em hiện mới thực hiện model comparison<br />LR/RF/XGBoost/LightGBM, chưa có ablation study trên cùng mô hình.|chưa có|chưa có |Chưa có|
+|Mô hình đầy đủ (Full features — tuned XGBoost, giữ nguyên patient-level split và preprocessing, không retune hyperparameters)|ROC-AUC = 0,6580; PR-AUC = 0,4070|Mốc tham chiếu (0,0000)|`ablation_results_full.csv`, `ablation_results_compact.csv`, Báo cáo Mục V.F|
+|Loại bỏ nhóm đặc trưng tiền sử nhập viện (`prior_admissions`, `prior_admissions_30d/90d/1y`, `prior_hf_admissions`...)|ROC-AUC = 0,6239; PR-AUC = 0,3440|ROC-AUC giảm **-0,0341**; PR-AUC giảm **-0,0630** (suy giảm mạnh nhất)|`ablation_results_full.csv`, `ablation_results_compact.csv`, Báo cáo Mục V.F|
+|Loại bỏ lần lượt các nhóm đặc trưng khác (nhân khẩu học, thông tin nhập viện, bệnh đồng mắc, thuốc, thủ thuật, xét nghiệm)|Chi tiết từng nhóm trong file CSV kết quả|Mức suy giảm nhỏ hơn nhóm tiền sử nhập viện|`ablation_results_full.csv`, `ablation_results_compact.csv`|
 
 ### B3. Đối chiếu với y văn
 
@@ -110,18 +112,19 @@ Kết luận đối chiếu: mô hình của nhóm em nằm trong vùng hiệu n
 |SHAP global/local|20233815 + 20233749 — đồng thực hiện|M3 tuần 10|08/11/2026|Xong — `11_shap_final_xgboost.py`|
 |Fairness + error analysis|20233815 + 20233749 — đồng thực hiện|M3 tuần 10|08/11/2026|Xong — `12_fairness_analysis.py`, `13_error_analysis.py`|
 |Decision Curve Analysis|20233815 + 20233749 — đồng thực hiện|M3 tuần 10|08/11/2026|Xong — `14_decision_curve_analysis.py`; Net Benefit tại 0.30 = 0.02496|
+|Ablation Study trên tuned XGBoost|20233815 + 20233749 — đồng thực hiện|M3 tuần 10|08/11/2026|Xong — `ablation_results_full.csv`, `ablation_results_compact.csv`, Báo cáo Mục V.F|
 |Hoàn thiện FAIR: data dictionary, checksum, datasheet|20233815 + 20233749 — đồng thực hiện|M4 tuần 12|22/11/2026 — dự kiến theo lịch làm việc của nhóm|Xong — `data_dictionary.csv`, `datasheet.md`, SHA-256 của `hf_model_dataset_final.csv.gz` đã được tạo và lưu đầy đủ trong `checksums.txt`.|
 |Điền checklist TRIPOD+AI chính thức|20233815 + 20233749 — đồng thực hiện|M4 tuần 12|22/11/2026 — dự kiến theo lịch làm việc của nhóm|Xong — `TRIPOD_AI_checklist.xlsx`, 52/52 tiểu mục đã được điền trạng thái|
 |Audit PROBAST+AI cuối|20233815 + 20233749 — đồng thực hiện|M4 tuần 12|22/11/2026 — dự kiến|Xong — đã hoàn thiện 4 miền PROBAST+AI và dẫn chứng theo file/dòng code|
-|Hoàn thiện báo cáo, slide, README và tái lập repo|20233815 + 20233749 — đồng thực hiện|M4 tuần 12|22/11/2026 — dự kiến|Đang — báo cáo đã cập nhật kết quả cuối; slide đang bổ sung Results/XAI/DCA|
-|Nộp final + trình bày|20233815 + 20233749 — đồng thực hiện|Final tuần 15|13/12/2026 — dự kiến theo lịch làm việc của nhóm|Chưa — chờ hoàn thiện repo và slide cuối|
+|Hoàn thiện báo cáo, slide, README và tái lập repo|20233815 + 20233749 — đồng thực hiện|M4 tuần 12|07/12/2026|Xong — slide đã commit ngày 03/12 và 07/12 (cập nhật gỡ họ tên & chuẩn hóa tên file `Nhóm 10_20233749_20233815.pdf`); báo cáo `.docx` IEEE và `references.bib` đã hoàn thiện.|
+|Nộp final + trình bày|20233815 + 20233749 — đồng thực hiện|Final tuần 15|14/12/2026|Đang — mở PR sạch từ nhánh `submit/suy_tim-nhom10` (tách từ `gd5-proposed-model`), đã đóng PR #15.|
 
 ### B5. Rủi ro đang vướng / câu hỏi cho GV
 
-* Mô hình hiện mới được kiểm định nội bộ trên MIMIC-IV, chưa có external/temporal validation.
-* Hiệu năng dự báo ở mức trung bình (ROC-AUC = 0.6633; Precision = 33.60%).
-* Phân tích fairness cho thấy nhóm ≥85 tuổi có Sensitivity thấp hơn (55.43%), cần được lưu ý khi diễn giải kết quả.
-* Câu hỏi cho GV: Ablation study có bắt buộc ở Mốc 3 khi nhóm đã thực hiện so sánh LR/RF/XGBoost/LightGBM, tuning, SHAP, fairness, error analysis và DCA hay không?
+- Mô hình hiện mới được kiểm định nội bộ trên MIMIC-IV, chưa có external/temporal validation.
+- Hiệu năng dự báo ở mức trung bình (ROC-AUC = 0.6633; Precision = 33.60%).
+- Phân tích fairness cho thấy nhóm ≥85 tuổi có Sensitivity thấp hơn (55.43%), cần được lưu ý khi diễn giải kết quả.
+- Về Ablation study (Mốc 3): **Đã hoàn thành** — nhóm đã bổ sung đầy đủ thực nghiệm cắt bỏ nhóm đặc trưng trên cùng mô hình tuned XGBoost, xuất kết quả ra `ablation_results_full.csv` / `ablation_results_compact.csv` và cập nhật vào báo cáo cùng README.
 
 ### C. Tự đánh giá dự án theo Phụ lục FAIR, TRIPOD+AI, PROBAST+AI
 ### C1. FAIR — dữ liệu
