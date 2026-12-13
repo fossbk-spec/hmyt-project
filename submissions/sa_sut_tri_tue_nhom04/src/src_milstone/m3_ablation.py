@@ -363,3 +363,50 @@ def run_proposed_benchmark(df_train, df_val, num_cols, cat_cols, tracker=None):
     print("\nBảng tổng hợp Benchmark các mô hình đề xuất:")
     print(res_df.to_string(index=False))
     return res_df, fitted_models
+
+
+if __name__ == "__main__":
+    import argparse
+    from m2_feature_selection import load_and_prep, DATA_PATH
+    from m2_split import load_split, patient_level_split, assert_no_rid_overlap, save_split, SPLIT_ARTIFACT
+    from m2_pipeline import NUMERIC_FEATURES, CATEGORICAL_FEATURES
+    from m2_imputation_comparison import add_protocol_indicators
+
+    parser = argparse.ArgumentParser(description="Milestone 3: 4 Ablation Studies & Proposed Benchmark (Validation Set)")
+    parser.add_argument("--data-path", default=DATA_PATH, help="Đường dẫn tới file CSV cohort baseline ADNI")
+    parser.add_argument("--out-dir", default="artifacts/milestone3_ablation", help="Thư mục lưu bảng kết quả Ablation")
+    args = parser.parse_args()
+
+    df = load_and_prep(args.data_path)
+    df = add_protocol_indicators(df)
+
+    if os.path.exists(SPLIT_ARTIFACT):
+        split_dict = load_split(SPLIT_ARTIFACT)
+        assert_no_rid_overlap(df, split_dict)
+    else:
+        split_dict = patient_level_split(df, seed=SEED)
+        assert_no_rid_overlap(df, split_dict)
+        save_split(split_dict, SPLIT_ARTIFACT)
+
+    df_train = df.iloc[split_dict["train"]].reset_index(drop=True)
+    df_val   = df.iloc[split_dict["val"]].reset_index(drop=True)
+
+    num_cols = [c for c in NUMERIC_FEATURES if c in df.columns]
+    for ind_c in ["Composite_Language_missing_indicator", "Composite_Visuospatial_missing_indicator"]:
+        if ind_c in df.columns and ind_c not in num_cols:
+            num_cols.append(ind_c)
+    cat_cols = [c for c in CATEGORICAL_FEATURES if c in df.columns]
+
+    os.makedirs(args.out_dir, exist_ok=True)
+    ab1 = run_ablation_imputation(df_train, df_val, [c for c in NUMERIC_FEATURES if c in df.columns], cat_cols)
+    ab2 = run_ablation_modalities(df_train, df_val)
+    ab3 = run_ablation_indicators(df_train, df_val, num_cols, cat_cols)
+    ab4 = run_ablation_imbalance(df_train, df_val, [c for c in NUMERIC_FEATURES if c in df.columns], cat_cols)
+    bench, _ = run_proposed_benchmark(df_train, df_val, num_cols, cat_cols)
+
+    ab1.to_csv(os.path.join(args.out_dir, "ablation_1_imputation.csv"), index=False)
+    ab2.to_csv(os.path.join(args.out_dir, "ablation_2_modalities.csv"), index=False)
+    ab3.to_csv(os.path.join(args.out_dir, "ablation_3_indicators.csv"), index=False)
+    ab4.to_csv(os.path.join(args.out_dir, "ablation_4_imbalance.csv"), index=False)
+    bench.to_csv(os.path.join(args.out_dir, "m3_val_benchmark.csv"), index=False)
+    print(f"\n✓ Đã lưu toàn bộ kết quả Ablation tại: {args.out_dir}")

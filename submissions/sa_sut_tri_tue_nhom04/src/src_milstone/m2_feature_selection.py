@@ -5,10 +5,14 @@ Liệt kê cột giữ/bỏ + lý do, map nhãn, chia khối feature.
 Output: src/config/feature_config.py  (để các bước sau import)
 """
 
+import argparse
 import pandas as pd
 import json, os, sys
 
-DATA_PATH = "adni_eda/adni_baseline_cn_mci_ad.csv"
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+DATA_PATH = os.environ.get("ADNI_COHORT_CSV", "adni_eda/adni_baseline_cn_mci_ad.csv")
 
 # ─── 1. Định nghĩa bảng cột ──────────────────────────────────────────────────
 # fmt: off
@@ -121,6 +125,13 @@ def print_audit_table(df: pd.DataFrame):
 
 def load_and_prep(path: str = DATA_PATH) -> pd.DataFrame:
     """Load CSV, map label, trả về DataFrame sạch."""
+    if not os.path.exists(path):
+        raise FileNotFoundError(
+            f"Không tìm thấy file cohort '{path}'.\n"
+            f"Hãy tạo file trước bằng lệnh:\n"
+            f"  python src/m1_build_cohort.py --adni-dir <thư_mục_ADNIMERGE2_data> --out-csv {DATA_PATH}\n"
+            f"hoặc đặt biến môi trường ADNI_COHORT_CSV trỏ tới file CSV đã tạo."
+        )
     df = pd.read_csv(path)
 
     # Map nhãn (phòng trường hợp file ghi "Dementia" thay vì "AD")
@@ -155,22 +166,26 @@ def get_feature_subsets(df: pd.DataFrame):
 
 
 if __name__ == "__main__":
-    df = load_and_prep(DATA_PATH)
+    parser = argparse.ArgumentParser(description="Milestone 2 Step 1: Feature selection & column audit")
+    parser.add_argument("--data-path", default=DATA_PATH, help="Đường dẫn tới file CSV cohort baseline ADNI")
+    args = parser.parse_args()
+
+    df = load_and_prep(args.data_path)
     X_main, X_leak, y, rids = get_feature_subsets(df)
     print(f"\nX_main shape  : {X_main.shape}")
     print(f"X_leak shape  : {X_leak.shape}  (thêm MMSE/CDR cho ablation)")
     print(f"y shape       : {y.shape}")
 
     # Lưu config để các bước sau import
-    os.makedirs("src/config", exist_ok=True)
+    os.makedirs("artifacts/config", exist_ok=True)
     config = {
         "feature_blocks": FEATURE_BLOCKS,
         "leakage_risk_features": LEAKAGE_RISK_FEATURES,
         "all_features": ALL_FEATURES,
         "target_col": TARGET_COL,
         "id_col": ID_COL,
-        "data_path": DATA_PATH,
+        "data_path": args.data_path,
     }
-    with open("src/config/feature_config.json", "w", encoding="utf-8") as f:
+    with open("artifacts/config/feature_config.json", "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
-    print("\n✓ Lưu config → src/config/feature_config.json")
+    print("\n✓ Lưu config → artifacts/config/feature_config.json")

@@ -24,15 +24,27 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 from sklearn.metrics import (
-    f1_score, roc_auc_score, balanced_accuracy_score,
-    confusion_matrix, brier_score_loss, matthews_corrcoef,
-    roc_curve, precision_recall_curve, auc
+    accuracy_score, f1_score, roc_auc_score, average_precision_score,
+    balanced_accuracy_score, confusion_matrix, brier_score_loss,
+    matthews_corrcoef, roc_curve, precision_recall_curve, auc
 )
+from sklearn.calibration import calibration_curve
 from sklearn.preprocessing import label_binarize
+from scipy.optimize import brentq
+from scipy.special import expit
 import shap
 
-from src.m2_feature_selection import FEATURE_BLOCKS, TARGET_COL, ID_COL
-from src.m3_models import build_m3_pipeline, SEED
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+_ROOT_DIR = os.path.dirname(_THIS_DIR)
+for _p in (_THIS_DIR, _ROOT_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from m2_feature_selection import FEATURE_BLOCKS, TARGET_COL, ID_COL, load_and_prep, DATA_PATH
+from m2_split import load_split, patient_level_split, assert_no_rid_overlap, save_split, SPLIT_ARTIFACT
+from m2_pipeline import NUMERIC_FEATURES, CATEGORICAL_FEATURES
+from m2_imputation_comparison import add_protocol_indicators
+from m3_models import build_m3_pipeline, SEED
 
 CLASSES = ["CN", "MCI", "AD"]
 
@@ -46,13 +58,102 @@ def align_probabilities(y_prob, pipe_classes, target_classes=CLASSES):
     return y_prob[:, order]
 
 
+def compute_binary_calibration(y_true_bin, y_prob_bin, eps=1e-6):
+    """
+    Tính các chỉ số hiệu chuẩn xác suất chuẩn TRIPOD+AI / Van Calster et al. (2019):
+    - Brier score nhị phân
+    - Calibration-in-the-large (CITL, hệ số chặn logistic khi cố định slope = 1; lý tưởng = 0)
+    - Calibration slope (hệ số góc hồi quy logistic không phạt trên log-odds; lý tưởng = 1)
+    - Expected Calibration Error (ECE, 8 bin phân vị)
+    """
+    y = np.asarray(y_true_bin, dtype=float)
+    p = np.clip(np.asarray(y_prob_bin, dtype=float), eps, 1.0 - eps)
+    eta = np.log(p / (1.0 - p))
+
+    brier = float(np.mean((p - y) ** 2))
+
+    # 1. Calibration-in-the-large: sum(expit(alpha + eta)) = sum(y)
+    sum_y = float(np.sum(y))
+    n = len(y)
+    if sum_y <= 0.0 or sum_y >= float(n):
+        citl = np.nan
+        slope = np.nan
+    else:
+        try:
+            citl = float(brentq(lambda a: float(np.sum(expit(a + eta))) - sum_y, -30.0, 30.0, xtol=1e-10))
+        except Exception:
+            citl = np.nan
+
+        # 2. Calibration slope: unpenalized logistic regression logit(P(Y=1)) = a0 + b * eta (Newton-Raphson)
+        a0, b1 = 0.0, 1.0
+        def _nll(a_val, b_val):
+            z = a_val + b_val * eta
+            return float(np.sum(np.logaddexp(0.0, z) - y * z))
+
+        cur_loss = _nll(a0, b1)
+        for _ in range(25):
+            z = a0 + b1 * eta
+            mu = expit(z)
+            w = np.maximum(mu * (1.0 - mu), 1e-12)
+            r = y - mu
+            g0 = float(np.sum(r))
+            g1 = float(np.sum(r * eta))
+            if max(abs(g0), abs(g1)) < 1e-8:
+                break
+            h00 = float(np.sum(w))
+            h01 = float(np.sum(w * eta))
+            h11 = float(np.sum(w * eta * eta))
+            det = h00 * h11 - h01 * h01
+            if det <= 1e-14:
+                h00 += 1e-8
+                h11 += 1e-8
+                det = h00 * h11 - h01 * h01
+            da = (h11 * g0 - h01 * g1) / det
+            db = (-h01 * g0 + h00 * g1) / det
+            step = 1.0
+            accepted = False
+            for _ls in range(10):
+                na, nb = a0 + step * da, b1 + step * db
+                nl = _nll(na, nb)
+                if nl <= cur_loss + 1e-12:
+                    a0, b1, cur_loss = na, nb, nl
+                    accepted = True
+                    break
+                step *= 0.5
+            if not accepted or max(abs(step * da), abs(step * db)) < 1e-8:
+                break
+        slope = float(b1)
+
+    # 3. ECE (8 quantile bins)
+    quantiles = np.linspace(0.0, 1.0, 9)
+    edges = np.unique(np.quantile(p, quantiles))
+    if len(edges) <= 2:
+        ece = abs(float(np.mean(p) - np.mean(y)))
+    else:
+        bin_ids = np.digitize(p, edges[1:-1], right=True)
+        ece = 0.0
+        for b_id in range(len(edges) - 1):
+            mask = (bin_ids == b_id)
+            if np.any(mask):
+                ece += (np.sum(mask) / n) * abs(float(np.mean(p[mask]) - np.mean(y[mask])))
+
+    return {
+        "brier": brier,
+        "citl": citl,
+        "cal_slope": slope,
+        "ece": float(ece),
+    }
+
+
 def compute_comprehensive_metrics(y_true, y_pred, y_prob, pipe_classes=None, classes=CLASSES):
     """
-    Tính toán tập hợp đầy đủ các độ đo chẩn đoán y tế và học máy:
-    - Macro F1, Balanced Accuracy, Multiclass ROC-AUC (OvR macro)
-    - Multiclass Brier Score (Độ tin cậy của xác suất dự đoán)
-    - Matthews Correlation Coefficient (MCC)
-    - Từng lớp: Sensitivity (Recall), Specificity, PPV (Precision), NPV, F1
+    Tính toán tập hợp đầy đủ các độ đo chẩn đoán y tế, phân biệt và hiệu chuẩn xác suất:
+    - Accuracy, Macro F1, Balanced Accuracy, Multiclass ROC-AUC (OvR macro), PR-AUC (macro)
+    - Multiclass Brier Score (Mean of per-class OvR Brier) & Matthews Correlation Coefficient (MCC)
+    - Từng lớp (OvR): Sensitivity, Specificity, PPV, NPV, F1, ROC-AUC, PR-AUC, Brier, CITL, Calibration Slope, ECE
+    - Bài toán nhị phân lâm sàng:
+      + Sàng lọc suy giảm nhận thức (MCI+AD vs CN)
+      + Phân tầng mức độ nặng trên nhóm suy giảm (AD vs MCI)
     """
     if pipe_classes is not None:
         y_prob_ordered = align_probabilities(y_prob, pipe_classes, classes)
@@ -63,27 +164,36 @@ def compute_comprehensive_metrics(y_true, y_pred, y_prob, pipe_classes=None, cla
     y_pred_arr = np.array(y_pred)
     y_bin = label_binarize(y_true_arr, classes=classes)
 
+    acc = accuracy_score(y_true_arr, y_pred_arr)
     macro_f1 = f1_score(y_true_arr, y_pred_arr, average="macro", zero_division=0)
     bal_acc = balanced_accuracy_score(y_true_arr, y_pred_arr)
     mcc = matthews_corrcoef(y_true_arr, y_pred_arr)
 
     # Multiclass Brier Score (Mean of per-class Brier)
-    brier = np.mean([
+    per_cls_brier = [
         brier_score_loss(y_bin[:, i], y_prob_ordered[:, i])
         for i in range(len(classes))
-    ])
+    ]
+    brier = float(np.mean(per_cls_brier))
 
     try:
         auc_ovr = roc_auc_score(y_bin, y_prob_ordered, multi_class="ovr", average="macro")
     except Exception:
         auc_ovr = np.nan
 
+    try:
+        pr_auc_macro = average_precision_score(y_bin, y_prob_ordered, average="macro")
+    except Exception:
+        pr_auc_macro = np.nan
+
     cm = confusion_matrix(y_true_arr, y_pred_arr, labels=classes)
     
     metrics = {
+        "accuracy": float(acc),
         "macro_f1": float(macro_f1),
         "balanced_accuracy": float(bal_acc),
         "roc_auc_ovr": float(auc_ovr),
+        "pr_auc_macro": float(pr_auc_macro),
         "brier_score": float(brier),
         "mcc": float(mcc),
     }
@@ -101,11 +211,28 @@ def compute_comprehensive_metrics(y_true, y_pred, y_prob, pipe_classes=None, cla
         npv  = tn / (tn + fn) if (tn + fn) > 0 else 0.0
         f1_c = (2 * ppv * sens) / (ppv + sens) if (ppv + sens) > 0 else 0.0
 
+        try:
+            cls_auc = float(roc_auc_score(y_bin[:, i], y_prob_ordered[:, i]))
+        except Exception:
+            cls_auc = np.nan
+        try:
+            cls_prauc = float(average_precision_score(y_bin[:, i], y_prob_ordered[:, i]))
+        except Exception:
+            cls_prauc = np.nan
+
+        cal_c = compute_binary_calibration(y_bin[:, i], y_prob_ordered[:, i])
+
         metrics[f"sensitivity_{cls}"] = float(sens)
         metrics[f"specificity_{cls}"] = float(spec)
         metrics[f"ppv_{cls}"] = float(ppv)
         metrics[f"npv_{cls}"] = float(npv)
         metrics[f"f1_{cls}"] = float(f1_c)
+        metrics[f"roc_auc_{cls}"] = cls_auc
+        metrics[f"pr_auc_{cls}"] = cls_prauc
+        metrics[f"brier_{cls}"] = cal_c["brier"]
+        metrics[f"citl_{cls}"] = cal_c["citl"]
+        metrics[f"cal_slope_{cls}"] = cal_c["cal_slope"]
+        metrics[f"ece_{cls}"] = cal_c["ece"]
 
         per_class[cls] = {
             "sensitivity": float(sens),
@@ -113,8 +240,48 @@ def compute_comprehensive_metrics(y_true, y_pred, y_prob, pipe_classes=None, cla
             "ppv": float(ppv),
             "npv": float(npv),
             "f1": float(f1_c),
+            "roc_auc": cls_auc,
+            "pr_auc": cls_prauc,
+            "brier": cal_c["brier"],
+            "citl": cal_c["citl"],
+            "cal_slope": cal_c["cal_slope"],
+            "ece": cal_c["ece"],
             "tp": int(tp), "fn": int(fn), "fp": int(fp), "tn": int(tn)
         }
+
+    # Bài toán nhị phân 1: Sàng lọc suy giảm nhận thức (MCI+AD vs CN)
+    idx_cn = classes.index("CN")
+    y_imp = 1 - y_bin[:, idx_cn]
+    p_imp = np.clip(1.0 - y_prob_ordered[:, idx_cn], 1e-6, 1.0 - 1e-6)
+    cal_imp = compute_binary_calibration(y_imp, p_imp)
+    try:
+        metrics["roc_auc_Impaired_vs_CN"] = float(roc_auc_score(y_imp, p_imp))
+        metrics["pr_auc_Impaired_vs_CN"] = float(average_precision_score(y_imp, p_imp))
+    except Exception:
+        metrics["roc_auc_Impaired_vs_CN"] = np.nan
+        metrics["pr_auc_Impaired_vs_CN"] = np.nan
+    metrics["brier_Impaired_vs_CN"] = cal_imp["brier"]
+    metrics["citl_Impaired_vs_CN"] = cal_imp["citl"]
+    metrics["cal_slope_Impaired_vs_CN"] = cal_imp["cal_slope"]
+
+    # Bài toán nhị phân 2: Phân biệt AD vs MCI trên tập con bệnh nhân có suy giảm nhận thức (Phụ lục §7.2)
+    idx_mci = classes.index("MCI")
+    idx_ad = classes.index("AD")
+    mask_mci_ad = np.isin(y_true_arr, ["MCI", "AD"])
+    if np.sum(mask_mci_ad) > 5:
+        y_ad_sub = (y_true_arr[mask_mci_ad] == "AD").astype(int)
+        denom = np.maximum(y_prob_ordered[mask_mci_ad, idx_mci] + y_prob_ordered[mask_mci_ad, idx_ad], 1e-12)
+        p_ad_sub = np.clip(y_prob_ordered[mask_mci_ad, idx_ad] / denom, 1e-6, 1.0 - 1e-6)
+        cal_sub = compute_binary_calibration(y_ad_sub, p_ad_sub)
+        try:
+            metrics["roc_auc_AD_vs_MCI"] = float(roc_auc_score(y_ad_sub, p_ad_sub))
+            metrics["pr_auc_AD_vs_MCI"] = float(average_precision_score(y_ad_sub, p_ad_sub))
+        except Exception:
+            metrics["roc_auc_AD_vs_MCI"] = np.nan
+            metrics["pr_auc_AD_vs_MCI"] = np.nan
+        metrics["brier_AD_vs_MCI"] = cal_sub["brier"]
+        metrics["citl_AD_vs_MCI"] = cal_sub["citl"]
+        metrics["cal_slope_AD_vs_MCI"] = cal_sub["cal_slope"]
 
     return metrics, cm, per_class
 
@@ -155,12 +322,12 @@ def run_bootstrap_ci(y_true, y_pred, y_prob, pipe_classes, n_bootstraps=1000, al
 
     summary_rows = []
     for k in point_metrics.keys():
-        vals = np.array(boot_records[k])
+        vals = np.array([v for v in boot_records[k] if not np.isnan(v)])
         pt = point_metrics[k]
-        b_mean = float(np.mean(vals))
-        b_std = float(np.std(vals))
-        ci_low = float(np.percentile(vals, lower_pct))
-        ci_high = float(np.percentile(vals, upper_pct))
+        b_mean = float(np.mean(vals)) if len(vals) > 0 else np.nan
+        b_std = float(np.std(vals)) if len(vals) > 0 else np.nan
+        ci_low = float(np.percentile(vals, lower_pct)) if len(vals) > 0 else np.nan
+        ci_high = float(np.percentile(vals, upper_pct)) if len(vals) > 0 else np.nan
 
         summary_rows.append({
             "Metric": k,
@@ -668,4 +835,127 @@ def generate_evaluation_plots(y_test, df_val_res, df_test_res, df_ci, test_predi
     fig.savefig(os.path.join(plots_dir, "test_val_generalization_gap.png"), dpi=200)
     plt.close(fig)
 
-    print("✓ Đã sinh đầy đủ các biểu đồ đánh giá tổng hợp!")
+    # 6. Calibration Curves (Reliability Diagrams): OvR cho AD, MCI, CN + Nhị phân AD vs MCI
+    model_palette = {
+        "logistic_regression": ("#1f77b4", "o", "Logistic Reg."),
+        "randomforest": ("#2ca02c", "s", "Random Forest"),
+        "lightgbm": ("#d62728", "^", "LightGBM"),
+        "xgboost": ("#9467bd", "D", "XGBoost"),
+        "ensemble": ("#ff7f0e", "P", "Voting Ensemble"),
+    }
+    fig, axes = plt.subplots(2, 2, figsize=(13, 11))
+    panel_specs = [
+        (axes[0, 0], "AD_OvR", "Hiệu chuẩn xác suất: Lớp AD vs. Phần còn lại (OvR)"),
+        (axes[0, 1], "AD_vs_MCI", "Hiệu chuẩn nhị phân: AD vs. MCI (trên nhóm suy giảm, n=294)"),
+        (axes[1, 0], "Impaired_vs_CN", "Hiệu chuẩn sàng lọc: Suy giảm nhận thức (MCI+AD) vs. CN"),
+        (axes[1, 1], "MCI_OvR", "Hiệu chuẩn xác suất: Lớp MCI vs. Phần còn lại (OvR)"),
+    ]
+    idx_cn = CLASSES.index("CN")
+    idx_mci = CLASSES.index("MCI")
+    idx_ad = CLASSES.index("AD")
+    mask_mci_ad = np.isin(y_test_arr, ["MCI", "AD"])
+
+    for ax_p, mode, p_title in panel_specs:
+        ax_p.plot([0, 1], [0, 1], "k--", lw=1.3, label="Chuẩn định lý tưởng (y = x)")
+        for m in models:
+            col_c, marker_c, lbl_c = model_palette.get(m, ("#333333", "o", m))
+            y_prob_m = test_predictions[m]["y_prob"]
+            if mode == "AD_OvR":
+                yb = y_bin[:, idx_ad]
+                pb = y_prob_m[:, idx_ad]
+                b_key, c_key, s_key = "brier_AD", "citl_AD", "cal_slope_AD"
+            elif mode == "MCI_OvR":
+                yb = y_bin[:, idx_mci]
+                pb = y_prob_m[:, idx_mci]
+                b_key, c_key, s_key = "brier_MCI", "citl_MCI", "cal_slope_MCI"
+            elif mode == "Impaired_vs_CN":
+                yb = 1 - y_bin[:, idx_cn]
+                pb = 1.0 - y_prob_m[:, idx_cn]
+                b_key, c_key, s_key = "brier_Impaired_vs_CN", "citl_Impaired_vs_CN", "cal_slope_Impaired_vs_CN"
+            else:
+                yb = (y_test_arr[mask_mci_ad] == "AD").astype(int)
+                denom = np.maximum(y_prob_m[mask_mci_ad, idx_mci] + y_prob_m[mask_mci_ad, idx_ad], 1e-12)
+                pb = y_prob_m[mask_mci_ad, idx_ad] / denom
+                b_key, c_key, s_key = "brier_AD_vs_MCI", "citl_AD_vs_MCI", "cal_slope_AD_vs_MCI"
+
+            prob_true, prob_pred = calibration_curve(yb, np.clip(pb, 0.0, 1.0), n_bins=8, strategy="quantile")
+            row_m = df_test_res.loc[df_test_res["Model"] == m].iloc[0]
+            lbl = f"{lbl_c} (Brier={row_m[b_key]:.3f}, CITL={row_m[c_key]:+.2f}, Slope={row_m[s_key]:.2f})"
+            ax_p.plot(prob_pred, prob_true, marker=marker_c, color=col_c, lw=1.8, markersize=5, label=lbl)
+
+        ax_p.set_title(p_title, fontsize=10.5, fontweight="bold")
+        ax_p.set_xlabel("Xác suất dự đoán trung bình (Mean Predicted Probability)", fontsize=9.5)
+        ax_p.set_ylabel("Tần suất quan sát thực tế (Observed Event Fraction)", fontsize=9.5)
+        ax_p.set_xlim(-0.02, 1.02)
+        ax_p.set_ylim(-0.02, 1.02)
+        ax_p.grid(True, linestyle="--", alpha=0.45)
+        ax_p.legend(loc="upper left", fontsize=7.6, frameon=True)
+
+    plt.suptitle("Đường cong Hiệu chuẩn Xác suất (Reliability Diagrams) trên Tập Test Độc lập (N = 523)", fontsize=12.5, fontweight="bold", y=0.995)
+    plt.tight_layout()
+    fig.savefig(os.path.join(plots_dir, "test_calibration_curves.png"), dpi=200)
+    plt.close(fig)
+
+    print("✓ Đã sinh đầy đủ các biểu đồ đánh giá tổng hợp (kèm Reliability Diagrams)!")
+
+
+def export_calibration_summary_table(df_ci_combined, out_csv_path):
+    """Trích xuất bảng chuyên biệt về AUC, Brier, CITL, Calibration Slope kèm 95% Bootstrap CI."""
+    keep_metrics = [
+        "roc_auc_ovr", "pr_auc_macro", "brier_score",
+        "roc_auc_AD", "pr_auc_AD", "brier_AD", "citl_AD", "cal_slope_AD", "ece_AD",
+        "roc_auc_AD_vs_MCI", "pr_auc_AD_vs_MCI", "brier_AD_vs_MCI", "citl_AD_vs_MCI", "cal_slope_AD_vs_MCI",
+        "roc_auc_Impaired_vs_CN", "pr_auc_Impaired_vs_CN", "brier_Impaired_vs_CN", "citl_Impaired_vs_CN", "cal_slope_Impaired_vs_CN",
+        "roc_auc_MCI", "brier_MCI", "citl_MCI", "cal_slope_MCI",
+        "roc_auc_CN", "brier_CN", "citl_CN", "cal_slope_CN",
+    ]
+    sub = df_ci_combined[df_ci_combined["Metric"].isin(keep_metrics)].copy()
+    cols = ["Model", "Metric", "Point_Estimate", "Bootstrap_Mean", "Bootstrap_Std", "CI_Lower_95", "CI_Upper_95", "CI_Range_95"]
+    sub = sub[cols]
+    sub.to_csv(out_csv_path, index=False)
+    return sub
+
+
+if __name__ == "__main__":
+    import argparse
+    warnings.filterwarnings("ignore")
+
+    parser = argparse.ArgumentParser(description="Milestone 4: Test Evaluation, Calibration, 1000x Bootstrap 95% CI & TreeSHAP")
+    parser.add_argument("--data-path", default=DATA_PATH, help="Đường dẫn tới file CSV cohort baseline ADNI")
+    parser.add_argument("--out-dir", default="report/results", help="Thư mục lưu CSV và PNG kết quả kiểm chứng")
+    parser.add_argument("--with-indicators", action="store_true", default=True, help="Bật 2 cờ _missing_indicator (19 đầu vào)")
+    args = parser.parse_args()
+
+    df = load_and_prep(args.data_path)
+    if args.with_indicators:
+        df = add_protocol_indicators(df)
+
+    if os.path.exists(SPLIT_ARTIFACT):
+        split_dict = load_split(SPLIT_ARTIFACT)
+        assert_no_rid_overlap(df, split_dict)
+    else:
+        split_dict = patient_level_split(df, seed=SEED)
+        assert_no_rid_overlap(df, split_dict)
+        save_split(split_dict, SPLIT_ARTIFACT)
+
+    train_df = df.iloc[split_dict["train"]].reset_index(drop=True)
+    val_df   = df.iloc[split_dict["val"]].reset_index(drop=True)
+    test_df  = df.iloc[split_dict["test"]].reset_index(drop=True)
+
+    num_cols = [c for c in NUMERIC_FEATURES if c in df.columns]
+    if args.with_indicators:
+        for ind_c in ["Composite_Language_missing_indicator", "Composite_Visuospatial_missing_indicator"]:
+            if ind_c in df.columns and ind_c not in num_cols:
+                num_cols.append(ind_c)
+    cat_cols = [c for c in CATEGORICAL_FEATURES if c in df.columns]
+
+    print(f"\n[Cấu hình đặc trưng] {len(num_cols)} biến số + {len(cat_cols)} biến phân loại = {len(num_cols)+len(cat_cols)} đầu vào")
+    df_val_res, df_test_res, df_ci_combined, fitted_pipelines, test_predictions = evaluate_models_on_test_set(
+        train_df, val_df, test_df, num_cols, cat_cols, out_dir=args.out_dir
+    )
+    cal_csv = os.path.join(args.out_dir, "test_calibration_ci_1000.csv")
+    export_calibration_summary_table(df_ci_combined, cal_csv)
+    print(f"✓ Đã xuất bảng Calibration + 95% CI: {cal_csv}")
+
+    generate_evaluation_plots(test_df[TARGET_COL], df_val_res, df_test_res, df_ci_combined, test_predictions, out_dir=args.out_dir)
+    run_shap_analysis(fitted_pipelines["lightgbm"], train_df, test_df, num_cols, cat_cols, out_dir=args.out_dir)
