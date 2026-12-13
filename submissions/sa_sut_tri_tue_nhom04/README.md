@@ -3,7 +3,7 @@
 ---
 **Tóm tắt bài làm**
 * **Đề tài:** Xử lý dữ liệu khuyết trong phân loại tiến trình bệnh Alzheimer (3 lớp: CN / MCI / AD)
-* **Nhóm:** N04
+* **Nhóm:** 04
 * **Mô hình chính:** Pipeline chống rò rỉ dữ liệu (Zero Data Leakage) kết hợp điền khuyết đa biến (missForest / MICE) với XGBoost, LightGBM, Random Forest, Logistic Regression, Soft Voting Ensemble (cân bằng trọng số lớp) và giải thích mô hình bằng TreeSHAP
 * **Kết quả nổi bật:** Trên tập Test độc lập ($N = 523$, 1.000 lần Bootstrap):
   * **XGBoost:** Macro-F1 = 0,8182 (95% CI: [0,782–0,851]), ROC-AUC (OvR) = 0,9358, Brier Score = 0,0888
