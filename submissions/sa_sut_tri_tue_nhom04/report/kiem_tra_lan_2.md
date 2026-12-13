@@ -1,7 +1,7 @@
 # Bài kiểm tra lần 2 — Nhóm 4 — Đề tài 3.2 (`sa_sut_tri_tue`)
 
 - **Kho mã nguồn nộp bài (Fork):** `https://github.com/wolfbundau/hmyt-project`
-- **Nhánh Pull Request:** `Sa_sut_tri_tue_n04` · 
+- **Nhánh Pull Request:** `Sa_sut_tri_tue_nhom04` · 
 - **Mã đề tài:** `3.2` 
 - **Thành viên:**
   - `20233800` — Tổng quan y văn & xác minh DOI qua Crossref (`report/references.bib`), đánh giá tập Test khóa kín / Bootstrap 95% CI / Calibration / TreeSHAP (`src/m4_evaluation.py`), biên soạn Datasheet & tự thẩm định FAIR / TRIPOD+AI / PROBAST+AI.
