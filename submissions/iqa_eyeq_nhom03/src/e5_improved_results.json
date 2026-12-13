@@ -1,0 +1,47 @@
+{
+  "method": "reject_aware_focal_loss",
+  "config": {
+    "gamma": 2.0,
+    "reject_boost": 2.0
+  },
+  "macro_f1": 0.7532657608273009,
+  "macro_f1_ci": [
+    0.7458789765622589,
+    0.7606469881863624
+  ],
+  "confusion_matrix": [
+    [
+      7918,
+      551,
+      2
+    ],
+    [
+      1221,
+      2924,
+      413
+    ],
+    [
+      221,
+      951,
+      2048
+    ]
+  ],
+  "per_class": {
+    "Good": {
+      "sensitivity": 0.9347184511864006,
+      "specificity": 0.8146052969915145
+    },
+    "Usable": {
+      "sensitivity": 0.6415094339622641,
+      "specificity": 0.8715251047814558
+    },
+    "Reject": {
+      "sensitivity": 0.6360248447204969,
+      "specificity": 0.9681479775884565
+    }
+  },
+  "reject_leak": 1172,
+  "usable_to_good": 1221,
+  "n_test": 16249,
+  "best_val_macroF1": 0.7782245208737945
+}

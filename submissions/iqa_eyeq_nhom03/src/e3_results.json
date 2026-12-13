@@ -1,0 +1,41 @@
+{
+  "aurc_calibrated": 0.05710530105586869,
+  "aurc_uncalibrated": 0.056899956888228694,
+  "aurc_entropy": 0.057626113297583596,
+  "full_coverage_accuracy": 0.8455289556280386,
+  "usable_to_good_full": 781,
+  "nonGood_to_good_full": 860,
+  "operating_points": [
+    {
+      "target": 0.95,
+      "tau": 0.5635667443275452,
+      "coverage": 0.9323035263708536,
+      "acc_on_accepted": 0.8671859528681761,
+      "usable_to_good": 658,
+      "u2g_reduction_pct": 15.7,
+      "nonGood_to_good": 729,
+      "recaptured": 1100
+    },
+    {
+      "target": 0.9,
+      "tau": 0.634273111820221,
+      "coverage": 0.8617761092990338,
+      "acc_on_accepted": 0.8898807398414625,
+      "usable_to_good": 549,
+      "u2g_reduction_pct": 29.7,
+      "nonGood_to_good": 612,
+      "recaptured": 2246
+    },
+    {
+      "target": 0.8,
+      "tau": 0.7595205903053284,
+      "coverage": 0.7371530555726507,
+      "acc_on_accepted": 0.9193521456002671,
+      "usable_to_good": 426,
+      "u2g_reduction_pct": 45.5,
+      "nonGood_to_good": 483,
+      "recaptured": 4271
+    }
+  ],
+  "temperature": 0.8308572173118591
+}
