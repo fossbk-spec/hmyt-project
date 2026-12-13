@@ -36,7 +36,7 @@ Tiêu chí chọn / loại bài:
 ### A2. Ma trận y văn (≥ 10 bài, ưu tiên 3–5 năm gần nhất)
 
 |#|Bài (tác giả, năm)|DOI / link|Dataset (n, nguồn)|Phương pháp|Kết quả chính (metric, giá trị)|Kiểm định ngoài? (có / không)|Hạn chế chính|
-|-|-|-|-|-|-|-|-|
+|---|---|---|---|---|---|---|---|
 |1|van Es et al., 2025, ESC Heart Failure|10.1002/ehf2.15395|N=65 bệnh nhân sau ADHF; 426 chuỗi theo dõi 21 ngày bằng cảm biến đeo|Cosinor + LSTM; LOOCV|AUC=0.74; Sens=74%; Spec=73%; NPV=97%; PPV=20%; F1=31%; AUPRC=0.21|Không|Cỡ mẫu rất nhỏ; mất cân bằng lớp; PPV thấp; 24% dữ liệu mất do không đeo thiết bị; thiếu kiểm định ngoài|
 |2|Zhai et al., 2026, BMC Medical Informatics and Decision Making|10.1186/s12911-026-03682-z|MIMIC-IV N=1.308; eICU-CRD N=365|37 biến; MICE; SMOTE-Tomek; LR/RF/LightGBM/XGBoost/MLP/KNN|Nội bộ XGB: AUC=0.968, Acc=90.6%, F1=90.6%, Recall=91.7%; ngoại viện AUC=0.718, Acc=76.3%, Recall=38.3%|Có|Hiệu năng giảm mạnh khi sang eICU; minh họa rõ distribution shift giữa bệnh viện|
 |3|Wang et al., 2025, Frontiers in Cardiovascular Medicine|10.3389/fcvm.2025.1673159|N=870 bệnh nhân cao tuổi có T2DM và HF|Stacking Ensemble + SHAP|AUC=0.867 cho tái nhập viện 30 ngày|Không|Quần thể rất đặc thù: cao tuổi + T2DM + HF; khó khái quát sang HF chung|
