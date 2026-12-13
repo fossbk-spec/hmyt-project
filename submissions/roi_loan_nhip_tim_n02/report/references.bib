@@ -65,26 +65,34 @@
   doi       = {10.1038/s41598-026-38654-w}
 }
 
-@article{tassaddiq2026diagnostics,
-  title     = {AI-Assisted Multilabel Diagnosis of 12-Lead Electrocardiograms Using an Interpretable Stacked Deep Learning Model with External Validation},
-  author    = {Tassaddiq, Asifa and Albarakati, Aiman and Alharbi, Rabab and Cattani, Carlo and Almutairi, Dalal Khalid and Kasmani, Ruhaila Md},
-  journal   = {Diagnostics},
-  volume    = {16},
-  number    = {17},
-  pages     = {2781},
-  year      = {2026},
-  doi       = {10.3390/diagnostics16172781}
+@Article{diagnostics16172781,
+AUTHOR = {Tassaddiq, Asifa and Albarakati, Aiman and Alharbi, Rabab and Cattani, Carlo and Almutairi, Dalal Khalid and Kasmani, Ruhaila Md},
+TITLE = {AI-Assisted Multilabel Diagnosis of 12-Lead Electrocardiograms Using an Interpretable Stacked Deep Learning Model with External Validation},
+JOURNAL = {Diagnostics},
+VOLUME = {16},
+YEAR = {2026},
+NUMBER = {17},
+ARTICLE-NUMBER = {2781},
+URL = {https://www.mdpi.com/2075-4418/16/17/2781},
+PubMedID = {42739211},
+ISSN = {2075-4418},
+ABSTRACT = {Background: Automated interpretation of 12-lead electrocardiograms (ECGs) remains challenging because multiple abnormalities may coexist and appear in selected leads or brief waveform segments. We developed a compact and interpretable framework for five-superclass multi-label ECG diagnosis. Methods: We evaluated PTB-XL records using the official fold protocol, with folds 1–8 for training, fold 9 for validation monitoring and class-specific threshold selection, and fold 10 for independent internal testing. We then evaluated the frozen 1.33-million-parameter InceptionTime–CNN–BiGRU–Transformer model and validation-derived thresholds on 15,931 Ningbo ECGs without retraining, recalibration, or external threshold adjustment. We also examined calibration, demographic subgroups, computational efficiency, and complementary ECG-domain attribution methods. Results: Macro-AUROC reached 90.83% on PTB-XL fold 10 and 88.85% on Ningbo, indicating generally consistent diagnostic ranking with a modest reduction during external evaluation. Sensitivity analysis showed that CNN-only outperformed the frozen primary model on five of six endpoints. Attribution analyses highlighted qualitatively plausible lead and temporal patterns in representative examples, while calibration and subgroup analyses further characterized model behavior under dataset shift. Conclusions: Our framework integrates leakage-aware development, threshold-controlled testing, frozen external validation, and multimethod interpretability. These findings support its further prospective, locally calibrated evaluation as a potential aid for multi-label ECG interpretation.},
+DOI = {10.3390/diagnostics16172781}
 }
 
-@article{smigiel2021ecg,
-  title     = {ECG Signal Classification Using Deep Learning Techniques Based on the PTB-XL Dataset},
-  author    = {{\'S}migiel, Sandra and Pa{\l}czy{\'n}ski, Krzysztof and Ledzi{\'n}ski, Damian},
-  journal   = {Entropy},
-  volume    = {23},
-  number    = {9},
-  pages     = {1121},
-  year      = {2021},
-  doi       = {10.3390/e23091121}
+@Article{e23091121,
+AUTHOR = {Śmigiel, Sandra and Pałczyński, Krzysztof and Ledziński, Damian},
+TITLE = {ECG Signal Classification Using Deep Learning Techniques Based on the PTB-XL Dataset},
+JOURNAL = {Entropy},
+VOLUME = {23},
+YEAR = {2021},
+NUMBER = {9},
+ARTICLE-NUMBER = {1121},
+URL = {https://www.mdpi.com/1099-4300/23/9/1121},
+PubMedID = {34573746},
+ISSN = {1099-4300},
+ABSTRACT = {The analysis and processing of ECG signals are a key approach in the diagnosis of cardiovascular diseases. The main field of work in this area is classification, which is increasingly supported by machine learning-based algorithms. In this work, a deep neural network was developed for the automatic classification of primary ECG signals. The research was carried out on the data contained in a PTB-XL database. Three neural network architectures were proposed: the first based on the convolutional network, the second on SincNet, and the third on the convolutional network, but with additional entropy-based features. The dataset was divided into training, validation, and test sets in proportions of 70%, 15%, and 15%, respectively. The studies were conducted for 2, 5, and 20 classes of disease entities. The convolutional network with entropy features obtained the best classification result. The convolutional network without entropy-based features obtained a slightly less successful result, but had the highest computational efficiency, due to the significantly lower number of neurons.},
+DOI = {10.3390/e23091121}
 }
 
 @article{chicco2020machine,
@@ -98,13 +106,16 @@
   doi       = {10.1186/s12911-020-1023-5}
 }
 
-@article{zhang2021klabelsets,
-  title     = {k-Labelsets Method for Multi-Label ECG Signal Classification Based on SE-ResNet},
-  author    = {Zhang, H. and others},
-  journal   = {Applied Sciences},
-  volume    = {11},
-  number    = {12},
-  pages     = {5751},
-  year      = {2021},
-  doi       = {10.3390/app11125751}
+@Article{app11167758,
+AUTHOR = {Yoo, Jihye and Jin, Yeongbong and Ko, Bonggyun and Kim, Min-Soo},
+TITLE = {k-Labelsets Method for Multi-Label ECG Signal Classification Based on SE-ResNet},
+JOURNAL = {Applied Sciences},
+VOLUME = {11},
+YEAR = {2021},
+NUMBER = {16},
+ARTICLE-NUMBER = {7758},
+URL = {https://www.mdpi.com/2076-3417/11/16/7758},
+ISSN = {2076-3417},
+ABSTRACT = {Cardiovascular diseases are the leading cause of death globally. The ECG is the most commonly used tool for diagnosing cardiovascular diseases, and, recently, there are a number of attempts to use deep learning to analyze ECG. In this study, we propose a method for performing multi-label classification on standard ECG (12-lead with duration of 10 s) data. We used the ResNet model that can perform residual learning as a base model for classification in this work, and we tried to improve performance through SE-ResNet, which added squeeze and excitation blocks on the plain ResNet. As a result of the experiment, it was possible to induce overall performance improvement through squeeze and excitation blocks. In addition, the random k-labelsets (RAKEL) algorithm was applied to improve the performance in multi-label classification problems. As a result, the model that applied soft voting through the RAKEL algorithm to SE-ResNet-34 represented the best performance, and the average performances according to the number of label divisions k were achieved 0.99%, 88.49%, 92.43%, 90.54%, and 93.40% in exact match, accuracy, F1-score, precision, and recall, respectively.},
+DOI = {10.3390/app11167758}
 }
