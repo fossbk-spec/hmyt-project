@@ -28,7 +28,7 @@
   1. **Core Clinical & Demographic Set (7 features):**
      * `HIGHBP`: History of high blood pressure / hypertension (binary/categorical)
      * `HIGHCHOL`: History of high blood cholesterol (binary/categorical)
-     * `BMI`: Computed Body Mass Index ($	ext{kg/m}^2$, continuous numerical)
+     * `BMI`: Computed Body Mass Index ($\text{kg/m}^2$, continuous numerical)
      * `AGE_GROUP`: Standardized 5-year adult age bracket (`_AGEG5YR`, ordinal/categorical)
      * `GENHLTH`: Self-rated general health status from 1 (Excellent) to 5 (Poor)
      * `DIFFWALK`: Serious difficulty walking or climbing stairs (binary/categorical)
@@ -90,6 +90,9 @@
 * **How will the dataset be distributed?**
   * **Raw Public Source:** U.S. CDC 2022 BRFSS Survey Data and Documentation (`https://www.cdc.gov/brfss/annual_data/annual_2022.html`, direct archive `https://www.cdc.gov/brfss/annual_data/2022/files/LLCP2022XPT.zip`).
   * **Reproducible Sanitization Code:** Hosted in Group N28's submission directory (`src/Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb`) in the `hmyt-project` repository (Pull Request #35).
+* **Dataset Version, Download Date & Checksum Verification (per Instructor Review):**
+  * **Official Release Version:** CDC BRFSS 2022 Annual Survey Data (`LLCP2022XPT.zip`, ASCII/SAS Transport XPT format, published August 2023).
+  * **Acquisition / Download Date:** November 2026 (automated retrieval via official CDC archive URL in `src/Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb`).
+  * **Cryptographic Integrity Checksum (SHA-256 / MD5):** Computed dynamically at runtime upon downloading `LLCP2022XPT.zip` in Cell 1 of `Type2_Diabetes_BRFSS2022_Clean_Pipeline.ipynb` (`hashlib.sha256` / `hashlib.md5`) to verify bit-level integrity against archive truncation before XPT extraction.
 * **License / Terms of Use:**
   The underlying CDC BRFSS 2022 dataset is a work of the U.S. Federal Government in the **Public Domain** (CC0 / unrestricted public access). Group N28's preprocessing scripts and documentation are released under the repository's open academic license (MIT).
-
