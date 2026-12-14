@@ -15,8 +15,8 @@
 * **What do the instances that comprise the dataset represent?**
   Each instance represents a unique, non-institutionalized adult respondent ($\ge 18$ years old) residing in one of the 13 U.S. jurisdictions that administered the optional Diabetes Classification Module (`DIABTYPE`) during the 2022 BRFSS telephone survey.
 * **How many instances are there in total?**
-  * **Raw CDC BRFSS 2022 Survey:** $445,132$ adult respondents across $328$ raw variables.
-  * **Final Sanitized Analytical Cohort:** $N = 86,786$ eligible adults across $12$ non-invasive predictors plus $1$ binary target label (`target_type2` / `DIAB_T2`).
+  * **Working Raw BRFSS Reference File:** $356,158$ respondent records across $284$ raw variables (filtered from the full 2022 BRFSS release).
+  * **Final Sanitized Analytical Cohort:** $N = 86,786$ eligible adults across $12$ non-invasive predictors plus $1$ binary target label (`target_type2`).
   * **Class Distribution (Imbalance Ratio $1 : 7.22$):**
     * **Class 0 (No Diagnosed Diabetes):** $76,227$ records ($87.83\%$)
     * **Class 1 (Diagnosed Type 2 Diabetes):** $10,559$ records ($12.17\%$)
@@ -25,21 +25,21 @@
     * **Held-Out Test Set ($20\%$):** $n = 17,358$ ($15,246$ Class 0; $2,112$ Class 1)
 * **What data does each instance consist of?**
   Tabular structured survey responses standardized according to the official CDC BRFSS 2022 Codebook, partitioned into two nested predictor sets for ablation analysis:
-  1. **Core Clinical & Demographic Set (7 features):**
-     * `HIGHBP`: History of high blood pressure / hypertension (binary/categorical)
-     * `HIGHCHOL`: History of high blood cholesterol (binary/categorical)
+  1. **Core Feature Set (7 predictors):**
      * `BMI`: Computed Body Mass Index ($\text{kg/m}^2$, continuous numerical)
-     * `AGE_GROUP`: Standardized 5-year adult age bracket (`_AGEG5YR`, ordinal/categorical)
+     * `AGE`: Standardized adult age bracket (`AGE_GROUP` / `_AGEG5YR`, ordinal/categorical)
+     * `SEXVAR`: Biological sex of respondent (binary/categorical)
+     * `SMOKE100`: Lifetime smoking status — smoked at least 100 cigarettes (binary/categorical)
+     * `EXERANY2`: Participation in physical activity or exercise outside regular job in the past 30 days (binary/categorical)
+     * `EDUCATION`: Highest educational attainment level (`_EDUCAG`, ordinal/categorical)
+     * `INCOME`: Annual household income bracket (`_INCOMG1`, ordinal/categorical)
+  2. **Additional Concurrent Health & Access Predictors (5 predictors — forming the Expanded 12-feature set):**
      * `GENHLTH`: Self-rated general health status from 1 (Excellent) to 5 (Poor)
-     * `DIFFWALK`: Serious difficulty walking or climbing stairs (binary/categorical)
      * `PHYSHLTH`: Number of days during the past 30 days when physical health was not good (0–30 days)
-  2. **Additional Lifestyle & Socioeconomic Features (5 features — forming the Expanded 12-feature set):**
-     * `EXERANY2`: Participation in physical activity or exercise outside regular job in the past 30 days
-     * `SMOKER`: Lifetime/current tobacco smoking status
-     * `ALCDAY`: Alcohol consumption frequency / heavy drinking indicator
-     * `EDUCA`: Highest educational attainment level
-     * `INCOME`: Annual household income bracket
-  3. **Binary Target Variable:**
+     * `MENTHLTH`: Number of days during the past 30 days when mental health was not good (0–30 days)
+     * `MEDCOST1`: Could not see a doctor in the past 12 months because of cost (binary/categorical)
+     * `CHECKUP1`: Length of time since last routine medical checkup (ordinal/categorical)
+  3. **Binary Target Variable (`target_type2`):**
      * `Y = 1` (Type 2 Diabetes): Respondents answering `DIABETE4 = 1` ("Yes") AND `DIABTYPE = 2` ("Type 2").
      * `Y = 0` (No Diabetes): Respondents answering `DIABETE4 = 3` ("No").
 * **Are any subpopulations or records excluded?**
@@ -71,18 +71,18 @@
   2. Filtering to the 13 `DIABTYPE`-participating jurisdictions and constructing the binary T2D outcome (`Y in {0, 1}`).
   3. Recoding BRFSS missingness codes (`7, 9, 77, 99`) to `NaN` and removing post-diagnosis leakage features.
   4. Stratified 80/20 train-test split (`n_train = 69,428`, `n_test = 17,358`) performed **before** any imputation, scaling (`StandardScaler`), or encoding (`OneHotEncoder`) to ensure zero data leakage.
-  5. Class imbalance ($1:7.22$) addressed via cost-sensitive class weighting (`class_weight='balanced'` / `scale_pos_weight`) during model training without synthetic oversampling (no SMOTE on test or validation folds).
+  5. Class imbalance ($1:7.22$) addressed via cost-sensitive class weighting (`class_weight='balanced'`) during model training without synthetic oversampling (no SMOTE on test or validation folds).
 
 ---
 
 ## 5. Uses and Limitations
 * **Has the dataset been used for any tasks already?**
-  Used in Group N28's benchmark study comparing Logistic Regression (Core 7 & Expanded 12), Random Forest, Linear SVM (Calibrated), XGBoost, and LightGBM on held-out test discrimination, calibration, ablation, decision curve analysis (DCA), and SHAP explainability.
+  Used in Group N28's benchmark study comparing Logistic Regression (Core 7 & Expanded 12), Random Forest, Linear SVM (Calibrated), XGBoost, and LightGBM on held-out test discrimination, calibration, ablation, and SHAP explainability.
 * **What are the known limitations and biases?**
   1. **Cross-Sectional Self-Report:** Captures prevalent self-reported diagnosis at interview rather than longitudinal incident diabetes onset, without laboratory HbA1c or fasting plasma glucose confirmation (undiscovered T2D cases may exist in Class 0).
   2. **Geographic Coverage:** Restricted to the 13 U.S. states/territories administering the optional `DIABTYPE` module in 2022.
   3. **Unweighted Sample Estimates:** Survey design weights (`_LLCPWT`) were not applied during model fitting; reported metrics reflect unweighted analytical sample performance.
-  4. **Concurrent Behavioral Indicators:** Self-rated health (`GENHLTH`) and `BMI` reflect status at interview and may include post-diagnosis lifestyle modifications.
+  4. **Concurrent Behavioral Indicators:** Self-rated health (`GENHLTH`), `CHECKUP1`, and `BMI` reflect status at interview and may include post-diagnosis medical or lifestyle adjustments.
 
 ---
 
