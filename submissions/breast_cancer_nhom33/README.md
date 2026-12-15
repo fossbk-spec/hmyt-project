@@ -12,6 +12,7 @@
 
 - `report/` — báo cáo dạng Word 
 - `src/` — 'source.md' (đường link dẫn đến các file code được đề cập tại đây)
+- `slides/` - slide thuyết trình
 
 ## Cách chạy lại (reproducibility)
 Dataset: Incidence - SEER Research Data, 17 Registries, Nov 2024 Sub (2000-2022)
