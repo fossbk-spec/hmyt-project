@@ -15,7 +15,8 @@ submissions/roi_loan_nhip_tim_n02/
 │   └── 4_xai_and_results_visualization.ipynb # Trực quan hóa kết quả (ROC/PR, Calibration, Fairness) và XAI (1D Grad-CAM, Lead Occlusion)
 ├── references/                              # 10 bài báo tham khảo PDF trích dẫn trong báo cáo
 ├── report/
-│   ├── kiem_tra_lan_2.md                    # Báo cáo tổng hợp (M1–M4)
+│   ├── final.md                    # Báo cáo tổng hợp (M1–M4)
+│   ├── 15.12_N02_Final_Report.pdf           # Bài báo của nhóm
 │   └── references.bib                       # Danh mục trích dẫn BibTeX có DOI
 ├── slides/
 │   └── roi_loan_nhip_tim_n02_slides.pdf     # Slide báo cáo của nhóm
