@@ -4,9 +4,9 @@
 - **Nhóm:** 33
 - **Mô hình chính:** XGBoost, Gradient Boosting, Logistic Regression, 
 - **Kết quả nổi bật (Independent Test, N = 20,005):**
-  - **XGBoost:** Test ROC-AUC = **0.8226**, Test PR-AUC = **0.7404**, Brier Score = **0.1580**, F1-Score = **0.6689** (Recall = 68.6%, Specificity = 79.7% tại Youden's J* = 0.489)
+  - **XGBoost:** Test ROC-AUC = **0.8226**, Test PR-AUC = **0.7404**, Brier Score = **0.1580**, F1-Score = **0.** (Recall = 68.%, Specificity = 79.7% tại Youden's J* = 0.489)
   - **Gradient Boosting:** Test ROC-AUC = **0.8226**, Test PR-AUC = **0.7383**, Brier Score = **0.1579**, F1-Score = **0.6701** (Recall = 70.9%, Specificity = 77.4% tại J* = 0.473)
-  - **Logistic Regression (Baseline EBM):** Test ROC-AUC = **0.8082**, Test PR-AUC = **0.7263**, Mortality Recall cao nhất = **73.0%**, Brier Score = **0.1640**, Calibration Slope = **1.010** (CITL = -0.0013)
+  - **Logistic Regression (Baseline EBM):** Test ROC-AUC = **0.8082**, Test PR-AUC = **0.7263**, Mortality Recall cao nhất = **73.1%**, Brier Score = **0.1640**, Calibration Slope = **1.010** (CITL = -0.0013)
 
 ## Cấu trúc thư mục
 
