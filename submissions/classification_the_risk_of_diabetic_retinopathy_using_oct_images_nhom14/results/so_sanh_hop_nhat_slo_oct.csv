@@ -1,0 +1,9 @@
+﻿3D,seed,auc_3d_mot_minh,w_chon_tren_val,auc_trung_binh_trong_so,tang_so_voi_3d,p_delong_tb_trong_so,auc_xep_chong,tang_so_voi_3d_2,p_delong_xep_chong,ban_ghi
+baseline,0,95.16,0.15,95.56,0.4,0.001,95.55,0.39,<0.001,Bang 4.15
+baseline,1,94.72,0.05,94.88,0.16,<0.001,95.06,0.34,0.002,Bang 4.15
+baseline,2,95.07,0.05,95.21,0.14,<0.001,95.37,0.3,0.001,Bang 4.15
+baseline - TB ± SD,,94.98 ± 0.23,,95.22 ± 0.34,+0.23,,95.33 ± 0.25,+0.34,,tinh lai tu 3 seed
+FIS c=0.5,0,95.43,0.0,95.43,0.0,—,95.66,0.23,<0.001,Bang 4.15
+FIS c=0.5,1,95.12,0.1,95.42,0.3,<0.001,95.47,0.35,<0.001,Bang 4.15
+FIS c=0.5,2,95.51,0.05,95.64,0.13,<0.001,95.78,0.27,0.007,Bang 4.15
+FIS c=0.5 - TB ± SD,,95.35 ± 0.21,,95.50 ± 0.12,+0.14,,95.64 ± 0.16,+0.28,,tinh lai tu 3 seed

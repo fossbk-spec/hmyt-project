@@ -1,0 +1,12 @@
+﻿yeu_to,thay_doi,tac_dong,nguon
+Chuan hoa dau vao (ImageNet augreg2),mean/std ImageNet -> 0.5,"+1.94 diem (p = 0.09, n = 3); hoi tu tot hon",Muc 4.2.2
+Tang cuong do sang ±10%,co -> khong,"<= 0.3 diem, khong co y nghia",Muc 4.2.2
+Seed,5 seed,"SD 1.30 (ImageNet), 0.57 (MAE); min-max 3.2 diem o ImageNet",Bang 4.3
+Chay lai cung seed (GPU khong tat dinh),2 lan chay MAE,<= 0.04 diem (3D tai lap den chu so thu tu),Bang 4.6
+Ngan sach epoch (MAE),20 -> 50 epoch,83.32 -> 83.25 (1 seed),Bang 4.7
+Pretrain 3D,Kinetics -> ngau nhien,-1.70 [-2.59; -0.86],Bang 4.10
+Do chinh xac so,fp32 -> fp16 (3D),1.7e-5,Bang 4.33
+Nguong van hanh,Youden -> 0.5 (3D seed 0),do nhay 90.4% -> 59.8%; do dac hieu 89.4% -> 97.7%,Muc 4.5
+Nguong theo nhom (3D seed 0),Youden rieng tung nhom chung toc,bAcc 0.879 / 0.897 / 0.895 (Asian / Black / White) khong hon nguong chung 0.899,Muc 4.5
+Cach chia OLIVES,theo benh nhan -> theo mat,+0.9 diem AUC [-1.0; +2.8] (lac quan),Bang 4.19
+Chon epoch theo validation,AUC validation - test,"+4.1 (ImageNet 0.5), +0.6 (MAE)",Bang 4.1

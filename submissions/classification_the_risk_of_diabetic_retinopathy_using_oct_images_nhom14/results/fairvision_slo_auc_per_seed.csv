@@ -1,0 +1,25 @@
+config,seed,test_auc_pct,source
+imagenet_norm05_aug,0,82.82,Bang 4.3
+imagenet_norm05_aug,1,81.6,Bang 4.3
+imagenet_norm05_aug,2,83.28,Bang 4.3
+imagenet_norm05_aug,3,81.07,Bang 4.3
+imagenet_norm05_aug,4,84.3,Bang 4.3
+imagenet_norm05_noaug,0,82.79,Bang 4.3
+imagenet_norm05_noaug,1,83.3,Bang 4.3
+imagenet_norm05_noaug,2,83.31,Bang 4.3
+imagenet_norm05_noaug,3,80.86,Bang 4.3
+imagenet_norm05_noaug,4,84.3,Bang 4.3
+mae_aug,0,83.32,Bang 4.3
+mae_aug,1,83.62,Bang 4.3
+mae_aug,2,83.18,Bang 4.3
+mae_aug,3,82.12,Bang 4.3
+mae_aug,4,83.28,Bang 4.3
+mae_noaug,0,83.38,Bang 4.3
+mae_noaug,1,83.64,Bang 4.3
+mae_noaug,2,83.11,Bang 4.3
+imagenet_wrongnorm_aug,0,81.39,Bang 4.3
+imagenet_wrongnorm_aug,1,81.41,Bang 4.3
+imagenet_wrongnorm_aug,2,79.98,Bang 4.3
+imagenet_wrongnorm_noaug,0,81.89,Bang 4.3
+imagenet_wrongnorm_noaug,1,80.55,Bang 4.3
+imagenet_wrongnorm_noaug,2,80.23,Bang 4.3

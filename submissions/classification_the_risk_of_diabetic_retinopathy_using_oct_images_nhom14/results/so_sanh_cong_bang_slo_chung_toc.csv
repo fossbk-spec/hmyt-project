@@ -1,0 +1,6 @@
+﻿cau_hinh,asian_16_duong_tb,asian_sd,black_59_tb,black_sd,white_186_tb,white_sd,es_auc_chung_toc_tb,es_auc_sd,mean_psd_tb,mean_psd_sd,max_psd_tb,max_psd_sd,es_auc_gioi_tb,es_auc_gioi_sd,es_auc_dan_toc_tb,es_auc_dan_toc_sd,ban_ghi
+"ImageNet norm 0.5, co TC",69.2,2.7,76.8,0.9,84.5,1.5,68.21,1.16,7.68,0.87,18.55,2.06,79.75,2.06,79.13,2.08,Bang 4.30
+"ImageNet norm 0.5, khong TC",70.7,1.2,77.3,1.4,84.7,1.7,69.38,1.1,6.98,0.43,16.81,1.12,80.18,1.69,79.63,0.85,Bang 4.30
+"MAE, co TC",80.4,2.6,76.0,0.6,84.5,0.8,74.65,1.7,4.39,0.49,10.16,1.39,81.86,0.39,78.87,1.58,Bang 4.30
+"MAE, khong TC",78.8,1.8,76.0,0.6,84.9,0.6,73.42,0.72,4.6,0.26,10.77,1.27,81.82,0.45,79.84,0.96,Bang 4.30
+"ImageNet norm sai, co TC",69.0,0.9,76.2,0.8,82.3,1.0,68.55,0.46,6.72,0.89,16.43,2.15,80.1,0.88,76.97,1.76,Bang 4.30

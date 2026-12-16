@@ -1,0 +1,10 @@
+﻿chi_so_test,bai_goc_truoc_FIS,bai_goc_sau_FIS,bai_goc_hieu,nhom_baseline_tb_sd,nhom_FIS_tb_sd,nhom_hieu_theo_seed_0_1_2,nhom_hieu_tb,nhom_ci95_thap,nhom_ci95_cao,ci_chua_0,cung_chieu_voi_bai,ban_ghi
+AUC tong,,,,94.98 ± 0.23,95.35 ± 0.21,+0.28; +0.39; +0.44,0.37,-0.03,0.79,Co,,Bang 4.12
+ES-AUC chung toc,81.97,85.78,3.81,87.61 ± 0.77,89.62 ± 0.56,+3.09; +0.73; +2.22,2.01,-0.47,3.76,Co,Co,"Bang 4.12, 4.14"
+Mean PSD chung toc (%),5.07,3.46,-1.61,3.54 ± 0.46,2.52 ± 0.22,-1.88; -0.29; -0.87,-1.01,-1.79,0.04,Co,Co,"Bang 4.12, 4.14"
+Max PSD chung toc (%),,,,7.54,5.91,-3.33; -0.24; -1.33,-1.63,-3.84,0.08,Co,,Bang 4.12
+AUC nhom Black,85.13,87.29,2.16,89.2,91.0,+2.82; +1.17; +1.42,1.81,0.62,3.33,Khong,Co,"Bang 4.12, 4.14"
+AUC nhom White,93.91,94.81,0.9,96.3,96.3,-0.20; +0.08; +0.24,0.04,-0.36,0.41,Co,Gan nhu khong doi,"Bang 4.12, 4.14"
+AUC nhom Asian (16 duong),95.94,94.7,-1.24,96.3,95.5,-2.51; +1.05; -1.12,-0.86,-2.59,0.17,Co,"Co (nhieu, 16 duong)","Bang 4.12, 4.14"
+ES-AUC gioi (khong nham toi),,,,,,+0.08; +0.80; +0.43,0.44,-0.31,1.33,Co,,Bang 4.12
+ES-AUC dan toc (khong nham toi),,,,,,+0.94; +0.90; +1.56,1.13,-0.41,3.13,Co,,Bang 4.12

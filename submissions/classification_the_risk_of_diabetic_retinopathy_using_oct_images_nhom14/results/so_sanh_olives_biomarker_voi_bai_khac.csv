@@ -1,0 +1,4 @@
+﻿bai,chia_tap,tien_xu_ly,ket_qua,so_thang_duoc,ban_ghi
+Kokilepersaud va cs [11],Theo mat 76/20; test can bang 500/500 tu 20 mat; encoder dong bang,"Random resized crop 224, lat, color jitter; ResNet-50",5 biomarker: AUROC 0.676 den 0.819 tuy phuong phap,Khong,Bang 4.25
+"VIP Cup giai nhat, Shahgir va cs [12]",5-fold CV; test cua cuoc thi,"384-512 px; mean 0.1706, std 0.2112; AdamW 3e-5","6 biomarker: F1 macro 0.724 (val, ensemble); 0.814 va 0.8527 (test 1, 2)",Khong (F1 macro),Bang 4.25
+Nhom 14,5 fold theo benh nhan,"224x224; (x/255 - 0.449)/0.226; ResNet-18 pretrain, 8 epoch","AUROC TB 5 biomarker 0.897 (5 seed, SD mau 0.003)",Khong (giao thuc khac),Bang 4.25

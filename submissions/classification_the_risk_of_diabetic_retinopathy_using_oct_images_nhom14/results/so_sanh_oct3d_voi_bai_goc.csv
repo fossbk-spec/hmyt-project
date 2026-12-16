@@ -1,0 +1,8 @@
+﻿nguon,mo_hinh_giao_thuc,n_seed,seed0,seed1,seed2,auc_tb,auc_sd,auc_tb_cong_tru_sd,hieu_so_voi_bai_goc_diem,so_thang_duoc,ghi_chu,ban_ghi
+Bai goc [1],"ResNet-18 kieu CIFAR -> 3D, khong pretrain, 50 epoch, chon epoch theo test",,,,,92.22,0.53,92.22 ± 0.53,,Moc chinh,Co the lac quan vi chon epoch theo test,"Bang 4.9, 4.11"
+Eye Fairness [2] (ban nop ICLR),"Nhu tren + FIS; 10 epoch, lr 1e-4",,,,,93.27,,93.27 (chung toc); 93.58 (thuoc tinh khac),,Gan bai,Ban nop hoi nghi,Bang 4.11
+FAS [3] ResNet-18 3D,Truoc -> sau FAS,,,,,,,87.6 -> 88.9 (ES-AUC chung toc 80.5 -> 85.2),,Khong,"FairVision30k, giao thuc khac",Bang 4.11
+FAS [3] DenseNet-121 3D,Truoc -> sau FAS,,,,,,,91.4 -> 92.4 (ES-AUC 81.2 -> 86.7),,Khong,"FairVision30k, giao thuc khac",Bang 4.11
+Nhom 14 - r3d_18 Kinetics (baseline),"r3d_18, 5 epoch, bs 8, lr 1e-4, AMP, dau vao 64x128x128",3,95.16,94.72,95.07,94.98,0.23,94.98 ± 0.23,2.76,Mot phan,Chon epoch theo validation; pretrain Kinetics khac bai,"Bang 4.9, 4.11"
+Nhom 14 - r3d_18 Kinetics + FIS (c=0.5),"r3d_18, 5 epoch, bs 8, lr 1e-4, AMP, dau vao 64x128x128",3,95.43,95.12,95.51,95.35,0.21,95.35 ± 0.21,3.13,Mot phan,Cach dien giai FIS cua nhom,"Bang 4.9, 4.11"
+Nhom 14 - r3d_18 khong pretrain,"r3d_18, 5 epoch, bs 8, lr 1e-4, AMP, dau vao 64x128x128",3,93.51,93.1,93.24,93.28,0.21,93.28 ± 0.21,1.06,Gan nhat,"Gan bai nhat ve giao thuc (khong pretrain); 5 epoch, 3 seed","Bang 4.9, 4.11"
