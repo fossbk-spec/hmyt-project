@@ -1,0 +1,8 @@
+# Python >= 3.10 (tested with Python 3.13 on 2026-12-12)
+# Install: pip install -r requirements.txt
+# Pinned versions verified by running src/stew_pipeline.py and src/evaluate_extended.py end to end.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
