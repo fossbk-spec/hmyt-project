@@ -1,1 +1,22 @@
-
+{
+  "title": "Ứng dụng học sâu trong phân vùng và phân loại xơ gan bằng ảnh MRI",
+  "group": "06",
+  "members": [
+    {
+      "student_id_1": "20233735"
+      "student_id_2": "20233772"
+    }
+  ],
+  "report": "report/Bao_cao_N06.pdf",
+  "slide": "slide/N06_Final.pptx",
+  "code": "src/",
+  "metrics_file": "results/metrics.csv",
+  "dataset": "CirrMRI600+",
+  "main_results": {
+    "segmentation_dice_test": 0.9487,
+    "slice_oof_qwk": 0.708,
+    "slice_oof_accuracy": 0.5635,
+    "patient_qwk": 0.7575,
+    "patient_accuracy": 0.6113
+  }
+}
