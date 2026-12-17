@@ -1,1 +1,9 @@
+Bộ dữ liệu: CirrMRI600+ (ảnh T2W)
+Nguồn: https://osf.io/cuk24/
+Ngày tải: 20/9/2026
+Giấy phép: Creative Commons Attribution 4.0 International (CC BY 4.0).
+Số ca dùng: 373 volume / 373 bệnh nhân, 7.752 lát có gan >= 0,5%
+Phân bố bệnh nhân: F0 55, F1 131, F2 114, F3 73
+Nhãn: xếp mức theo hình ảnh (healthy = F0, mild = F1, moderate = F2, severe = F3)
+Ảnh gốc không được đưa lên git.
 
