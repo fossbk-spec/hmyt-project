@@ -1,10 +1,13 @@
+
 {
   "title": "Ứng dụng học sâu trong phân vùng và phân loại xơ gan bằng ảnh MRI",
-  "group": "06",
+  "group": "N06",
   "members": [
     {
-      "student_id_1": "20233735"
-      "student_id_2": "20233772"
+      "student_id": "20233735"
+    },
+    {
+      "student_id": "20233772"
     }
   ],
   "report": "report/Bao_cao_N06.pdf",
@@ -20,3 +23,4 @@
     "patient_accuracy": 0.6113
   }
 }
+
