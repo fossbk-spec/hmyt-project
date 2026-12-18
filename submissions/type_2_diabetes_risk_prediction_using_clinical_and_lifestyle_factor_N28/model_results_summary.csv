@@ -1,0 +1,7 @@
+Model,Feature_Set,N_Train,N_Test,ROC_AUC,AUC_95CI,Balanced_Acc,Accuracy,F1_Score,Brier_Score,Cal_In_The_Large,Cal_Slope
+Logistic Regression (Baseline 1 - Core),Core (7 vars),69428,17358,0.798,0.7980 (0.7879-0.8081),0.723,0.7039,0.3808,0.1894,0.2756,0.9075
+Logistic Regression (Expanded),Expanded (12 vars),69428,17358,0.8019,0.8019 (0.7926-0.8116),0.7254,0.7064,0.3835,0.1876,0.2731,0.9117
+Random Forest,Expanded (12 vars),69428,17358,0.8,0.8000 (0.7911-0.8093),0.722,0.7348,0.3928,0.1633,0.2348,1.1014
+Linear SVM (Calibrated),Expanded (12 vars),69428,17358,0.8019,0.8019 (0.7926-0.8116),0.532,0.8787,0.129,0.0924,0.0,1.0182
+XGBoost,Expanded (12 vars),69428,17358,0.8074,0.8074 (0.7987-0.8166),0.73,0.6948,0.3824,0.1829,0.2523,0.9346
+LightGBM (Proposed),Expanded (12 vars),69428,17358,0.8072,0.8072 (0.7986-0.8166),0.7322,0.6955,0.3842,0.1822,0.2503,0.9285
