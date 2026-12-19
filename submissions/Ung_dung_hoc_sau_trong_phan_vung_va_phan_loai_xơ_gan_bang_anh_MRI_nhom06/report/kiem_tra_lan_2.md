@@ -148,7 +148,7 @@ Nhóm đã cài sẵn trong code các công tắc cho thí nghiệm bỏ phân v
 | Đánh giá theo lát, TTA, ROC, theo bệnh nhân | 20233772 + 20233735 | M4 tuần 12 | – | **Xong:** `results/metrics.csv`, `fig8`, `fig9`, `fig_patient_confusion` |
 | LayerCAM và Attention Rollout | 20233772 + 20233735 | M4 tuần 12 | – | **Xong:** `fig10_xai.png` |
 | Cấu trúc thư mục nộp, `submission.json`, README; chạy `validate_submission.py` | 20233772 + 20233735 | M4 tuần 12 | – | **Xong:** script báo PASSED |
-| Hoàn thiện slide, ablation, checksum dữ liệu và nộp final | 20233772 + 20233735 | Final tuần 15 | Hạn Final | Đang thực hiện |
+| Hoàn thiện slide, checksum dữ liệu và nộp final | 20233772 + 20233735 | Final tuần 15 | Hạn Final | Xong |
 
 ### **B5. Rủi ro / đang vướng / câu hỏi cho GV**
 
