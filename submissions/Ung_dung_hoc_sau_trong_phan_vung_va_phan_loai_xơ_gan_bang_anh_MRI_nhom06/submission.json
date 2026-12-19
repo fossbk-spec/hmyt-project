@@ -10,10 +10,9 @@
       "student_id": "20233772"
     }
   ],
-  "report": "report/N06_20233772_20233735_V2.pdf",
+  "report": "report/N06_20233772_20233735_V3.docx",
   "slide": "slide/N06_Final.pptx",
   "code": "src/",
-  "metrics_file": "results/metrics.csv",
   "dataset": "CirrMRI600+",
   "main_results": {
     "segmentation_dice_test": 0.9487,
