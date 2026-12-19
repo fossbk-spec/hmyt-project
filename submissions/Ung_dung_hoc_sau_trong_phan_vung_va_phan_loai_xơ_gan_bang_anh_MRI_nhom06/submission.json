@@ -1,0 +1,24 @@
+
+{
+  "topic_slug": "ung_dung_hoc_sau_trong_phan_vung_va_phan_loai_xo_gan_bang_anh_mri",
+  "topic_id": "CHUA_XAC_DINH",
+  "group_code": "N06",
+  "members": [
+    "20233735",
+    "20233772"
+  ]
+}
+  ],
+  "report": "report/N06_20233772_20233735_V3.docx",
+  "slide": "slide/N06_Final.pptx",
+  "code": "src/",
+  "dataset": "CirrMRI600+",
+  "main_results": {
+    "segmentation_dice_test": 0.9487,
+    "slice_oof_qwk": 0.708,
+    "slice_oof_accuracy": 0.5635,
+    "patient_qwk": 0.7575,
+    "patient_accuracy": 0.6113
+  }
+}
+

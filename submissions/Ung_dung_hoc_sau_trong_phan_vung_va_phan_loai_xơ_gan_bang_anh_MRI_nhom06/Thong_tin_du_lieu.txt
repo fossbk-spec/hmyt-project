@@ -1,0 +1,68 @@
+# THÔNG TIN DỮ LIỆU (DATASET METADATA)
+
+## 1. Nguồn dữ liệu
+- Tên: CirrMRI600+
+- Loại: MRI vùng bụng T1W và T2W, kèm mask gan
+- Nguồn tải: https://osf.io/cuk24/
+- Mã nguồn bộ dữ liệu: https://github.com/NUBagciLab/CirrMRI600Plus
+- Bài báo: Jha D. và cộng sự (2025). Large Scale MRI Collection and Segmentation of Cirrhotic Liver.
+  Scientific Data 12:896. https://doi.org/10.1038/s41597-025-05201-7
+- Bộ gốc: 628 ảnh MRI (310 T1W, 318 T2W), gần 40.000 lát có gán nhãn phân vùng
+- Ngày tải: 20/9/2026
+- Giấy phép: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+## 2. Phần dữ liệu đề tài sử dụng
+- MRI T2W dạng 3D NIfTI: 318 ca xơ gan và 55 người khỏe, tổng 373 bệnh nhân
+- Không sử dụng ảnh T1W
+
+| Tệp nạp trong notebook | Nội dung |
+|---|---|
+| cirr.zip | Ảnh và mask của bệnh nhân xơ gan (đọc thư mục Cirrhosis_T2_3D) |
+| healthy.zip | Ảnh và mask T2 của người khỏe (Healthy_subjects) |
+| T2_age_gender_evaluation.csv | Tuổi, giới, đánh giá hình ảnh của ca xơ gan |
+| Healthy_demographics.csv | Thông tin nhóm người khỏe |
+
+## 3. Nhãn
+Theo đánh giá hình ảnh học, không phải phân độ METAVIR từ sinh thiết.
+
+| Nhãn | Ý nghĩa | Bệnh nhân | Lát dùng phân loại |
+|---|---|---:|---:|
+| F0 | Người khỏe | 55 | 1.307 |
+| F1 | Nhẹ | 131 | 2.745 |
+| F2 | Vừa | 114 | 2.311 |
+| F3 | Nặng | 73 | 1.389 |
+| Tổng | | 373 | 7.752 |
+
+## 4. Tiền xử lý
+- Chuẩn hóa cường độ theo phân vị 0,5-99,5 của từng volume, cắt lát axial
+- Phân loại: chỉ giữ lát có gan >= 0,5% diện tích
+- Lọc median và CLAHE, đưa về 224 x 224
+
+## 5. Chia tập (theo bệnh nhân, seed 42)
+
+### 5.1. Phân vùng gan (80/10/10)
+| Tập | Bệnh nhân | Lát |
+|---|---:|---:|
+| Train | 298 | 7.370 |
+| Validation | 37 | 931 |
+| Test | 38 | 879 |
+| Tổng | 373 | 9.180 |
+
+Số lát nhiều hơn phần phân loại vì có giữ thêm một phần lát không có gan.
+
+### 5.2. Phân loại (StratifiedGroupKFold, 5 fold)
+| Fold | Train (bệnh nhân / lát) | Validation (bệnh nhân / lát) |
+|---|---|---|
+| 1 | 298 / 6.183 | 75 / 1.569 |
+| 2 | 298 / 6.199 | 75 / 1.553 |
+| 3 | 298 / 6.154 | 75 / 1.598 |
+| 4 | 299 / 6.302 | 74 / 1.450 |
+| 5 | 299 / 6.170 | 74 / 1.582 |
+
+Trong mỗi fold, không bệnh nhân nào xuất hiện ở cả train và validation.
+Phân loại không có tập test độc lập.
+
+## 6. Lưu ý sử dụng
+- Giữ nguyên dữ liệu gốc; không đưa ảnh MRI hoặc dữ liệu lớn lên GitHub.
+- Tuân thủ giấy phép của bộ dữ liệu.
+- Chỉ phục vụ học tập, nghiên cứu; không thay thế chẩn đoán y khoa.

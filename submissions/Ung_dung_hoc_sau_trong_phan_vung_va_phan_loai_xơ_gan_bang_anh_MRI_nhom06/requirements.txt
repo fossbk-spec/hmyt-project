@@ -1,0 +1,17 @@
+torch==2.11.0
+torchvision
+timm
+segmentation-models-pytorch
+albumentations
+grad-cam
+nibabel
+opencv-python-headless
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+seaborn
+tqdm
+gdown
