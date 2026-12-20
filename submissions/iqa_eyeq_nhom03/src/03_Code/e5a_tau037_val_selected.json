@@ -1,0 +1,13 @@
+{
+  "method": "post-hoc asymmetric Reject threshold, tau chosen on VALIDATION (largest tau with val Reject recall >= 0.80)",
+  "temperature": 0.8309,
+  "tau": 0.37,
+  "confusion_matrix_test": [[8062, 407, 2], [781, 3207, 570], [79, 620, 2521]],
+  "macro_f1": 0.8184,
+  "accuracy": 0.8487,
+  "sensitivity": {"Good": 0.9517, "Usable": 0.7036, "Reject": 0.7829},
+  "reject_leak": 699, "reject_to_good": 79, "reject_to_usable": 620, "usable_blocked": 570,
+  "baseline_argmax": {"reject_leak": 1052, "reject_to_usable": 973, "usable_blocked": 268, "macro_f1": 0.8121},
+  "paired_bootstrap": "leak reduction significant (2000 resamples)",
+  "source": "Team E5a run (validation-selected tau). Confusion matrix as shown on deck slide 22; metrics recomputed from it. Replace with the original e5a JSON from Drive if available."
+}
