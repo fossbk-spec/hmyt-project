@@ -204,6 +204,7 @@ Quy trình thực nghiệm gồm 15 script Python. Các script từ 01 đến 14
 | `10_evaluate_ci_calibration.py`, `11_shap_final_xgboost.py` | Tính khoảng tin cậy, calibration và SHAP. |
 | `12_fairness_analysis.py` đến `14_decision_curve_analysis.py` | Đánh giá theo nhóm, phân tích lỗi và DCA. |
 | `15_run_ablation.py` | Huấn luyện lại XGBoost cho cấu hình đầy đủ và 6 cấu hình bỏ nhóm biến. Xuất kết quả Validation và Test vào `ablation_rerun.csv`. |
+| `16_feature_selection.py` | Phân tích tương quan, xếp hạng SHAP, đánh giá đóng góp từng biến và so sánh mô hình đầy đủ với mô hình rút gọn. |
 
 ### 6. Kiểm tra tính toàn vẹn của dữ liệu và kết quả tái lập
 
