@@ -17,7 +17,7 @@ subtitle: "ET4248 Machine Learning in Healthcare — report v2 (20 December 2026
 | 2 | Abstract follows TRIPOD+AI for Abstracts | D;E | ◐ | Abstract: objective, data, model, main results with numbers, external validation and limitation. No registration or funding line (neither exists). |
 | 3a | Healthcare context and rationale, existing models | D;E | ✔ | Report §I-A (clinical motivation, Reject leakage) and §I-B (related work: MCF-Net, FGR-Net, VISTA and others). |
 | 3b | Target population, intended purpose in the care pathway, intended users | D;E | ✔ | §I-A: a gate placed after acquisition and before automated DR grading. Users are screening staff and camera operators, who retake rejected images. |
-| 3c | Known health inequalities between sociodemographic groups | D;E | ◐ | Not discussed beyond noting that EyeQ has no demographic metadata (§III-L, Datasheet §7). |
+| 3c | Known health inequalities between sociodemographic groups | D;E | ◐ | Not discussed beyond noting that EyeQ has no demographic metadata (§IV-B, Datasheet §7). |
 | 4 | Objectives; development and/or validation | D;E | ✔ | §I-C (contributions): development, internal validation and external evaluation. |
 | 5a | Data sources for development and evaluation; representativeness | D;E | ✔ | §II-A; Datasheet §1–3. EyeQ (EyePACS, US screening) is used for development and test; DRIMDB for external evaluation. Representativeness is limited (Datasheet §5, §7). |
 | 5b | Dates of data collection | D;E | N/A | Not documented in the public EyeQ/DRIMDB releases (Datasheet §3). |
@@ -41,7 +41,7 @@ subtitle: "ET4248 Machine Learning in Healthcare — report v2 (20 December 2026
 | 12f | Model updating after evaluation | E | ✔ | No updating on test data. On DRIMDB the frozen model and in-domain T were used (§III-J); target-domain recalibration is future work. |
 | 12g | How predictions were calculated for evaluation | E | ✔ | §II-H: temperature-scaled softmax, then the asymmetric rule (Eq. 6), with τ fixed on validation (Eq. 7). |
 | 13 | Class imbalance methods and recalibration | D;E | ✔ | Inverse-frequency class weights (§II-E); balanced weights in E7; temperature scaling (§II-F). The focal-loss variant is reported as a negative result (§III-G). |
-| 14 | Fairness approaches | D;E | ◐ | Cannot be assessed: no sociodemographic or device labels. Stated as a limitation (§III-L, Conclusion, Datasheet §7). |
+| 14 | Fairness approaches | D;E | ◐ | Cannot be assessed: no sociodemographic or device labels. Stated as a limitation (§IV-B, Conclusion, Datasheet §7). |
 | 15 | Model output and how thresholds were set | D | ✔ | 3-class probabilities; Reject if p_R ≥ τ. τ = 0.37 was chosen on validation by a pre-set recall target of 0.80 (§II-H). |
 | 16 | Differences between development and evaluation data | D;E | ✔ | §II-A, §III-J: DRIMDB uses a different camera and binary labels; the label mapping is given. |
 | 17 | Ethics approval and consent | D;E | ◐ | Secondary analysis of public de-identified data; no new collection (Datasheet §3). No ethics body was involved. |
@@ -49,8 +49,8 @@ subtitle: "ET4248 Machine Learning in Healthcare — report v2 (20 December 2026
 | 18b | Conflicts of interest | D;E | ◐ | None; to be stated in the final PDF footer if required by the course. |
 | 18c | Protocol availability | D;E | N/A | No pre-registered protocol (course project). The experiment plan is in the repo README. |
 | 18d | Registration | D;E | N/A | Not registered (course project). |
-| 18e | Data availability | D;E | ✔ | §III-L, Datasheet §6: EyeQ is public (labels on GitHub, images via Kaggle EyePACS); we redistribute no images. |
-| 18f | Code availability | D;E | ✔ | §III-L: all notebooks E1–E7 and result files are in the GitHub repo. |
+| 18e | Data availability | D;E | ✔ | §IV-B, Datasheet §6: EyeQ is public (labels on GitHub, images via Kaggle EyePACS); we redistribute no images. |
+| 18f | Code availability | D;E | ✔ | §IV-B: all notebooks E1–E7 and result files are in the GitHub repo. |
 | 19 | Patient and public involvement | D;E | ✔ | None (course project); stated here. |
 | 20a | Participant flow and outcome counts | D;E | ✔ | Table I (images, patients and class counts per subset). |
 | 20b | Characteristics overall and by source | D;E | ◐ | Class counts per subset (Table I); no demographics available. DRIMDB counts in §III-J. |
@@ -60,7 +60,7 @@ subtitle: "ET4248 Machine Learning in Healthcare — report v2 (20 December 2026
 | 23a | Performance with CIs, incl. key subgroups | D;E | ◐ | CIs for macro-F1, AUC and paired differences are reported. Subgroups by class (per-class sensitivity, Tables II, IV, V); sociodemographic subgroups are not possible. |
 | 23b | Heterogeneity across clusters | D;E | N/A | No cluster labels. |
 | 24 | Model updating results | E | N/A | No updating performed. |
-| 25 | Interpretation, incl. fairness, vs previous studies | D;E | ✔ | §III-I (comparison with the literature and why it is not directly comparable); Grad-CAM error analysis §III-F; Conclusion. |
+| 25 | Interpretation, incl. fairness, vs previous studies | D;E | ✔ | §III-I (comparison with the literature and why it is not directly comparable); Grad-CAM error analysis §III-F; Discussion §IV-A; Conclusion. |
 | 26 | Limitations | D;E | ✔ | §III-J (calibration collapse), §III-K (single seed, multiple comparisons), Conclusion (no demographic data). |
 | 27a | Handling of poor-quality or missing input | D | ✔ | This *is* the model's purpose: Reject images are routed to re-acquisition (§II-C, §II-H). |
 | 27b | User interaction and expertise required | D | ◐ | The gate runs automatically; the operator only retakes flagged images. No user study was done. |

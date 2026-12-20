@@ -316,7 +316,7 @@ confidence intervals. Differences between two models are tested with a
 difference is called significant when its 95\% interval excludes $0$.
 
 % =====================================================================
-\section{Results and Discussion}
+\section{Results}
 % =====================================================================
 
 \subsection{Experimental setup}
@@ -511,6 +511,7 @@ A1: + HSV, Lab, high-pass               & $0.877$ & $0.869$ & $423$ & $324$ \\
 \end{table}
 
 \subsection{E4: external validation and applicability}
+\label{sec:e4}
 On DRIMDB~\cite{sevik2014drimdb} ($651$ images: $376$ good, $275$ bad), the
 frozen model attains accuracy $0.667$, AUC $0.663$ (95\% CI $[0.623,0.703]$) and
 bad-image sensitivity $0.796$. Critically, the in-domain calibration does
@@ -522,6 +523,36 @@ images, versus about $216$ in the original paper) may contain augmented images,
 so this external estimate is indicative rather than definitive.
 
 \input{E6_section_v2.tex}
+
+% =====================================================================
+\section{Discussion}
+% =====================================================================
+
+\subsection{What the results mean}
+Three findings shape how the results should be read.
+
+\emph{The safety gain comes from the decision layer, not from the
+architecture.} The validated threshold removes $34\%$ of Reject leakage
+without retraining. Passed through the same protocol, a logistic regression
+on 26 classical quality features performs on par with FGR-Net
+(Section~\ref{sec:e7}).
+
+\emph{The remaining leakage has two different causes.} Most leaked images are
+Reject$\to$Usable cases that the model partly recognises, so a lower $\tau$
+can recover them. The $79$ Reject$\to$Good cases are invisible to FGR-Net
+($p_{\text{R}}<0.05$). Only a stronger representation reduces them: the
+ImageNet-pretrained backbones of E6 lower this count from $79$ to between $7$
+and $37$ (argmax, single seed).
+
+\emph{Extra colour spaces add little on top of a strong RGB backbone.} This
+agrees with the ablation in the MCF-Net paper on the same EyeQ test split.
+There, ResNet18 F-measure rose from $0.809$ with RGB input to $0.829$ with
+multi-colour-space fusion~\cite{fu2019mcfnet}. In our experiments, the
+high-pass branch was the one addition with a consistent, significant effect.
+
+\emph{Clinical implication.} Calibration collapsed under camera shift
+(DRIMDB, Section~\ref{sec:e4}). Any deployment of the gate therefore needs
+recalibration of $T$ and $\tau$ on local images before use.
 
 \subsection{Reporting guidelines, data and code availability}
 \begin{itemize}
@@ -566,13 +597,19 @@ confirmation of E6 combined with the validated gate, and local validation
 before any clinical use.
 
 % =====================================================================
-\section*{Acknowledgement / AI-use disclosure}
+\section*{AI and AI-Assisted Technologies Disclosure}
 % =====================================================================
-An AI assistant (Claude) was used to help scaffold code and draft this
-manuscript. All numerical results were produced by the team's own experiments
-and checked against the saved result files. All cited DOIs were checked against
-Crossref. No real patient data was provided to any AI tool. The team is fully
-responsible for the content.
+Tool: Claude (Anthropic), used through the claude.ai interface. It was used
+for three purposes. First, it scaffolded Colab notebook code (E5--E7) that the
+team then ran and checked on its own data. Second, it drafted and edited the
+text of this report, the slides, the datasheet and the TRIPOD+AI checklist.
+Third, it helped check consistency between reported numbers and the saved
+result files. All numerical results come from the team's own experiment runs
+and can be traced to the result files in the repository. All cited DOIs were
+checked against Crossref. No patient data or personal information was given to
+the tool. Important prompts are summarised in
+\texttt{docs/ai\_disclosure\_log.md}. The team takes full responsibility for
+the content of this report.
 
 % =====================================================================
 \begin{thebibliography}{00}
