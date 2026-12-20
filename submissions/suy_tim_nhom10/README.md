@@ -82,6 +82,52 @@ Hai tệp `ablation_results_full.csv` và `ablation_results_compact.csv` lưu k�
 - **Hiệu năng theo nhóm.** Độ nhạy ở nữ là 65,62% và ở nam là 64,79%. Ở nhóm từ 85 tuổi trở lên, độ nhạy là 55,43%, tương ứng tỷ lệ bỏ sót 44,57%. Trong nhóm có trường chủng tộc được gộp vào `Unknown`, mô hình phát hiện 3/37 lượt dương tính.
 - **Decision Curve Analysis.** Tại ngưỡng 0,30, lợi ích ròng của mô hình là 0,02496 (KTC 95% 0,01283–0,03679), so với −0,07151 khi can thiệp cho tất cả và 0 khi không can thiệp. Theo giả định DCA, chênh lệch tương đương 22,51 can thiệp không cần thiết có thể tránh trên 100 **lượt nhập viện** so với can thiệp cho tất cả. Tác động trong thực hành cần được đánh giá tiến cứu.
 
+## Feature Selection – Lựa chọn đặc trưng
+
+Nhóm thực hiện phân tích bổ sung nhằm đánh giá khả năng
+rút gọn bộ 41 biến đầu vào của XGBoost.
+
+Các phương pháp được khảo sát độc lập:
+
+- Phân tích tương quan Spearman trên Train, ngưỡng |ρ| ≥ 0,8.
+- Lần lượt loại từng biến và đánh giá thay đổi AP trên Validation.
+- Loại 5 biến chỉ báo sử dụng thuốc.
+- Xếp hạng SHAP trên Train và thử nghiệm Top 10, 15, 20, 25, 30, 35 biến.
+
+### Kết quả trên Validation
+
+| Phương pháp | Số biến | AP |
+|---|---:|---:|
+| Full model | 41 | 0.40709 |
+| Correlation filtering | 39 | 0.40749 |
+| Drop drug flags | 36 | 0.40712 |
+| Individual feature removal selection | 15 | 0.40148 |
+| Top 20 SHAP | 20 | 0.40752 |
+
+### So sánh trên Test
+
+| Chỉ số | Full model | Top 20 SHAP |
+|---|---:|---:|
+| Số biến gốc | 41 | 20 |
+| Số đặc trưng sau mã hóa | 111 | 82 |
+| ROC-AUC | 0.6633 | 0.6645 |
+| AP | 0.41428 | 0.41427 |
+| Sensitivity | 0.6479 | 0.6511 |
+| F1-score | 0.4411 | 0.4430 |
+| Net Benefit tại 0.30 | 0.02375 | 0.02475 |
+
+Cấu hình Top 20 SHAP giảm 51,22% số biến đầu vào.
+Kiểm tra với ba random seed chưa cho thấy sự cải thiện
+hiệu năng ổn định.
+
+Hai cấu hình được huấn luyện lại trong cùng thí nghiệm.
+Đây là phân tích bổ sung trên tập Test đã sử dụng trước đó.
+Kết quả Final Test chính thức được giữ nguyên.
+
+Mã nguồn: `src/16_feature_selection.py`
+
+Kết quả: `report/feature_selection/`
+
 ## Tái lập trên máy cục bộ
 
 ### 1. Môi trường và phiên bản thư viện
