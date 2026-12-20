@@ -1,0 +1,687 @@
+% =====================================================================
+% Machine Learning in Healthcare (ET4248) - Final Project Report (v2, 20 Dec 2026)
+% Group N03 - Fundus Image Quality Assessment on EyeQ
+% IEEE conference template (IEEEtran). Compile with pdfLaTeX; no external images.
+% v2 changes vs 30 Nov: tau chosen on validation (0.37) replaces the test-set sweep
+% choice; E6 (supplementary, after feedback) and E7 (logistic-regression baseline)
+% added; Grad-CAM error analysis; datasheet + TRIPOD+AI checklist referenced.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{url}
+
+% ---- E7 logistic-regression numbers (from milestone3_e7/e7_summary.csv) ----
+\input{e7_numbers.tex}
+
+\begin{document}
+
+\title{A Calibrated, Safety-Aware Quality Gate for Fundus Image Gradeability:\\
+Reducing Reject Leakage via Post-hoc Asymmetric Thresholding on EyeQ}
+
+\author{
+\IEEEauthorblockN{Group N03 --- 20233761, 20233768, 20233774}
+\IEEEauthorblockA{\textit{Course: Machine Learning in Healthcare (ET4248)} \\
+\textit{School of Electrical and Electronic Engineering} \\
+\textit{Hanoi University of Science and Technology}, Hanoi, Vietnam}
+}
+
+\maketitle
+
+\begin{abstract}
+Automated fundus image quality assessment (IQA) acts as a gate that must stop
+ungradable images before they reach a downstream diagnostic model. We reproduce
+FGR-Net, a reconstruction-learning classifier, on the EyeQ dataset
+(28{,}792 images; Good/Usable/Reject) under a strict patient-level split that
+eliminates data leakage. The leakage-free baseline reaches a macro-F1 of
+$0.812$, but its Reject sensitivity is only $0.673$: $1{,}052$ truly ungradable
+images ($33\%$ of the Reject class) are accepted as gradable. We call this
+error \emph{Reject leakage}, treat it as the clinically dominant error, and use
+Reject sensitivity as the primary safety metric. Temperature scaling lowers
+the expected calibration error (ECE) from $0.0297$ to $0.0114$. A
+\emph{post-hoc asymmetric threshold} on the calibrated Reject probability, with
+$\tau=0.37$ chosen on the validation set only, cuts Reject leakage by $34\%$
+($1{,}052\!\rightarrow\!699$, paired bootstrap significant). It raises Reject
+sensitivity to $0.783$ and keeps macro-F1 at $0.818$, without retraining. A
+retrained cost-sensitive focal loss fails (macro-F1 $0.753$). An interpretable
+logistic-regression baseline on 26 hand-crafted quality features reaches
+macro-F1 $0.822$ after the same gate, statistically indistinguishable from our
+FGR-Net reproduction; only ImageNet-pretrained backbones clearly exceed it. In a supplementary single-seed experiment run after
+reviewer feedback, an ImageNet-pretrained backbone and a high-pass input branch
+reduce leakage further. Cross-attention fusion of colour spaces shows no
+consistent benefit. External validation on DRIMDB exposes a calibration
+collapse (ECE $0.266$). We report following TRIPOD+AI and provide a datasheet.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fundus image quality assessment, gradeability, calibration, decision threshold,
+patient-level validation, EyeQ, TRIPOD+AI
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+\subsection{Clinical background and motivation}
+Colour fundus photography is the first-line modality for screening
+vision-threatening diseases such as diabetic retinopathy (DR), age-related
+macular degeneration and glaucoma. In large-scale and tele-ophthalmology
+screening, a substantial fraction of captured images are degraded by defocus,
+uneven illumination, low contrast or acquisition artefacts. An automated
+diagnostic model that receives such an image still produces an output. To the
+end user, that unreliable prediction looks the same as a confident correct
+one. An automated \emph{image quality assessment} (IQA) module therefore serves
+as a \emph{quality gate}. It sits \emph{before} the diagnostic stage and decides
+whether an image can be graded or must be re-acquired.
+
+The EyeQ benchmark formalises this task as a three-class problem:
+\textbf{Good} (directly gradable), \textbf{Usable} (partially gradable), and
+\textbf{Reject} (ungradable)~\cite{fu2019mcfnet}. Clinically, the costly error is
+not confusing Good with Usable. It is accepting a \textbf{Reject} image as
+gradable: that image passes the gate, is silently analysed by the diagnostic
+model, and a finding can be missed. We call this failure mode
+\emph{Reject leakage} and make it the focus of this study.
+
+\subsection{Related work}
+Deep learning dominates recent fundus IQA. MCF-Net~\cite{fu2019mcfnet} fuses
+three DenseNet-121 branches over the RGB, HSV and Lab colour spaces and introduced
+the EyeQ labelling that we adopt. FGR-Net~\cite{khalid2024fgrnet} couples an
+autoencoder (a VGG16-style encoder with a U-Net decoder) to a classifier, using
+image reconstruction as an auxiliary self-supervised signal and offering
+interpretability maps. VISTA~\cite{khalid2024vista} extends the
+split-and-reconstruct idea to high-resolution inputs. Multi-task and
+transformer-based variants target finer quality criteria~\cite{guo2024refined},
+while FundusQ-Net~\cite{abramovich2023fundusqnet} recasts quality as a regression
+score. Beyond standard fundus cameras, quality models have been built for mobile
+devices~\cite{perez2020lightweight}, for distinguishing disease from
+artefact~\cite{shi2022assessment}, for ultra-widefield
+imaging~\cite{uwf2025}, for infant RetCam photography~\cite{infant2025}, and for
+retinopathy of prematurity~\cite{coyner2019rop}.
+
+Three gaps recur across these works:
+\begin{itemize}
+\item \emph{(G1) Leakage-prone validation.} Most papers report high accuracy
+without stating a patient-level split. A patient contributes several correlated
+images, so an image-level split puts images of the same patient in both training
+and test sets, which inflates results.
+\item \emph{(G2) No calibration or uncertainty.} The reliability of the quality
+score is rarely reported, even though a gate acts on thresholds.
+\item \emph{(G3) No public external validation and no safety-specific metric.}
+Models are tuned for overall accuracy or F1, not for the rate at which
+ungradable images leak through.
+\end{itemize}
+
+\subsection{Objectives and contributions}
+This paper addresses G1--G3 for the FGR-Net baseline. Our contributions are:
+\begin{itemize}
+\item A leakage-free reproduction of FGR-Net on EyeQ using a strict
+patient-level split with an explicit disjointness assertion, giving an honest
+baseline (macro-F1 $0.812$).
+\item A \emph{safety-centred evaluation}: we define Reject leakage and adopt
+Reject sensitivity as the primary metric. This reveals that $33\%$ of Reject
+images are accepted by the baseline.
+\item A \emph{post-hoc asymmetric threshold}, chosen on validation data only,
+that removes $34\%$ of Reject leakage without retraining and without loss of
+macro-F1. It is combined with temperature-scaling calibration.
+\item Two reference points: an interpretable logistic-regression baseline on
+hand-crafted quality features (E7), and a reported \emph{negative result}
+(focal-loss retraining, E5b).
+\item A supplementary, single-seed ablation (E6) of multi-colour-space inputs,
+a high-pass branch and cross-attention fusion, with a backbone-matched control.
+\item External validation on DRIMDB, a Grad-CAM error analysis, a dataset
+datasheet and a completed TRIPOD+AI checklist~\cite{collins2024tripod}.
+\end{itemize}
+
+% =====================================================================
+\section{Methodology}
+% =====================================================================
+
+\subsection{Dataset description}
+EyeQ~\cite{fu2019mcfnet} is a quality-annotated subset of the EyePACS DR
+screening collection. It contains $28{,}792$ colour fundus images
+labelled into three gradeability classes: Good ($16{,}818$), Usable ($6{,}434$)
+and Reject ($5{,}540$), a moderately imbalanced distribution. We use the
+official EyeQ test partition as the held-out test set and carve a
+validation set from the training pool. All splits are made at the
+\emph{patient} level (Section~\ref{sec:split}). FGR-Net inputs are resized to
+$480\times480$. The release carries no demographic or device metadata. The full
+dataset description is given in the accompanying datasheet~\cite{gebru2021datasheets}
+(supplementary file \texttt{N03\_Datasheet\_EyeQ}). For external validation we
+use DRIMDB~\cite{sevik2014drimdb}, an independent dataset acquired with a
+different camera. Its ``good'' images map to \emph{gradable} and its ``bad''
+images to \emph{ungradable}, giving a binary distribution-shift test.
+
+\subsection{Zero-leakage patient-level split}
+\label{sec:split}
+Let $\mathcal{D}=\{(x_i,y_i,\pi_i)\}$ where $\pi_i$ is the patient identifier
+parsed from the image name. We form training, validation and test index sets
+$\mathcal{I}_{\text{tr}},\mathcal{I}_{\text{va}},\mathcal{I}_{\text{te}}$ with a
+group-aware split such that
+\begin{equation}
+\Pi(\mathcal{I}_a)\cap\Pi(\mathcal{I}_b)=\varnothing,\quad
+\forall\, a\neq b\in\{\text{tr},\text{va},\text{te}\},
+\end{equation}
+where $\Pi(\cdot)$ denotes the set of patient identifiers. The disjointness is
+asserted programmatically at run time (a ``zero-leakage check''). Any patient
+appearing in two pools is dropped from training. This directly mitigates gap G1.
+Every experiment (E1--E7) reuses the same split code and seed.
+
+\subsection{System architecture}
+We reproduce FGR-Net~\cite{khalid2024fgrnet} as the backbone of the gate. The
+model has three parts:
+\begin{itemize}
+\item an \textbf{encoder} $E$ of five VGG16-style convolutional blocks that maps
+an input $x\in\mathbb{R}^{3\times480\times480}$ to a bottleneck
+$b=E(x)\in\mathbb{R}^{512\times15\times15}$;
+\item a \textbf{U-Net decoder} $D$ with skip connections that reconstructs the
+input, $\hat{x}=D(b,\,s)\in[0,1]^{3\times480\times480}$, where $s$ are the
+encoder skip features;
+\item a \textbf{classifier} $C$ that applies global average pooling to $b$
+followed by four fully-connected layers, producing logits
+$z=C(\text{GAP}(b))\in\mathbb{R}^{3}$.
+\end{itemize}
+The reconstruction branch is an auxiliary self-supervised task that regularises
+the shared representation. It is used only during training and is discarded at
+inference. The data flow is
+\emph{Acquisition $\rightarrow$ Preprocessing $\rightarrow$ Encoder features
+$\rightarrow$ Gate decision}, and Reject images are routed back for
+re-acquisition.
+
+\subsection{Feature extraction via reconstruction learning}
+The discriminative representation is the pooled bottleneck
+$f(x)=\text{GAP}(E(x))\in\mathbb{R}^{512}$. Training classification together
+with reconstruction forces $f(x)$ to keep information about global image
+fidelity (sharpness, illumination, contrast). These are exactly the properties
+that separate gradable from ungradable images. The class posterior is obtained
+with a temperature-scaled softmax (Section~\ref{sec:calib}):
+\begin{equation}
+p_k(x)=\frac{\exp(z_k/T)}{\sum_{j=1}^{3}\exp(z_j/T)},\qquad k\in\{\text{G,U,R}\}.
+\end{equation}
+
+\subsection{Training objective and optimisation}
+The network is trained end-to-end with a joint objective that balances
+reconstruction and classification:
+\begin{equation}
+\mathcal{L}=\alpha\,\underbrace{\lVert \hat{x}-x\rVert_2^2}_{\text{MSE}}
++(1-\alpha)\,\underbrace{\mathrm{CE}_{w}(z,y)}_{\text{weighted cross-entropy}},
+\quad \alpha=0.5,
+\label{eq:loss}
+\end{equation}
+where $\mathrm{CE}_w$ is a class-weighted cross-entropy with inverse-frequency
+weights $w_k \propto N/(3N_k)$ to counter class imbalance. Optimisation uses Adam
+(learning rate $10^{-3}$, weight decay $10^{-4}$), mixed-precision training, and
+early stopping on the validation macro-F1.
+
+\subsection{Calibration}
+\label{sec:calib}
+A gate acts on probability thresholds, so the scores must be
+\emph{calibrated}. We apply post-hoc temperature scaling~\cite{guo2017calibration}:
+a single scalar $T>0$ is fitted on the validation set by minimising negative
+log-likelihood. This leaves the predicted class unchanged. Calibration quality
+is measured by the expected calibration error,
+\begin{equation}
+\mathrm{ECE}=\sum_{m=1}^{M}\frac{|B_m|}{n}\,
+\bigl|\,\mathrm{acc}(B_m)-\mathrm{conf}(B_m)\,\bigr|,
+\end{equation}
+with $M=15$ confidence bins $B_m$.
+
+\subsection{Safety metric: Reject leakage}
+Let the confusion matrix be $\mathbf{C}$ with rows indexed by the true class
+(Good, Usable, Reject). We define \emph{Reject leakage} as the number of truly
+ungradable images accepted as gradable,
+\begin{equation}
+\mathrm{Leak_R}=C_{\text{R,G}}+C_{\text{R,U}},
+\end{equation}
+and take Reject sensitivity $C_{\text{R,R}}/\sum_j C_{\text{R},j}$ as the primary
+safety metric, reported alongside macro-F1. We also report the cost side:
+\emph{Usable blocked} $=C_{\text{U,R}}$, the number of usable images sent for
+an unnecessary retake.
+
+\subsection{Proposed intervention: post-hoc asymmetric thresholding}
+\label{sec:tau}
+The dominant risk is one-directional (letting Reject through). We therefore
+replace the symmetric $\arg\max$ rule with an asymmetric one that is biased
+towards flagging Reject. Given calibrated probabilities $p(x)$ and a threshold
+$\tau\in(0,1)$,
+\begin{equation}
+\hat{y}(x)=
+\begin{cases}
+\text{Reject}, & p_{\text{R}}(x)\ge\tau,\\[2pt]
+\arg\max_{k\in\{\text{G,U}\}} p_k(x), & \text{otherwise.}
+\end{cases}
+\label{eq:rule}
+\end{equation}
+Lowering $\tau$ catches more ungradable images (higher Reject sensitivity, lower
+leakage). The cost is that some borderline Usable images are pushed to Reject.
+This is the \emph{safe} direction, because a rejected image is only re-acquired.
+The method needs \emph{no retraining}: it operates on the frozen baseline.
+
+\textbf{Choosing $\tau$ without test leakage.} $\tau$ is selected on the
+\emph{validation} set only. We take the largest value on a $0.01$ grid in
+$[0.05,0.95]$ whose validation Reject recall is at least $0.80$:
+\begin{equation}
+\tau^\star=\max\{\tau:\ \mathrm{Recall}_{\text{R}}^{\text{val}}(\tau)\ge0.80\}.
+\label{eq:taurule}
+\end{equation}
+The test set is then evaluated once. The $0.80$ target was fixed before any
+test result was seen. (In our 30 November draft, operating points were read off
+a test-set sweep. That choice used the test labels, so we have replaced it.)
+
+\subsection{Interpretable baseline: logistic regression (E7)}
+\label{sec:lr}
+As a simple, transparent reference, we fit a multinomial logistic regression on
+26 hand-crafted image-quality features. All features are measured inside the
+fundus disc at $512\times512$ and fall into six groups:
+\begin{itemize}
+\item \emph{field of view}: share of the image covered by the fundus disc;
+\item \emph{brightness}: mean, standard deviation, 5th/50th/95th percentiles
+and skewness of Lab lightness, plus dark and saturated pixel shares;
+\item \emph{colour}: R, G and B means, green standard deviation, HSV
+saturation and colourfulness;
+\item \emph{contrast}: Michelson contrast and histogram entropy;
+\item \emph{sharpness}: Laplacian variance, mean gradient, high-pass energy,
+high-to-low spatial-frequency ratio and edge density;
+\item \emph{illumination and vessels}: illumination non-uniformity,
+centre/periphery brightness ratio, and green-channel black-hat vessel response.
+\end{itemize}
+Features are standardised, and classes are weighted by inverse frequency. The
+inverse regularisation strength $C\in\{10^{-3},\dots,10^{2}\}$ is chosen on
+validation macro-F1. The logistic-regression scores then pass through
+\emph{the same} temperature scaling and $\tau$ rule (Eq.~\eqref{eq:taurule}), so
+the comparison with FGR-Net isolates the model.
+
+\subsection{Ablation: cost-sensitive focal loss}
+As an alternative we retrain the classifier with a class-weighted focal
+loss~\cite{lin2017focal} and an extra penalty on the Reject class,
+\begin{equation}
+\mathcal{L}_{\text{foc}}=-\sum_i w_{y_i}\,(1-p_{y_i})^{\gamma}\,\log p_{y_i},
+\quad \gamma=2,\ w_{\text{R}}\!\leftarrow\!2w_{\text{R}}.
+\end{equation}
+The split, architecture and optimiser are identical to the baseline, so the
+only changed variable is the classification loss.
+
+\subsection{Statistical analysis}
+All metrics are computed on the held-out official EyeQ test set
+($16{,}249$ images, $3{,}220$ Reject). We use $2{,}000$ bootstrap resamples for
+confidence intervals. Differences between two models are tested with a
+\emph{paired} bootstrap, which resamples the same test images for both models. A
+difference is called significant when its 95\% interval excludes $0$.
+
+% =====================================================================
+\section{Results}
+% =====================================================================
+
+\subsection{Experimental setup}
+The experiments form an ablation chain:
+\begin{itemize}
+\item E1: leakage-free baseline;
+\item E2: calibration;
+\item E3: selective prediction;
+\item E4: external validation;
+\item E5a: proposed asymmetric threshold;
+\item E5b: focal-loss ablation;
+\item E7: logistic-regression baseline;
+\item E6: supplementary multi-colour-space ablation, run after reviewer
+feedback (Section~\ref{sec:e6}).
+\end{itemize}
+The patient-level split is summarised in Table~\ref{tab:split}.
+
+\begin{table}[t]
+\caption{Zero-leakage patient-level split of EyeQ (images per class G/U/R).}
+\label{tab:split}
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Subset & Images & Patients & Good / Usable / Reject \\
+\midrule
+Train & $11{,}281$ & $7{,}752$ & $7{,}480$ / $1{,}694$ / $2{,}107$ \\
+Validation & $1{,}262$ & $862$ & $867$ / $182$ / $213$ \\
+Test (official) & $16{,}249$ & $12{,}048$ & $8{,}471$ / $4{,}558$ / $3{,}220$ \\
+\midrule
+Patient overlap & \multicolumn{3}{c}{$0$ (zero-leakage check: PASS)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{E1: leakage-free baseline}
+The honest baseline reaches macro-F1 $0.812$ (95\% CI $[0.805,0.819]$) and
+overall accuracy $0.846$. Per-class behaviour (Table~\ref{tab:baseline}) exposes
+the problem. Good is easy (sensitivity $0.952$), but Reject is the weakest class
+(sensitivity $0.673$). The confusion matrix (Table~\ref{tab:cm}) shows that
+$1{,}052$ Reject images are accepted as gradable ($79$ as Good, $973$ as
+Usable). This is the Reject leakage this work targets.
+
+\begin{table}[t]
+\caption{E1 baseline: per-class sensitivity and specificity.}
+\label{tab:baseline}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Class & Sensitivity & Specificity \\
+\midrule
+Good   & $0.952$ & $0.889$ \\
+Usable & $0.770$ & $0.882$ \\
+Reject & $\mathbf{0.673}$ & $0.979$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{E1 baseline confusion matrix (rows: true class).}
+\label{tab:cm}
+\centering
+\begin{tabular}{lccc}
+\toprule
+True $\backslash$ Pred & Good & Usable & Reject \\
+\midrule
+Good   & $8062$ & $408$  & $1$    \\
+Usable & $781$  & $3509$ & $268$  \\
+Reject & $\mathbf{79}$ & $\mathbf{973}$ & $2168$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{E2: calibration}
+Temperature scaling with $T=0.831$ reduces ECE from $0.0297$ to $0.0114$
+($-61.7\%$) without changing any predicted label, so macro-F1 is unchanged at
+$0.812$. The fitted $T<1$ indicates that the reconstruction-regularised model
+is mildly \emph{under}-confident in-domain. The calibrated probabilities are the
+input to the thresholding rule of Eq.~\eqref{eq:rule}.
+
+\subsection{E3: selective prediction}
+We add a confidence-based reject option, which abstains on the least certain
+inputs. It yields a risk--coverage trade-off with an area under the
+risk--coverage curve of $\mathrm{AURC}=0.057$. Accuracy on the retained set
+rises as coverage falls, confirming that the calibrated scores carry useful
+uncertainty.
+
+\subsection{E5a: proposed asymmetric threshold}
+The validation rule (Eq.~\eqref{eq:taurule}) selects $\tau^\star=0.37$. On the
+test set, Reject leakage falls from $1{,}052$ to $699$ ($-34\%$), and Reject
+sensitivity rises from $0.673$ to $0.783$. Macro-F1 does not drop; it rises
+slightly to $0.818$. A paired bootstrap ($2{,}000$ resamples) confirms that the
+leakage reduction is significant. All of the gain comes from Reject images that
+the baseline called Usable ($353$ recovered). None of the $79$ Reject$\to$Good
+errors is recovered (Section~\ref{sec:gradcam}). The price is $302$
+additional Usable images sent for re-acquisition ($268\!\rightarrow\!570$). For context,
+Table~\ref{tab:sweep} shows how the test metrics vary with $\tau$. This table
+is a \emph{post-hoc sensitivity analysis}; it was not used to choose $\tau$.
+
+\begin{table}[t]
+\caption{E5a. Bold row: $\tau$ selected on validation. Other rows: post-hoc
+test sensitivity analysis (not used for selection).}
+\label{tab:sweep}
+\centering
+\begin{tabular}{lccc}
+\toprule
+$\tau$ & macro-F1 & Rej.\ sens & $\mathrm{Leak_R}$ \\
+\midrule
+argmax (E1) & $0.812$ & $0.673$ & $1052$ \\
+$0.45$ & $0.817$ & $0.716$ & $914$ \\
+$0.40$ & $0.819$ & $0.757$ & $783$ \\
+$\mathbf{0.37}$ (val.) & $\mathbf{0.818}$ & $\mathbf{0.783}$ & $\mathbf{699}$ \\
+$0.35$ & $0.816$ & $0.794$ & $663$ \\
+$0.30$ & $0.810$ & $0.823$ & $569$ \\
+$0.25$ & $0.801$ & $0.851$ & $480$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error analysis with Grad-CAM}
+\label{sec:gradcam}
+We generated $139$ Grad-CAM maps at the last encoder block ($81$\,ms per image
+on a T4 GPU) for correct and leaked Reject images.
+\begin{itemize}
+\item \textbf{Reject$\to$Good} errors look like ``nothing seen''. All $79$ have
+$p_{\text{R}}<0.05$, so no reasonable $\tau$ reaches them. Five of them are
+almost completely black images.
+\item \textbf{Reject$\to$Usable} errors look like ``partly seen''. Here
+$353/973$ ($36\%$) cross $\tau^\star$.
+\end{itemize}
+This explains why a decision-layer fix reduces R$\to$U but not R$\to$G leakage.
+R$\to$G errors need a model that represents the defect, motivating E6.
+
+\subsection{E5b: focal-loss ablation (negative result)}
+Retraining with the Reject-boosted focal loss \emph{underperforms} the baseline
+on every axis: macro-F1 $0.753$, Reject leakage $1{,}172$ (worse), Reject
+sensitivity $0.636$ and Usable sensitivity $0.642$. We attribute this to the
+joint objective of Eq.~\eqref{eq:loss}. With $\alpha=0.5$, half the gradient
+comes from reconstruction, and the focal modulation $(1-p)^{\gamma}$ further
+shrinks the classification term, starving the classifier. For this
+reconstruction-coupled architecture, safety is better improved at the
+\emph{decision layer} (E5a) than by reshaping the loss.
+
+\subsection{E7: logistic-regression baseline}
+\label{sec:e7}
+The selected regularisation is $C=\LRC{}$. Table~\ref{tab:compare} gives its
+argmax and gated rows. Without the gate, logistic regression reaches macro-F1
+\LRargF{} with Reject sensitivity \LRargS{} and leakage \LRargL{}. Through the
+same gate ($T=\LRT{}$, $\tau=\LRtau{}$) it reaches macro-F1 \LRgF{}, Reject
+sensitivity \LRgS{} and leakage \LRgL{}. \LRsentence{}
+
+The coefficients make the model transparent. \LRcoefsentence{}
+
+\subsection{Comparison}
+Table~\ref{tab:compare} brings the configurations together. Literature numbers
+(MCF-Net~\cite{fu2019mcfnet}, FGR-Net~\cite{khalid2024fgrnet},
+VISTA~\cite{khalid2024vista}) are higher than our baseline but \emph{not
+directly comparable}. Those papers do not assert a patient-level split and do
+not report calibration or a public external test. In addition, we reimplement
+FGR-Net rather than run the authors' code. Within our own protocol, the
+logistic-regression baseline (E7) is on par with FGR-Net, which shows that the
+gain comes from the protocol (split, calibration, validated $\tau$) rather than
+from the architecture. Our main result remains FGR-Net $+$ $T$ $+$ $\tau$. The E6 rows are supplementary and come from a single seed.
+
+\begin{table}[t]
+\caption{Comparison on the EyeQ test set ($3{,}220$ Reject). Literature numbers
+use different, non-patient-level protocols. U-blk: Usable images blocked.}
+\label{tab:compare}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & macro-F1 & Rej.\ sens & $\mathrm{Leak_R}$ & U-blk \\
+\midrule
+MCF-Net~\cite{fu2019mcfnet} (lit.)      & $\sim0.855$ & -- & -- & -- \\
+FGR-Net~\cite{khalid2024fgrnet} (lit.)  & $0.878$ & -- & -- & -- \\
+VISTA~\cite{khalid2024vista} (lit.)     & $0.887$ & -- & -- & -- \\
+\midrule
+LogReg, 26 features (E7)                & \LRargF{} & \LRargS{} & \LRargL{} & \LRargU{} \\
+LogReg $+T+\tau$ (E7)                   & \LRgF{} & \LRgS{} & \LRgL{} & \LRgU{} \\
+\midrule
+FGR-Net, E1 baseline (ours)             & $0.812$ & $0.673$ & $1052$ & $268$ \\
+E5b focal retrain                       & $0.753$ & $0.636$ & $1172$ & -- \\
+\textbf{FGR-Net $+T+\tau$ (E5a, main)}  & $\mathbf{0.818}$ & $\mathbf{0.783}$ & $\mathbf{699}$ & $570$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Supplementary, single seed (E6, argmax):}} \\
+R0: ResNet18, RGB                       & $0.865$ & $0.836$ & $528$ & $295$ \\
+A1: + HSV, Lab, high-pass               & $0.877$ & $0.869$ & $423$ & $324$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{E4: external validation and applicability}
+\label{sec:e4}
+On DRIMDB~\cite{sevik2014drimdb} ($651$ images: $376$ good, $275$ bad), the
+frozen model attains accuracy $0.667$, AUC $0.663$ (95\% CI $[0.623,0.703]$) and
+bad-image sensitivity $0.796$. Critically, the in-domain calibration does
+\emph{not} transfer: ECE rises from $0.011$ to $0.266$, roughly a
+$24\times$ degradation. This calibration collapse under distribution shift is the
+largest applicability risk. It motivates target-domain recalibration and
+distribution-aware augmentation as future work. DRIMDB as distributed ($651$
+images, versus about $216$ in the original paper) may contain augmented images,
+so this external estimate is indicative rather than definitive.
+
+\input{E6_section_v2.tex}
+
+% =====================================================================
+\section{Discussion}
+% =====================================================================
+
+\subsection{What the results mean}
+Three findings shape how the results should be read.
+
+\emph{The safety gain comes from the decision layer, not from the
+architecture.} The validated threshold removes $34\%$ of Reject leakage
+without retraining. Passed through the same protocol, a logistic regression
+on 26 classical quality features performs on par with FGR-Net
+(Section~\ref{sec:e7}).
+
+\emph{The remaining leakage has two different causes.} Most leaked images are
+Reject$\to$Usable cases that the model partly recognises, so a lower $\tau$
+can recover them. The $79$ Reject$\to$Good cases are invisible to FGR-Net
+($p_{\text{R}}<0.05$). Only a stronger representation reduces them: the
+ImageNet-pretrained backbones of E6 lower this count from $79$ to between $7$
+and $37$ (argmax, single seed).
+
+\emph{Extra colour spaces add little on top of a strong RGB backbone.} This
+agrees with the ablation in the MCF-Net paper on the same EyeQ test split.
+There, ResNet18 F-measure rose from $0.809$ with RGB input to $0.829$ with
+multi-colour-space fusion~\cite{fu2019mcfnet}. In our experiments, the
+high-pass branch was the one addition with a consistent, significant effect.
+
+\emph{Clinical implication.} Calibration collapsed under camera shift
+(DRIMDB, Section~\ref{sec:e4}). Any deployment of the gate therefore needs
+recalibration of $T$ and $\tau$ on local images before use.
+
+\subsection{Reporting guidelines, data and code availability}
+\begin{itemize}
+\item \emph{TRIPOD+AI.} Each of the 27 items of TRIPOD+AI~\cite{collins2024tripod}
+is mapped to the section of this report that addresses it, or marked
+not applicable with a reason (supplementary file
+\texttt{N03\_TRIPOD-AI\_Checklist}). Two items cannot be fully met with EyeQ,
+because the release has no demographic or device metadata. These are fairness
+across sociodemographic groups (item 14) and subgroup performance (item 23a).
+We state this as a limitation.
+\item \emph{PROBAST+AI.} The residual risk of bias is concentrated in the
+\emph{analysis} domain of the baseline literature: no leakage control, no
+calibration and no external test. Our pipeline mitigates each of these.
+\item \emph{Data and code.} The datasheet~\cite{gebru2021datasheets} documents
+EyeQ as used. EyeQ is public and de-identified; we redistribute no images and
+use no private patient data. All notebooks (E1--E7), result files and the split
+code are in the project repository at \GITHUBURL{}.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+We built a leakage-free, calibrated and safety-aware fundus quality gate on
+EyeQ. The clinically dominant error is ungradable \emph{Reject} images leaking
+through as gradable. A more expensive retrained loss failed to reduce it. A
+simple post-hoc asymmetric threshold on calibrated probabilities did: with
+$\tau$ chosen on validation, it removes $34\%$ of Reject leakage without
+retraining and without loss of macro-F1. Our proposed gate is therefore FGR-Net
+$+$ temperature scaling $+$ asymmetric Reject thresholding. Clinically, the
+method is attractive because it is tunable, training-free and biases errors
+towards the safe action (re-acquisition). \LRconclusion{}
+
+The supplementary E6 results suggest where the next gains lie. A pretrained
+backbone and a high-pass input branch reduced both total leakage and the
+dangerous Reject$\to$Good errors. These results come from a single seed and do
+not replace the main model until they are confirmed with more seeds.
+
+The main limitations are the calibration collapse under distribution shift
+(DRIMDB) and the lack of demographic metadata for a fairness analysis. Future
+work will address these with target-domain recalibration, multi-seed
+confirmation of E6 combined with the validated gate, and local validation
+before any clinical use.
+
+% =====================================================================
+\section*{AI and AI-Assisted Technologies Disclosure}
+% =====================================================================
+Tool: Claude (Anthropic), used through the claude.ai interface. It was used
+for three purposes. First, it scaffolded Colab notebook code (E5--E7) that the
+team then ran and checked on its own data. Second, it drafted and edited the
+text of this report, the slides, the datasheet and the TRIPOD+AI checklist.
+Third, it helped check consistency between reported numbers and the saved
+result files. All numerical results come from the team's own experiment runs
+and can be traced to the result files in the repository. All cited DOIs were
+checked against Crossref. No patient data or personal information was given to
+the tool. Important prompts are summarised in
+\texttt{docs/ai\_disclosure\_log.md}. The team takes full responsibility for
+the content of this report.
+
+% =====================================================================
+\begin{thebibliography}{00}
+
+\bibitem{fu2019mcfnet} H. Fu \textit{et al.}, ``Evaluation of retinal image
+quality assessment networks in different color-spaces,'' in \textit{MICCAI},
+2019, pp.~48--56. doi:10.1007/978-3-030-32239-7\_6.
+
+\bibitem{khalid2024fgrnet} S. Khalid \textit{et al.}, ``FGR-Net: Interpretable
+fundus image gradeability classification based on deep reconstruction learning,''
+\textit{Expert Syst.\ Appl.}, vol.~238, p.~121644, 2024.
+doi:10.1016/j.eswa.2023.121644.
+
+\bibitem{khalid2024vista} S. Khalid \textit{et al.}, ``VISTA: vision improvement
+via split and reconstruct deep neural network for fundus image quality
+assessment,'' \textit{Neural Comput.\ Appl.}, 2024.
+doi:10.1007/s00521-024-10174-6.
+
+\bibitem{guo2024refined} Y. Guo \textit{et al.}, ``Refined image quality
+assessment for color fundus photography based on deep learning,'' \textit{Digit.\
+Health}, vol.~10, 2024. doi:10.1177/20552076231207582.
+
+\bibitem{abramovich2023fundusqnet} O. Abramovich \textit{et al.},
+``FundusQ-Net: a regression quality assessment deep learning algorithm for fundus
+images quality grading,'' \textit{Comput.\ Methods Programs Biomed.}, vol.~239,
+p.~107522, 2023. doi:10.1016/j.cmpb.2023.107522.
+
+\bibitem{perez2020lightweight} A. D. P\'erez \textit{et al.}, ``A lightweight
+deep learning model for mobile eye fundus image quality assessment,'' in
+\textit{Proc.\ SPIE}, vol.~11330, 2020. doi:10.1117/12.2547126.
+
+\bibitem{shi2022assessment} C. Shi \textit{et al.}, ``Assessment of image quality
+on color fundus retinal images using the automatic retinal image analysis,''
+\textit{Sci.\ Rep.}, vol.~12, 2022. doi:10.1038/s41598-022-13919-2.
+
+\bibitem{uwf2025} ``Deep learning-based automatic image quality assessment in
+ultra-widefield fundus photographs,'' \textit{BMJ Open}, 2025.
+doi:10.1136/bmjopen-2025-100058.
+
+\bibitem{infant2025} ``Development and validation of a deep learning image
+quality feedback system for infant fundus photography,'' \textit{Sci.\ Rep.},
+2025. doi:10.1038/s41598-025-10859-5.
+
+\bibitem{coyner2019rop} A. S. Coyner \textit{et al.}, ``Automated fundus image
+quality assessment in retinopathy of prematurity using deep convolutional neural
+networks,'' \textit{Ophthalmol.\ Retina}, vol.~3, no.~5, pp.~444--450, 2019.
+doi:10.1016/j.oret.2019.01.015.
+
+\bibitem{sevik2014drimdb} U. Sevik \textit{et al.}, ``Identification of suitable
+fundus images using automated quality assessment methods,'' \textit{J.\ Biomed.\
+Opt.}, vol.~19, no.~4, p.~046006, 2014. doi:10.1117/1.JBO.19.4.046006.
+
+\bibitem{lin2017focal} T.-Y. Lin \textit{et al.}, ``Focal loss for dense object
+detection,'' in \textit{IEEE ICCV}, 2017, pp.~2980--2988.
+doi:10.1109/ICCV.2017.324.
+
+\bibitem{guo2017calibration} C. Guo \textit{et al.}, ``On calibration of modern
+neural networks,'' in \textit{Proc.\ ICML}, 2017, pp.~1321--1330.
+
+\bibitem{he2016resnet} K. He, X. Zhang, S. Ren and J. Sun, ``Deep residual
+learning for image recognition,'' in \textit{Proc.\ IEEE CVPR}, 2016,
+pp.~770--778. doi:10.1109/CVPR.2016.90.
+
+\bibitem{gebru2021datasheets} T. Gebru \textit{et al.}, ``Datasheets for
+datasets,'' \textit{Commun.\ ACM}, vol.~64, no.~12, pp.~86--92, 2021.
+doi:10.1145/3458723.
+
+\bibitem{collins2024tripod} G. S. Collins \textit{et al.}, ``TRIPOD+AI
+statement: updated guidance for reporting clinical prediction models that use
+regression or machine learning methods,'' \textit{BMJ}, vol.~385, e078378, 2024.
+doi:10.1136/bmj-2023-078378.
+
+\end{thebibliography}
+
+\end{document}

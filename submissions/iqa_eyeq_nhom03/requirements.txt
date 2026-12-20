@@ -1,0 +1,12 @@
+# Versions the E6/E7 notebooks were last tested with (smoke tests). The notebooks run on Google Colab;
+# E1–E5 were run with the Colab runtime of their run date (PyTorch 2.x, CUDA GPU).
+torch==2.15.0
+torchvision==0.29.2
+opencv-python-headless==5.0.0.93
+scikit-learn==1.9.1
+numpy==2.5.3
+pandas==3.0.5
+matplotlib==3.11.2
+joblib==1.6.0
+pillow==12.3.0
+kaggle==2.2.5            # only E4 (DRIMDB download); not part of the smoke tests

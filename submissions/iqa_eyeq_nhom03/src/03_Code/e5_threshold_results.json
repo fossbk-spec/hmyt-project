@@ -1,0 +1,18 @@
+{
+  "method": "post_hoc_asymmetric_threshold",
+  "temperature": 0.8309,
+  "baseline": {"macro_f1": 0.8121, "reject_sens": 0.673, "reject_leak": 1052, "good_sens": 0.952, "usable_sens": 0.770},
+  "sweep": [
+    {"tau": 0.50, "macro_f1": 0.8118, "reject_sens": 0.672, "reject_leak": 1055, "good_sens": 0.952, "usable_sens": 0.770},
+    {"tau": 0.45, "macro_f1": 0.8166, "reject_sens": 0.716, "reject_leak": 914, "good_sens": 0.952, "usable_sens": 0.748},
+    {"tau": 0.40, "macro_f1": 0.8192, "reject_sens": 0.757, "reject_leak": 783, "good_sens": 0.952, "usable_sens": 0.724},
+    {"tau": 0.35, "macro_f1": 0.8163, "reject_sens": 0.794, "reject_leak": 663, "good_sens": 0.952, "usable_sens": 0.690},
+    {"tau": 0.30, "macro_f1": 0.8100, "reject_sens": 0.823, "reject_leak": 569, "good_sens": 0.952, "usable_sens": 0.655},
+    {"tau": 0.25, "macro_f1": 0.8007, "reject_sens": 0.851, "reject_leak": 480, "good_sens": 0.952, "usable_sens": 0.614},
+    {"tau": 0.20, "macro_f1": 0.7839, "reject_sens": 0.878, "reject_leak": 394, "good_sens": 0.952, "usable_sens": 0.557},
+    {"tau": 0.15, "macro_f1": 0.7507, "reject_sens": 0.905, "reject_leak": 305, "good_sens": 0.952, "usable_sens": 0.463},
+    {"tau": 0.10, "macro_f1": 0.6714, "reject_sens": 0.944, "reject_leak": 179, "good_sens": 0.952, "usable_sens": 0.274}
+  ],
+  "chosen": {"tau": 0.30, "macro_f1": 0.8100, "reject_sens": 0.823, "reject_leak": 569, "good_sens": 0.952, "usable_sens": 0.655},
+  "n_test": 16249
+}

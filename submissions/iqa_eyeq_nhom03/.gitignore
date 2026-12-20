@@ -1,0 +1,19 @@
+# secrets — never commit
+kaggle.json
+.kaggle/
+.env
+*.key
+credentials*.json
+# data and large artefacts (>10 MB rule): link them, do not commit
+*.zip
+*.pth
+*.pt
+*.npy
+*.npz
+eyeq_images/
+data/
+milestone3_*/
+# notebooks / OS noise
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

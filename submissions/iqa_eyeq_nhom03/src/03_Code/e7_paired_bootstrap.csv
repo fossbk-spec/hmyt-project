@@ -1,0 +1,5 @@
+comparison,macro-F1,leak,R->Good,Usable blocked
+LogReg argmax vs FGR-Net argmax,+0.0088 [+0.0014; +0.0158]*,-437 [-487; -385]*,-17 [-30; -3]*,+367 [+325; +415]*
+LogReg argmax vs FGR-Net + T + tau,+0.0026 [-0.0044; +0.0095],-92 [-137; -45]*,-17 [-30; -3]*,+71 [+24; +122]*
+LogReg + T + tau vs FGR-Net argmax,+0.0099 [+0.0025; +0.0170]*,-385 [-434; -334]*,-14 [-27; +0],+299 [+258; +345]*
+LogReg + T + tau vs FGR-Net + T + tau,+0.0038 [-0.0032; +0.0107],-40 [-86; +8],-14 [-27; +0],+3 [-44; +50]
