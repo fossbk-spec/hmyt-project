@@ -1,11 +1,15 @@
-
-{
-  "topic_slug": "ung_dung_hoc_sau_trong_phan_vung_va_phan_loai_xo_gan_bang_anh_mri",
-  "topic_id": "CHUA_XAC_DINH",
-  "group_code": "N06",
+ {
+  "title": "Ứng dụng học sâu trong phân vùng và phân loại xơ gan bằng ảnh MRI",
+  "group_code": "nhom06",
+  "milestone": "final",
+  "topic_id": null,
   "members": [
-    "20233735",
-    "20233772"
+    {
+      "student_id": "20233735"
+    },
+    {
+      "student_id": "20233772"
+    }
   ]
 }
   ],
