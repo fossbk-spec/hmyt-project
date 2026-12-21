@@ -12,7 +12,7 @@
     }
   ]
 }
-  ],
+  {
   "report": "report/N06_20233772_20233735_V3.docx",
   "slide": "slide/N06_Final.pptx",
   "code": "src/",
