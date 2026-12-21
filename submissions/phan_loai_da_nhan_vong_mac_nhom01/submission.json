@@ -2,7 +2,10 @@
   "topic_slug": "phan_loai_da_nhan_vong_mac",
   "topic_id": "2.8",
   "group_code": "nhom01",
-  "members": ["20233786", "20233814"],
-  "submitted_at": "2026-12-14",
+  "members": [
+    "20233786",
+    "20233814"
+  ],
+  "submitted_at": "2026-12-21",
   "milestone": "final"
 }

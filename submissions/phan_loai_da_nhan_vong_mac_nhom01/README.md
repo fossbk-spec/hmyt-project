@@ -1,6 +1,7 @@
 # Phân loại đa nhãn bệnh lý võng mạc từ cặp ảnh đáy mắt kết hợp dữ liệu lâm sàng
 
-* **\*\*Đề tài:\*\* 2.8 `phan\_loai\_da\_nhan\_vong\_mac` – Phân loại đa nhãn bệnh lý võng mạc từ ảnh đáy mắtNhóm:** nhom01 (20233786, 20233814) – lớp 176336, Học máy trong Y tế
+- **Đề tài:** 2.8 `phan_loai_da_nhan_vong_mac` – Phân loại đa nhãn bệnh lý võng mạc từ ảnh đáy mắt
+- **Nhóm:** nhom01 (20233786, 20233814) – lớp 176336, Học máy trong Y tế
 * **Bài báo nền tảng:** DCNet – He et al., *Biomed. Signal Process. Control* 63:102167, 2021 (doi:10.1016/j.bspc.2020.102167)
 * **Mô hình chính (A2):** ConvNeXt-Tiny dùng chung cho 2 mắt + Transformer hai mắt + FiLM (tuổi, giới) + đầu phụ từng mắt, BCE; 30,0 triệu tham số
 * **Kết quả nổi bật (điểm ODIR = (Kappa + F1 + AUC)/3, ngưỡng 0,5):**
@@ -11,8 +12,10 @@
 |Off-site, 500 BN (test ngoài)|0,800|**0,829**|
 |On-site, 1.000 BN (test ngoài)|0,770|**0,803**|
 
-Báo cáo chính thức: `report/176336\_N01\_20233786\_20233814\_report.pdf` · Slide chính thức: `slides/176336\_N01\_20233786\_20233814\_slides.pdf`.
-Các bản cũ (báo cáo ver1–3, slide ver1–2 ngày 23/11) đã được thay thế bằng bản này.
+- **Báo cáo chính thức (bản cuối):** `report/176336_N01_20233786_20233814_report_ver2.pdf` (bản nguồn: `report/176336_N01_20233786_20233814_report_ver2.docx`; đã tách GVHD `TS. Hoàng Quang Huy, TS. Trần Anh Vũ` đúng vai trò và loại bỏ toàn bộ email SIS/cá nhân).
+- **Slide chính thức (bản cuối):** `slides/176336_N01_20233786_20233814_slides_ver2.pdf`.
+- **Tài liệu bổ sung đi kèm:** `report/176336_N01_20233786_20233814_phụ lục.docx`, `report/kiem_tra_lan_2.md`, `references.bib`, `docs/`.
+- **Các bản cũ (chỉ lưu đối chiếu, không phải bản nộp chính thức):** `report/176336_N01_20233786_20233814_report.pdf`, `report/176336_N01_20233786_20233814_report.docx`, `slides/176336_N01_20233786_20233814_slides.pdf` (cùng các bản nháp cũ ngày 23/11).
 
 ## Cấu trúc thư mục
 
