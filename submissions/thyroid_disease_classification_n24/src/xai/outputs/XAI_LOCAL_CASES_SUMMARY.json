@@ -1,0 +1,222 @@
+{
+  "case1_negative": {
+    "title": "Case 1: Euthyroid Normal Patient",
+    "raw_input": {
+      "age": 45,
+      "TSH": 1.5,
+      "TT4": 110.0,
+      "FTI": 105.0,
+      "T3": 2.1,
+      "T4U": 1.05,
+      "sex": "F"
+    },
+    "predicted_class": "negative",
+    "predicted_probability": 0.999999,
+    "expected_value": 8.204118,
+    "decision_value": 9.654669,
+    "sum_shap": 1.450551,
+    "additivity_residual": 0.0,
+    "top_5_features": [
+      {
+        "feature": "TSH",
+        "signed_shap": 1.475614,
+        "abs_shap": 1.475614,
+        "normalized_pct": 82.71,
+        "raw_value": 1.5
+      },
+      {
+        "feature": "on_thyroxine",
+        "signed_shap": -0.085369,
+        "abs_shap": 0.085369,
+        "normalized_pct": 4.78,
+        "raw_value": 0.0
+      },
+      {
+        "feature": "T3",
+        "signed_shap": 0.070826,
+        "abs_shap": 0.070826,
+        "normalized_pct": 3.97,
+        "raw_value": 2.1
+      },
+      {
+        "feature": "T4U",
+        "signed_shap": -0.068948,
+        "abs_shap": 0.068948,
+        "normalized_pct": 3.86,
+        "raw_value": 1.05
+      },
+      {
+        "feature": "TT4",
+        "signed_shap": 0.048687,
+        "abs_shap": 0.048687,
+        "normalized_pct": 2.73,
+        "raw_value": 110.0
+      }
+    ]
+  },
+  "case2_compensated": {
+    "title": "Case 2: Compensated Hypothyroid (Subclinical)",
+    "raw_input": {
+      "age": 52,
+      "TSH": 8.5,
+      "TT4": 98.0,
+      "FTI": 92.0,
+      "T3": 1.8,
+      "T4U": 1.07,
+      "sex": "M"
+    },
+    "predicted_class": "compensated",
+    "predicted_probability": 0.999998,
+    "expected_value": -5.223446,
+    "decision_value": 7.206175,
+    "sum_shap": 12.429621,
+    "additivity_residual": 1.776357e-15,
+    "top_5_features": [
+      {
+        "feature": "TSH",
+        "signed_shap": 9.894189,
+        "abs_shap": 9.894189,
+        "normalized_pct": 75.35,
+        "raw_value": 8.5
+      },
+      {
+        "feature": "FTI",
+        "signed_shap": 1.366092,
+        "abs_shap": 1.366092,
+        "normalized_pct": 10.4,
+        "raw_value": 92.0
+      },
+      {
+        "feature": "on_thyroxine",
+        "signed_shap": 0.904422,
+        "abs_shap": 0.904422,
+        "normalized_pct": 6.89,
+        "raw_value": 0.0
+      },
+      {
+        "feature": "TT4",
+        "signed_shap": 0.336647,
+        "abs_shap": 0.336647,
+        "normalized_pct": 2.56,
+        "raw_value": 98.0
+      },
+      {
+        "feature": "T3",
+        "signed_shap": -0.191203,
+        "abs_shap": 0.191203,
+        "normalized_pct": 1.46,
+        "raw_value": 1.8
+      }
+    ]
+  },
+  "case3_primary": {
+    "title": "Case 3: Primary Overt Hypothyroid",
+    "raw_input": {
+      "age": 65,
+      "TSH": 28.5,
+      "TT4": 35.0,
+      "FTI": 30.4,
+      "T3": 1.2,
+      "T4U": 1.15,
+      "sex": "F"
+    },
+    "predicted_class": "primary",
+    "predicted_probability": 0.999997,
+    "expected_value": -8.242204,
+    "decision_value": 6.279076,
+    "sum_shap": 14.52128,
+    "additivity_residual": 2.04281e-14,
+    "top_5_features": [
+      {
+        "feature": "FTI",
+        "signed_shap": 10.399923,
+        "abs_shap": 10.399923,
+        "normalized_pct": 65.21,
+        "raw_value": 30.4
+      },
+      {
+        "feature": "TSH",
+        "signed_shap": 3.711202,
+        "abs_shap": 3.711202,
+        "normalized_pct": 23.27,
+        "raw_value": 28.5
+      },
+      {
+        "feature": "T3",
+        "signed_shap": 0.921352,
+        "abs_shap": 0.921352,
+        "normalized_pct": 5.78,
+        "raw_value": 1.2
+      },
+      {
+        "feature": "T4U",
+        "signed_shap": -0.548376,
+        "abs_shap": 0.548376,
+        "normalized_pct": 3.44,
+        "raw_value": 1.15
+      },
+      {
+        "feature": "TT4",
+        "signed_shap": 0.18043,
+        "abs_shap": 0.18043,
+        "normalized_pct": 1.13,
+        "raw_value": 35.0
+      }
+    ]
+  },
+  "case4_central_dec004": {
+    "title": "Case 4: Suspected Central Hypothyroidism (DEC-004 Alert)",
+    "raw_input": {
+      "age": 38,
+      "TSH": 0.8,
+      "TT4": 38.0,
+      "FTI": 35.0,
+      "T3": 0.9,
+      "T4U": 1.09,
+      "sex": "F"
+    },
+    "predicted_class": "negative",
+    "predicted_probability": 0.999958,
+    "expected_value": 8.204118,
+    "decision_value": 8.465424,
+    "sum_shap": 0.261305,
+    "additivity_residual": 0.0,
+    "top_5_features": [
+      {
+        "feature": "TSH",
+        "signed_shap": 1.47058,
+        "abs_shap": 1.47058,
+        "normalized_pct": 53.7,
+        "raw_value": 0.8
+      },
+      {
+        "feature": "FTI",
+        "signed_shap": -0.611718,
+        "abs_shap": 0.611718,
+        "normalized_pct": 22.34,
+        "raw_value": 35.0
+      },
+      {
+        "feature": "TT4",
+        "signed_shap": -0.499761,
+        "abs_shap": 0.499761,
+        "normalized_pct": 18.25,
+        "raw_value": 38.0
+      },
+      {
+        "feature": "on_thyroxine",
+        "signed_shap": -0.068491,
+        "abs_shap": 0.068491,
+        "normalized_pct": 2.5,
+        "raw_value": 0.0
+      },
+      {
+        "feature": "T3",
+        "signed_shap": -0.027949,
+        "abs_shap": 0.027949,
+        "normalized_pct": 1.02,
+        "raw_value": 0.9
+      }
+    ]
+  }
+}

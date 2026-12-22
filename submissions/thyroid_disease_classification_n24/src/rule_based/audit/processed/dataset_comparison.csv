@@ -1,0 +1,12 @@
+﻿Tieu_chi,Hypothyroid_Reference,Allhypo_Project
+Nguon_goc_du_lieu,Garvan Institute / Ross Quinlan (UCI 1986),Garvan Institute / Ross Quinlan (UCI 1987)
+So_ban_ghi_tong_cong,3163,"3772 (Train: 2800, Test: 972)"
+Phan_hoach_Train_Test,Khong co file test doc lap (chi co .data),Chia san 2800 train (allhypo.data) va 972 test (allhypo.test)
+So_thuoc_tinh_dac_trung,25 thuoc tinh (1 cot nhan o dau),29 thuoc tinh (1 cot nhan/ID o cuoi)
+He_thong_nhan_benh,"2 lop: hypothyroid (151), negative (3012)","4 lop: negative (3481), compensated (194), primary (95), secondary (2)"
+Vi_tri_cot_nhan,Cot dau tien (Column 0),"Cot cuoi cung (Column 29), dinh dang <class>.|<id>"
+Cac_thuoc_tinh_rieng,"Khong co I131, hypopituitary, psych, referral_source","Co bo sung: I131_treatment, hypopituitary, psych, referral_source"
+Ky_hieu_co_do_luong,y (yes) / n (no),t (true) / f (false)
+Ky_hieu_du_lieu_thieu,?,?
+Thuoc_tinh_FTI,Ghi san gia tri (trong .names la FTI := TT4 / T4U),Ghi san gia tri nguyen (kem co FTI_measured)
+Canh_bao_UCI,UCI ghi ro: 'integrity is questionable' (nguy co corrupted),"Tep allhypo hoan chinh, nhat quan, co phan hoach train/test"

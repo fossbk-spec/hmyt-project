@@ -1,0 +1,11 @@
+source_id,source_title,source_type,url_or_path,version_or_date,sha256,notes
+REF-001,See5 – An Informal Tutorial,Online Technical Documentation,https://www2.cs.uh.edu/~ceick/ai/C5-Tutorial.html,Mirror of Quinlan Tutorial,n/a,Tài liệu nguồn trích xuất 9 quy tắc C5.0 và cấu trúc luật
+REF-002,RuleQuest See5/C5.0 Windows,Official Vendor Documentation,https://www.rulequest.com/see5-win.html,Accessed 2026-11-25,n/a,Mô tả phần mềm và định dạng tệp .names .data .rules
+REF-003,RuleQuest Downloads,Official Vendor Download,https://www.rulequest.com/download.html,Accessed 2026-11-25,n/a,Nguồn phần mềm mẫu và tiện ích C5.0
+REF-004,RuleQuest Unix Installation,Official Vendor Documentation,https://www.rulequest.com/Install/install-unix.html,Accessed 2026-11-25,n/a,Tài liệu triển khai trên môi trường Unix
+REF-005,UCI Thyroid Disease Dataset,Academic Repository,https://archive.ics.uci.edu/dataset/102/thyroid+disease,1986 (Ross Quinlan),n/a,Kho lưu trữ dữ liệu gốc Garvan Institute / Ross Quinlan
+RAW-001,hypothyroid.data,Reference Dataset File,rule_based/audit/raw/hypothyroid.data,UCI 1986 Archive,ffba466e9844cf7d6d8fde1f89209c6ab1d583c865abb449bb6ab8c70875f4c4,3163 bản ghi phân loại 2 lớp có cảnh báo questionable integrity
+RAW-002,hypothyroid.names,Reference Names File,rule_based/audit/raw/hypothyroid.names,UCI 1986 Archive,686ba47a937f812e70240eab449cbe571bbd060ce49424dc7bd7d325ed8cd690,File mô tả 2 lớp (hypothyroid negative) và 25 thuộc tính
+DATA-001,allhypo.data,Project Dataset Train,data/allhypo.data,UCI Garvan Split (2800 rows),273bfa43c6ad226204cb42d17365143723786db447b074abb71a23a632c1ff53,Tập huấn luyện Allhypo 2800 bản ghi gồm 4 lớp bệnh
+DATA-002,allhypo.test,Project Dataset Test,data/allhypo.test,UCI Garvan Split (972 rows),4dc8a3964d76944ad84e7c242c7155684a3d603576245f2ed64e2c6d072d9422,Tập kiểm thử Allhypo 972 bản ghi gồm 3 lớp bệnh
+DATA-003,allhypo.names,Project Names File,data/allhypo.names,Garvan Institute 1987,b06f841e7bc9d5e48ec7300c5772ef91d46af08457212bc95627d5564e067089,File mô tả thuộc tính và 5 lớp bệnh của Allhypo

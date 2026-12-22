@@ -1,0 +1,81 @@
+{
+  "project": "Thyroid-CDSS",
+  "module": "rule_based",
+  "current_phase": "COMPLETED",
+  "approval_gate": {
+    "gate_id": "DEC-004",
+    "status": "APPROVED",
+    "approval_timestamp": "2026-11-25 17:48:12",
+    "decision_brief_path": "rule_based/orchestration/decision_brief.md",
+    "verification_matrix_path": "rule_based/orchestration/verification_matrix.csv"
+  },
+  "active_swarm": {
+    "title": "Thyroid-CDSS C5.0 Rule Base Swarm",
+    "coordinator_model": "gemini-3.8-flash-high",
+    "roster": {
+      "auditor": {
+        "role": "Data Auditor",
+        "model": "gemini-4-hydrogen-high",
+        "status": "completed",
+        "deliverables": [
+          "rule_based/audit/reports/data_audit_verification.md",
+          "rule_based/audit/sources/source_manifest.csv"
+        ]
+      },
+      "engineer": {
+        "role": "Rule Engineer",
+        "model": "gemini-4-hydrogen-medium",
+        "status": "completed",
+        "deliverables": [
+          "rule_based/c5_original_rules.json",
+          "rule_based/feature_mapping.json",
+          "rule_based/data_adapter.py",
+          "rule_based/rule_engine.py",
+          "rule_based/evaluate_rules.py",
+          "rule_based/README.md"
+        ]
+      },
+      "tester": {
+        "role": "Test Engineer",
+        "model": "gemini-4-hydrogen-medium",
+        "status": "completed",
+        "deliverables": [
+          "rule_based/tests/test_data_adapter.py",
+          "rule_based/tests/test_rule_engine_boundaries.py",
+          "rule_based/tests/test_rule_engine_inference.py",
+          "rule_based/tests/test_integration_parity.py"
+        ],
+        "test_results": "27/27 PASS (0.501s)"
+      },
+      "verifier": {
+        "role": "Scientific Verifier",
+        "model": "gemini-4-hydrogen-high",
+        "status": "completed",
+        "deliverables": [
+          "rule_based/orchestration/verification_matrix.csv"
+        ],
+        "matrix_summary": "12 PASS, 3 FAIL (legacy superseded), 1 INCONCLUSIVE"
+      },
+      "monitor": {
+        "role": "Stall Monitor",
+        "status": "completed"
+      }
+    }
+  },
+  "execution_summary": {
+    "allhypo_test_972": {
+      "accuracy": 0.996914,
+      "balanced_accuracy": 0.990927,
+      "macro_f1": 0.987099,
+      "rule_coverage": 0.920782,
+      "clinical_alerts": 28
+    },
+    "clean_holdout_864": {
+      "accuracy": 0.997685,
+      "balanced_accuracy": 0.988098,
+      "macro_f1": 0.988098,
+      "rule_coverage": 0.938657,
+      "clinical_alerts": 26
+    }
+  }
+}
