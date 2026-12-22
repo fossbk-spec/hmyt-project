@@ -1,0 +1,701 @@
+{
+  "benchmark_name": "RAG-2 Semantic vs BM25 vs Hybrid (RRF) 12-Query Benchmark",
+  "ingestion_summary": {
+    "project_docs_chunks": 33,
+    "fact_sheets_chunks": 150,
+    "total_chunks_in_store": 183
+  },
+  "mode_summaries": {
+    "semantic": {
+      "num_queries": 12,
+      "hit_at_5": 0.916667,
+      "recall_at_5": 0.805556,
+      "mrr": 0.875
+    },
+    "bm25": {
+      "num_queries": 12,
+      "hit_at_5": 0.916667,
+      "recall_at_5": 0.729167,
+      "mrr": 0.875
+    },
+    "hybrid": {
+      "num_queries": 12,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.805556,
+      "mrr": 0.861111
+    }
+  },
+  "queries": [
+    {
+      "scenario_id": "Q1",
+      "description": "Giải thích rule prediction (primary)",
+      "query": "Why are TSH > 6.0 and FTI <= 65.0 classified as primary hypothyroid?",
+      "expected_sources": [
+        "primary_hypothyroidism.md",
+        "fti_calculation_and_meaning.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "primary_hypothyroidism.md",
+            "thyroid_lab_reference_ranges.md",
+            "fti_calculation_and_meaning.md",
+            "primary_hypothyroidism.md",
+            "primary_hypothyroidism.md"
+          ],
+          "top1_score": 0.771548
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.5
+          },
+          "top_sources": [
+            "tsh_interpretation.md",
+            "fti_calculation_and_meaning.md",
+            "primary_hypothyroidism.md",
+            "c5_algorithm_explanation.md",
+            "c5_original_rules.json"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "primary_hypothyroidism.md",
+            "fti_calculation_and_meaning.md",
+            "tsh_interpretation.md",
+            "primary_hypothyroidism.md",
+            "c5_algorithm_explanation.md"
+          ],
+          "top1_score": 0.984127
+        }
+      }
+    },
+    {
+      "scenario_id": "Q2",
+      "description": "Giải thích disagreement ML vs Rule (compensated)",
+      "query": "How to interpret disagreement between compensated hypothyroidism and negative classification near TSH and FTI thresholds?",
+      "expected_sources": [
+        "compensated_hypothyroidism.md",
+        "tsh_interpretation.md",
+        "fti_calculation_and_meaning.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.666667,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "tsh_interpretation.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "compensated_hypothyroidism.md",
+            "thyroid_lab_reference_ranges.md",
+            "compensated_hypothyroidism.md"
+          ],
+          "top1_score": 0.734509
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "compensated_hypothyroidism.md",
+            "c5_algorithm_explanation.md",
+            "thyroid_lab_reference_ranges.md",
+            "fti_calculation_and_meaning.md",
+            "tsh_interpretation.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.666667,
+            "mrr": 0.5
+          },
+          "top_sources": [
+            "thyroid_lab_reference_ranges.md",
+            "compensated_hypothyroidism.md",
+            "fti_calculation_and_meaning.md",
+            "c5_algorithm_explanation.md",
+            "differential_diagnosis_hypothyroidism.md"
+          ],
+          "top1_score": 0.960689
+        }
+      }
+    },
+    {
+      "scenario_id": "Q3",
+      "description": "Tra cứu giá trị tham chiếu xét nghiệm",
+      "query": "What are the normal reference ranges and SI unit conversions for TSH, TT4, T3, T4U, and FTI?",
+      "expected_sources": [
+        "thyroid_lab_reference_ranges.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "thyroid_lab_reference_ranges.md",
+            "fti_calculation_and_meaning.md",
+            "thyroid_lab_reference_ranges.md",
+            "fti_calculation_and_meaning.md",
+            "secondary_hypothyroidism.md"
+          ],
+          "top1_score": 0.639842
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "thyroid_lab_reference_ranges.md",
+            "compensated_hypothyroidism.md",
+            "thyroid_lab_reference_ranges.md",
+            "thyroid_lab_reference_ranges.md",
+            "primary_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "thyroid_lab_reference_ranges.md",
+            "thyroid_lab_reference_ranges.md",
+            "compensated_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md"
+          ],
+          "top1_score": 0.984127
+        }
+      }
+    },
+    {
+      "scenario_id": "Q4",
+      "description": "Tra cứu bệnh lý tuyến giáp (compensated)",
+      "query": "Definition, pathophysiology, and diagnostic criteria of compensated subclinical hypothyroidism",
+      "expected_sources": [
+        "compensated_hypothyroidism.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "compensated_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "allhypo.names"
+          ],
+          "top1_score": 0.78637
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "compensated_hypothyroidism.md",
+            "compensated_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "compensated_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "compensated_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "compensated_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "Q5",
+      "description": "Giải thích cảnh báo lâm sàng secondary",
+      "query": "What is SUSPECT_SECONDARY_HYPOTHYROID and how does secondary hypothyroidism differ from primary?",
+      "expected_sources": [
+        "secondary_hypothyroidism.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "allhypo.names",
+            "differential_diagnosis_hypothyroidism.md",
+            "primary_hypothyroidism.md"
+          ],
+          "top1_score": 0.742638
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "fti_calculation_and_meaning.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "secondary_hypothyroidism.md"
+          ],
+          "top1_score": 0.939351
+        }
+      }
+    },
+    {
+      "scenario_id": "Q6",
+      "description": "Giải thích thuật toán C5.0",
+      "query": "How does C5.0 unordered ruleset weighted voting, Laplace confidence, and default class fallback work?",
+      "expected_sources": [
+        "c5_algorithm_explanation.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md"
+          ],
+          "top1_score": 0.595951
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "c5_algorithm_explanation.md",
+            "decision_brief.md",
+            "c5_original_rules.json",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md"
+          ],
+          "top1_score": 1.0
+        }
+      }
+    },
+    {
+      "scenario_id": "K1",
+      "description": "Ngưỡng số FTI <= 65.0",
+      "query": "FTI <= 65.0",
+      "expected_sources": [
+        "fti_calculation_and_meaning.md",
+        "primary_hypothyroidism.md",
+        "c5_original_rules.json"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.666667,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "primary_hypothyroidism.md",
+            "compensated_hypothyroidism.md",
+            "fti_calculation_and_meaning.md",
+            "c5_algorithm_explanation.md",
+            "fti_calculation_and_meaning.md"
+          ],
+          "top1_score": 0.487949
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.666667,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "fti_calculation_and_meaning.md",
+            "primary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "compensated_hypothyroidism.md",
+            "primary_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.666667,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "primary_hypothyroidism.md",
+            "fti_calculation_and_meaning.md",
+            "compensated_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "fti_calculation_and_meaning.md"
+          ],
+          "top1_score": 0.991935
+        }
+      }
+    },
+    {
+      "scenario_id": "K2",
+      "description": "Rule 4 ngưỡng T3 <= 2.3",
+      "query": "Rule 4 T3 <= 2.3",
+      "expected_sources": [
+        "compensated_hypothyroidism.md",
+        "c5_original_rules.json"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.5
+          },
+          "top_sources": [
+            "tsh_interpretation.md",
+            "c5_original_rules.json",
+            "thyroid_lab_reference_ranges.md",
+            "compensated_hypothyroidism.md",
+            "c5_algorithm_explanation.md"
+          ],
+          "top1_score": 0.527605
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.5,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "compensated_hypothyroidism.md",
+            "thyroid_lab_reference_ranges.md",
+            "tsh_interpretation.md",
+            "c5_algorithm_explanation.md",
+            "compensated_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.333333
+          },
+          "top_sources": [
+            "tsh_interpretation.md",
+            "thyroid_lab_reference_ranges.md",
+            "c5_original_rules.json",
+            "compensated_hypothyroidism.md",
+            "c5_algorithm_explanation.md"
+          ],
+          "top1_score": 0.984127
+        }
+      }
+    },
+    {
+      "scenario_id": "K3",
+      "description": "Tra cứu DOI ATA 2014 chính xác",
+      "query": "10.1089/thy.2014.0028",
+      "expected_sources": [
+        "primary_hypothyroidism.md",
+        "tsh_interpretation.md",
+        "thyroid_lab_reference_ranges.md",
+        "secondary_hypothyroidism.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "top_sources": [
+            "decision_brief.md",
+            "compensated_hypothyroidism.md",
+            "decision_brief.md",
+            "decision_brief.md",
+            "decision_brief.md"
+          ],
+          "top1_score": 0.326935
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.75,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "tsh_interpretation.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.5,
+            "mrr": 0.5
+          },
+          "top_sources": [
+            "decision_brief.md",
+            "secondary_hypothyroidism.md",
+            "compensated_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "decision_brief.md"
+          ],
+          "top1_score": 0.5
+        }
+      }
+    },
+    {
+      "scenario_id": "K4",
+      "description": "T4U pregnant median trong Allhypo",
+      "query": "T4U pregnant median",
+      "expected_sources": [
+        "fti_calculation_and_meaning.md",
+        "thyroid_lab_reference_ranges.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "thyroid_lab_reference_ranges.md",
+            "fti_calculation_and_meaning.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "fti_calculation_and_meaning.md",
+            "primary_hypothyroidism.md"
+          ],
+          "top1_score": 0.506478
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 0.0,
+            "recall_at_5": 0.0,
+            "mrr": 0.0
+          },
+          "top_sources": [
+            "feature_mapping.json",
+            "c5_algorithm_explanation.md",
+            "primary_hypothyroidism.md",
+            "allhypo.names",
+            "differential_diagnosis_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "fti_calculation_and_meaning.md",
+            "compensated_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "thyroid_lab_reference_ranges.md",
+            "fti_calculation_and_meaning.md"
+          ],
+          "top1_score": 0.885732
+        }
+      }
+    },
+    {
+      "scenario_id": "K5",
+      "description": "Cơ chế default fallback",
+      "query": "default fallback",
+      "expected_sources": [
+        "c5_algorithm_explanation.md",
+        "README.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "c5_algorithm_explanation.md",
+            "fti_calculation_and_meaning.md",
+            "c5_algorithm_explanation.md",
+            "README.md",
+            "secondary_hypothyroidism.md"
+          ],
+          "top1_score": 0.260394
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.5,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "c5_original_rules.json",
+            "decision_brief.md",
+            "fti_calculation_and_meaning.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.5,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "c5_algorithm_explanation.md",
+            "c5_algorithm_explanation.md",
+            "fti_calculation_and_meaning.md",
+            "decision_brief.md",
+            "fti_calculation_and_meaning.md"
+          ],
+          "top1_score": 0.991935
+        }
+      }
+    },
+    {
+      "scenario_id": "K6",
+      "description": "Mã cờ cảnh báo SUSPECT_SECONDARY_HYPOTHYROID",
+      "query": "SUSPECT_SECONDARY_HYPOTHYROID",
+      "expected_sources": [
+        "secondary_hypothyroidism.md",
+        "README.md",
+        "decision_brief.md"
+      ],
+      "modes": {
+        "semantic": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.333333,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "primary_hypothyroidism.md",
+            "allhypo.names",
+            "secondary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md"
+          ],
+          "top1_score": 0.681134
+        },
+        "bm25": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.333333,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "c5_algorithm_explanation.md",
+            "secondary_hypothyroidism.md"
+          ],
+          "top1_score": 1.0
+        },
+        "hybrid": {
+          "metrics": {
+            "hit_at_5": 1.0,
+            "recall_at_5": 0.333333,
+            "mrr": 1.0
+          },
+          "top_sources": [
+            "secondary_hypothyroidism.md",
+            "differential_diagnosis_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "secondary_hypothyroidism.md",
+            "secondary_hypothyroidism.md"
+          ],
+          "top1_score": 0.960689
+        }
+      }
+    }
+  ]
+}

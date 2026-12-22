@@ -1,0 +1,4 @@
+﻿Dataset_Pair,Overlap_Fingerprints,Affected_Rows_Set1,Affected_Rows_Set2,Risk_Assessment
+Allhypo_Train vs Allhypo_Test,11,20,13,Data Leakage truc tiep giua train va test
+Allhypo_Train vs Hypothyroid_UCI,269,307,344,Trung lap voi bo du lieu cu 1986
+Allhypo_Test vs Hypothyroid_UCI,103,105,138,Test set chua cac ca trung voi du lieu sinh luat goc
