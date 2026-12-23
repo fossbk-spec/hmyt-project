@@ -8,6 +8,8 @@ Pipeline gồm khám phá dữ liệu, chuẩn hóa ECG theo từng bản ghi v�
 
 ```text
 submissions/roi_loan_nhip_tim_n02/
+├── docs/
+│   └── ai_disclosure_log.md                 # Nhật ký sử dụng và kiểm chứng công cụ AI
 ├── notebooks/
 │   ├── 1_eda.ipynb                          # Khám phá metadata và phân bố nhãn
 │   ├── 2_preprocessing.ipynb                # Tạo nhãn, kiểm tra split, chuẩn hóa ECG/clinical
@@ -15,7 +17,13 @@ submissions/roi_loan_nhip_tim_n02/
 │   └── 4_xai_and_results_visualization.ipynb # Trực quan hóa kết quả (ROC/PR, Calibration, Fairness) và XAI (1D Grad-CAM, Lead Occlusion)
 ├── references/                              # 10 bài báo tham khảo PDF trích dẫn trong báo cáo
 ├── report/
-│   ├── final.md                    # Báo cáo tổng hợp (M1–M4)
+│   ├── bai_kiem_tra/                        # Hồ sơ tổng hợp 3 bài kiểm tra (KT1, KT2 gốc, KT3, maDMP)
+│   │   ├── README.md
+│   │   ├── kiem_tra_lan_1.pdf
+│   │   ├── kiem_tra_lan_2.md
+│   │   ├── kiem_tra_lan_3.md
+│   │   └── dmp.json
+│   ├── final.md                             # Báo cáo tổng hợp (M1–M4)
 │   ├── 15.12_N02_Final_Report.pdf           # Bài báo của nhóm
 │   └── references.bib                       # Danh mục trích dẫn BibTeX có DOI
 ├── slides/
