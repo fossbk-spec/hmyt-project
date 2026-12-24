@@ -1,0 +1,4 @@
+split,images,patients,AMD,Normal,AMD_ratio
+train,2196,1389,190,2006,0.0865
+val,478,298,45,433,0.0941
+test,465,298,31,434,0.0667

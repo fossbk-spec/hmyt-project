@@ -1,0 +1,80 @@
+{
+  "started_at_utc": "2026-12-24T07:15:36+00:00",
+  "finished_at_utc": "2026-12-24T07:38:23+00:00",
+  "data_source": "huggingface: bumbledeep/odir",
+  "n_images": 3139,
+  "n_patients": 1985,
+  "device": "Tesla T4",
+  "python": "3.13.18",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "pillow": "13.0.0",
+    "datasets": "5.0.1",
+    "kagglehub": "1.0.3"
+  },
+  "train_minutes": 20.5,
+  "split_seed": 42,
+  "train_seeds": [
+    42,
+    43,
+    44
+  ],
+  "primary_seed": 42,
+  "batch_size": 32,
+  "max_epochs": 12,
+  "patience": 4,
+  "image_size": 224,
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "focal_gamma": 2.0,
+  "threshold": 0.5,
+  "n_bootstrap": 2000,
+  "bootstrap_unit": "patient",
+  "checkpoint_criterion": "validation Macro-F1",
+  "configs": {
+    "A0_baseline": {
+      "name": "ResNet-18 (baseline)",
+      "augment": false,
+      "cbam": false,
+      "focal": false
+    },
+    "A1_aug": {
+      "name": "ResNet-18 + Aug",
+      "augment": true,
+      "cbam": false,
+      "focal": false
+    },
+    "A2_aug_cbam": {
+      "name": "ResNet-18 + Aug + CBAM",
+      "augment": true,
+      "cbam": true,
+      "focal": false
+    },
+    "A3_aug_cbam_focal": {
+      "name": "ResNet-18 + Aug + CBAM + Focal (đề xuất)",
+      "augment": true,
+      "cbam": true,
+      "focal": true
+    }
+  },
+  "confusion_seed42": {
+    "A0_baseline": {
+      "TN": 429,
+      "FP": 5,
+      "FN": 16,
+      "TP": 15
+    },
+    "A3_aug_cbam_focal": {
+      "TN": 430,
+      "FP": 4,
+      "FN": 20,
+      "TP": 11
+    }
+  }
+}
