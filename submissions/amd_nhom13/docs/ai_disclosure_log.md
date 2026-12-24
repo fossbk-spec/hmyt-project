@@ -19,7 +19,8 @@ Theo sinh viên, giảng viên đã đồng ý cho dùng Claude để sửa thư
 | Notebook | Viết lại từ bản của nhóm: thêm PR-AUC, khoảng tin cậy 95%, ablation ba seed, Brier, Grad-CAM, lưu kết quả; bỏ trọng số α của Focal Loss; thêm nguồn Kaggle dự phòng; sửa cách nhận diện nhãn. Sau khi sinh viên chạy, chỉ đánh số lại tiêu đề các mục |
 | `src/ve_hinh_bao_cao.py`, `results/hinh_bao_cao/` | Viết mã vẽ hình từ file kết quả |
 | Báo cáo v3 | Thay số liệu cũ và số dự kiến bằng kết quả chạy thật; viết lại các đoạn liên quan ở Chương 1 đến 8, mục AI Disclosure, tài liệu tham khảo và phụ lục; viết nhận xét Grad-CAM từ quan sát hình |
-| Slide v3 | Cập nhật bảng, biểu đồ, nhận xét; thêm hai slide Ablation và Grad-CAM |
+| Slide v3 | Cập nhật bảng, biểu đồ, nhận xét; thêm slide khảo sát y văn, Ablation và Grad-CAM |
+| Khảo sát y văn: Bảng 2.1 của báo cáo, `report/ma_tran_y_van.md`, slide 3 và 4 | Tìm kiếm, tóm tắt 14 công trình từ trang bài báo hoặc phần tóm tắt, viết khoảng trống nghiên cứu. Nhóm cần tự đọc các bài trước khi bảo vệ |
 | `references.bib`, `docs/xac_minh_trich_dan.md` | Tìm và đối chiếu DOI; thay tài liệu [1] |
 | `docs/datasheet_odir5k.md`, `docs/phu_luc_tripod_probast.md` | Soạn mới |
 | `report/kiem_tra_lan_2.md` | Chỉ chép nguyên bản từ nhánh `gd5-proposed-model` (commit `97efd9b`), không sửa nội dung |

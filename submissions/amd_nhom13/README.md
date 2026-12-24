@@ -73,6 +73,7 @@ amd_nhom13/
 │   └── hinh_bao_cao/
 ├── report/
 │   ├── 176336_Report_N13_20233811_v3.docx
+│   ├── ma_tran_y_van.md          Ma trận 14 công trình liên quan, kèm DOI và mức đọc
 │   ├── bao_cao_m1.md             Kế hoạch mốc M1
 │   └── kiem_tra_lan_2.md         Bài kiểm tra lần 2, nguyên bản nộp ngày 09/11/2026
 ├── slides/
