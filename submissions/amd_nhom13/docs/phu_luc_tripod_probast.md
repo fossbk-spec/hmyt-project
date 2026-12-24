@@ -9,7 +9,7 @@ Tình trạng sau lần chạy thật ngày 24/12/2026. Ký hiệu: **Có**, **M
 | Mục | Nội dung | Tình trạng | Bằng chứng hoặc việc còn thiếu |
 |---|---|---|---|
 | 1 | Tiêu đề nêu loại nghiên cứu, đối tượng, kết cục | Một phần | Tên đề tài nêu AMD và ảnh đáy mắt; chưa nêu là phát triển mô hình |
-| 2 | Tóm tắt | Chưa | Báo cáo v3 chưa có phần tóm tắt |
+| 2 | Tóm tắt | Có | Mục Tóm tắt; chưa đối chiếu với bảng kiểm tóm tắt riêng của TRIPOD+AI |
 | 3 | Bối cảnh, mục đích sử dụng, bất bình đẳng sức khỏe | Một phần | Chương 1; chưa bàn về bất bình đẳng |
 | 4 | Mục tiêu | Có | Chương 1 |
 | 5 | Nguồn và thời gian dữ liệu | Một phần | `docs/datasheet_odir5k.md`; thời gian thu thập chưa rõ |
@@ -32,9 +32,9 @@ Tình trạng sau lần chạy thật ngày 24/12/2026. Ký hiệu: **Có**, **M
 | 22 | Mô tả đầy đủ mô hình | Một phần | Có mã; trọng số không đưa lên GitHub |
 | 23 | Hiệu năng kèm khoảng tin cậy | Một phần | Bảng 6.2, 7.3, 7.4; `results/test_metrics_ci95.csv`; chưa phân tích nhóm con |
 | 24 | Cập nhật mô hình | KAD | Không cập nhật mô hình có sẵn |
-| 25 | Diễn giải kết quả | Có | Mục 6.4 đến 6.6, 7.5, 7.6 |
-| 26 | Hạn chế | Có | Mục 6.6 và 7.6 |
-| 27 | Khả năng sử dụng, hướng nghiên cứu tiếp | Một phần | Chương 8; chưa bàn về xử lý ảnh kém chất lượng khi sử dụng |
+| 25 | Diễn giải kết quả | Có | Mục 7.5, 7.6, 8.1, 8.2 |
+| 26 | Hạn chế | Có | Mục 6.6 và 8.4 |
+| 27 | Khả năng sử dụng, hướng nghiên cứu tiếp | Một phần | Mục 8.3 và Chương 9; chưa bàn về xử lý ảnh kém chất lượng khi sử dụng |
 
 ## B. PROBAST+AI
 
