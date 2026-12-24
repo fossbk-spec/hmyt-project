@@ -1,13 +1,14 @@
-# Phiên bản đã dùng để chạy thử toàn bộ notebook bằng dữ liệu giả (Python 3.13, CPU, 2026-12-24).
-# Sau lần chạy thật trên Colab, thay bằng nội dung file results/requirements_run.txt.
-torch==2.16.0
-torchvision==0.29.2
-numpy==2.5.3
-pandas==3.0.5
-scikit-learn==1.9.1
-matplotlib==3.11.2
-pillow==13.0.0.post1
-# Ba gói dưới chưa nằm trong lần chạy thử (dữ liệu khi đó là giả lập).
-datasets==5.2.0
-kagglehub==1.0.4
+# Phiên bản lấy từ lần chạy thật trên Google Colab ngày 24/12/2026 (Python 3.13, GPU Tesla T4).
+# Bản gốc: results/requirements_run.txt. PyTorch của Colab là bản +cu130.
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+pillow==13.0.0
+datasets==5.0.1
+kagglehub==1.0.3
+# Chỉ cần khi chạy bằng run_all.sh, không thuộc lần chạy trên Colab.
 notebook==7.7.0
+nbconvert==7.18.0

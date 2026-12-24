@@ -1,6 +1,6 @@
 # Datasheet: ODIR-5K dùng trong đề tài AMD / Normal
 
-Ký hiệu **NI**: chưa có thông tin đã kiểm chứng. Mục ghi *sau khi chạy* sẽ được điền từ `run_config.json` và `split_summary.csv`.
+Ký hiệu **NI**: chưa có thông tin đã kiểm chứng. Số liệu sau khi lọc lấy từ lần chạy ngày 24/12/2026 (`results/run_config.json`, `results/split_summary.csv`, output notebook).
 
 ## 1. Mục đích và nguồn gốc
 
@@ -17,12 +17,13 @@ Ký hiệu **NI**: chưa có thông tin đã kiểm chứng. Mục ghi *sau khi 
 | Câu hỏi | Trả lời |
 |---|---|
 | Quy mô gốc | 5.000 bệnh nhân, 10.000 ảnh (hai mắt) |
-| Bản dùng trong đề tài | Bản phân phối lại có 6.392 ảnh, theo mô tả của notebook gốc và báo cáo v2 |
-| Thông tin kèm theo | Tuổi, ảnh hai mắt, từ khóa chẩn đoán của bác sĩ |
+| Bản dùng trong đề tài | Hugging Face `bumbledeep/odir`, 6.392 ảnh, tải ngày 24/12/2026 |
+| Thông tin kèm theo | Cột trong bản đã dùng: `patient_id`, `age`, `sex`, `label`, `image`, `label_code` |
 | Nhãn | Normal, Diabetes, Glaucoma, Cataract, AMD, Hypertension, Myopia, Other |
 | Nhãn giữ lại | Chỉ AMD (1) và Normal (0) |
-| Số ảnh, số bệnh nhân sau khi lọc | *Sau khi chạy* |
-| Bệnh nhân có một mắt AMD, một mắt Normal | *Sau khi chạy* |
+| Số ảnh, số bệnh nhân sau khi lọc | 3.139 ảnh của 1.985 bệnh nhân: 266 ảnh AMD (154 bệnh nhân), 2.873 ảnh Normal (1.852 bệnh nhân) |
+| Số ảnh mỗi bệnh nhân | 1.154 người có hai ảnh, 831 người có một ảnh |
+| Bệnh nhân có một mắt AMD, một mắt Normal | 21 người |
 | Giai đoạn AMD (sớm, trung gian, teo địa, ướt) | Không có trong nhãn nên không phân loại được |
 
 ## 3. Thu thập và gán nhãn
@@ -56,5 +57,5 @@ Ký hiệu **NI**: chưa có thông tin đã kiểm chứng. Mục ghi *sau khi 
 |---|---|
 | Định danh | Trang chính thức cho biết thông tin định danh bệnh nhân được loại bỏ; đề tài chỉ dùng mã số |
 | Giấy phép | NI. Nhóm cần đọc điều khoản tại trang nguồn đã dùng và ghi lại |
-| Ảnh trong repo | Không commit bộ dữ liệu. Hình kết quả có một số ít ảnh minh họa, cần kiểm tra giấy phép trước khi đưa lên |
+| Ảnh trong repo | Không commit bộ dữ liệu. Notebook, hình Grad-CAM và `sample_images.png` có một số ít ảnh minh họa đã ẩn danh |
 | Phiên bản, checksum | NI. Bản trên Hugging Face và Kaggle có thể thay đổi theo thời gian |

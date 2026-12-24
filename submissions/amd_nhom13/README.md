@@ -6,11 +6,24 @@
 - **Baseline:** ResNet-18 + Cross-Entropy
 - **Mô hình đề xuất:** ResNet-18 + CBAM + Focal Loss, có tăng cường dữ liệu
 
-## Trạng thái kết quả
+## Kết quả
 
-> **Chưa có kết quả thực nghiệm truy vết được.** Notebook trong `src/` đã được viết lại và kiểm thử bằng dữ liệu giả, nhưng chưa chạy trên ODIR-5K.
->
-> Báo cáo và slide bản v2 còn chứa **số liệu dự kiến** của mô hình đề xuất (Bảng 7.3, 7.4, Hình 7.1, 7.2). Các số này không phải kết quả thực nghiệm và sẽ được thay sau lần chạy thật. Số liệu baseline ở Chương 6 lấy từ lần chạy ngày 24/10/2026, mã nguồn và output của lần đó chưa có trong thư mục này.
+Chạy thật trên Google Colab (GPU T4) ngày 24/12/2026. Tập test: 465 ảnh, trong đó 31 ảnh AMD. Kết quả chính ở seed 42, ngưỡng 0,5, kèm khoảng tin cậy 95%:
+
+| Chỉ số | Baseline (A0) | Đề xuất (A3) | Chênh lệch A3 − A0 |
+|---|---|---|---|
+| Sensitivity (AMD) | 0,484 (0,250–0,730) | 0,355 (0,156–0,556) | −0,129 (−0,308 đến 0,033) |
+| Specificity | 0,988 (0,978–0,998) | 0,991 (0,979–1,000) | +0,002 (−0,007 đến 0,012) |
+| Precision (AMD) | 0,750 (0,500–0,929) | 0,733 (0,429–1,000) | −0,017 (−0,223 đến 0,246) |
+| F1 (AMD) | 0,588 (0,341–0,778) | 0,478 (0,240–0,667) | −0,110 (−0,282 đến 0,054) |
+| Macro-F1 | 0,782 (0,656–0,882) | 0,726 (0,605–0,825) | −0,057 (−0,146 đến 0,029) |
+| ROC-AUC | 0,884 (0,804–0,958) | 0,908 (0,848–0,958) | +0,024 (−0,043 đến 0,091) |
+| PR-AUC | 0,587 (0,340–0,790) | 0,611 (0,391–0,790) | +0,023 (−0,105 đến 0,158) |
+| Accuracy | 0,955 (0,928–0,978) | 0,948 (0,919–0,973) | −0,006 (−0,022 đến 0,009) |
+
+**Kết luận:** khoảng tin cậy của mọi chênh lệch đều chứa 0, nên chưa đủ bằng chứng để nói mô hình đề xuất tốt hơn baseline. Accuracy cao chủ yếu do lớp Normal chiếm đa số: đoán toàn bộ là Normal đã đạt 0,933. Cả hai mô hình bỏ sót hơn một nửa số ảnh AMD ở ngưỡng 0,5.
+
+Ablation trung bình ba seed: [`results/ablation_mean_std.csv`](results/ablation_mean_std.csv).
 
 ## Dữ liệu
 
@@ -19,7 +32,7 @@ ODIR-5K là bộ ảnh đáy mắt của 5.000 bệnh nhân với 8 nhóm nhãn.
 1. Hugging Face: <https://huggingface.co/datasets/bumbledeep/odir>
 2. Kaggle (Larxel): <https://www.kaggle.com/datasets/andrewmvd/ocular-disease-recognition-odir5k>
 
-Nguồn đã dùng thực tế được ghi vào `run_config.json`. Repo không chứa ảnh. Chi tiết và giới hạn của dữ liệu: [`docs/datasheet_odir5k.md`](docs/datasheet_odir5k.md).
+Lần chạy đã nộp dùng nguồn Hugging Face (ghi trong `results/run_config.json`): 3.139 ảnh của 1.985 bệnh nhân, gồm 266 ảnh AMD và 2.873 ảnh Normal. Repo không chứa bộ dữ liệu. Chi tiết và giới hạn của dữ liệu: [`docs/datasheet_odir5k.md`](docs/datasheet_odir5k.md).
 
 ## Phương pháp
 
@@ -54,21 +67,22 @@ amd_nhom13/
 ├── run_all.sh                    Chạy lại toàn bộ bằng một lệnh
 ├── references.bib                Tài liệu tham khảo kèm DOI
 ├── src/
-│   └── AMD_ODIR5K_ResNet18_CBAM_FocalLoss_Thuc_nghiem.ipynb
+│   ├── AMD_ODIR5K_ResNet18_CBAM_FocalLoss_Thuc_nghiem.ipynb   Notebook đã chạy, kèm output
+│   └── ve_hinh_bao_cao.py        Vẽ hình cho báo cáo và slide từ results/
+├── results/                      File kết quả của lần chạy ngày 24/12/2026
+│   └── hinh_bao_cao/
 ├── report/
-│   ├── 176336_Report_N13_20233811_v2.docx
+│   ├── 176336_Report_N13_20233811_v3.docx
 │   ├── bao_cao_m1.md             Kế hoạch mốc M1
 │   └── kiem_tra_lan_2.md         Bài kiểm tra lần 2, nguyên bản nộp ngày 09/11/2026
 ├── slides/
-│   └── 176336_Slide_N13_20233811_v2.pptx
+│   └── 176336_Slide_N13_20233811_v3.pptx
 └── docs/
     ├── datasheet_odir5k.md
     ├── phu_luc_tripod_probast.md
     ├── xac_minh_trich_dan.md
     └── ai_disclosure_log.md
 ```
-
-Thư mục `results/` sẽ được thêm sau lần chạy thật.
 
 ## Cách chạy lại kết quả
 
@@ -87,7 +101,9 @@ bash run_all.sh
 
 Khi chạy bằng lệnh này, kết quả nằm trong `src/amd_odir5k_outputs/`.
 
-Các file kết quả chính trong `amd_odir5k_outputs/`:
+Vẽ lại hình của báo cáo: `python src/ve_hinh_bao_cao.py`.
+
+Các file kết quả chính (thư mục `results/`, chép từ `amd_odir5k_outputs/` của lần chạy):
 
 | File | Nội dung |
 |---|---|
@@ -97,6 +113,7 @@ Các file kết quả chính trong `amd_odir5k_outputs/`:
 | `difference_proposed_minus_baseline.csv` | Chênh lệch đề xuất − baseline kèm khoảng tin cậy |
 | `ablation_mean_std.csv` | Trung bình ± độ lệch chuẩn trên ba seed |
 | `test_probabilities.csv` | Xác suất dự đoán từng ảnh, đủ để tính lại mọi độ đo |
+| `training_history.csv` | Loss và độ đo validation theo từng epoch |
 | `*.png` | Đường huấn luyện, ROC, PR, hiệu chuẩn, ma trận nhầm lẫn, Grad-CAM |
 
 ## Giới hạn
