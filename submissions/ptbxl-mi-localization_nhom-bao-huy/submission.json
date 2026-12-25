@@ -1,0 +1,101 @@
+{
+  "topic_slug": "ptbxl-mi-localization",
+  "group_id": "nhom-bao-huy",
+  "title_en": "Anatomy-Aware Multi-Task Learning, Cross-Label Stacking, and Post-Hoc Calibration for Long-Tailed Myocardial Infarction Localization on PTB-XL",
+  "title_vi": "Định vị Nhồi máu Cơ tim Đa nhãn Đuôi dài trên PTB-XL bằng Tab-AMTL, Cross-Label Stacking & Hiệu chuẩn Xác suất",
+  "course": "Machine Learning (continuation from Biomedical Statistics)",
+  "institution": "Hanoi University of Science and Technology (HUST)",
+  "members": [
+    {
+      "name": "Đoàn Gia Bảo",
+      "student_id": "202414827"
+    },
+    {
+      "name": "Hoàng Gia Huy",
+      "student_id": "202414843"
+    }
+  ],
+  "dataset": {
+    "name": "PTB-XL v1.0.3 + PTB-XL+ 12SL v1.0.1",
+    "cohort_ecgs": 5288,
+    "unique_patients": 4514,
+    "labels": [
+      "AMI",
+      "ASMI",
+      "ALMI",
+      "IMI",
+      "ILMI",
+      "LMI",
+      "IPMI",
+      "IPLMI",
+      "PMI"
+    ],
+    "imbalance_ratio": "157.4:1",
+    "multilabel_rate_pct": 21.86,
+    "splits": {
+      "train_folds_1_8": {
+        "ecgs": 4235,
+        "patients": 3584
+      },
+      "val_fold_9": {
+        "ecgs": 521,
+        "patients": 470
+      },
+      "test_fold_10": {
+        "ecgs": 532,
+        "patients": 460
+      }
+    },
+    "raw_data_included": false
+  },
+  "reproducibility_checklist": {
+    "random_seed": 42,
+    "patient_disjoint_splits": true,
+    "zero_data_leakage_cv": true,
+    "cv_scheme": "5-fold StratifiedGroupKFold (grouped by patient_id, stratified by rarest positive label)",
+    "test_fold_10_isolated_until_final_eval": true,
+    "thresholds_locked_on_oof": true,
+    "bootstrap_replicates": 2000,
+    "patient_cluster_bootstrap": true,
+    "no_fabricated_metrics": true
+  },
+  "headline_results_test_fold_10": {
+    "MultiLabel_Stacking": {
+      "macro_auroc": 0.9119,
+      "macro_ap": 0.5963,
+      "macro_f1": 0.5474,
+      "macro_brier": 0.0342,
+      "macro_ece": 0.02,
+      "micro_ap": 0.9068,
+      "micro_f1": 0.8092,
+      "ipmi_f1_recovered": 0.3333,
+      "p_macro_ap_vs_base_xgb144": 0.011,
+      "p_macro_brier_vs_base_xgb144": 0.0
+    },
+    "XGBoost_Cal": {
+      "macro_auroc": 0.9411,
+      "macro_ap": 0.5869,
+      "macro_brier": 0.0357,
+      "p_macro_auroc_vs_base_xgb144": 0.0
+    },
+    "TabAMTL_Full_Cal": {
+      "macro_auroc": 0.9283,
+      "macro_ap": 0.5763,
+      "macro_f1": 0.5298,
+      "micro_f1": 0.8115
+    },
+    "engineered_eng_shap_share_pct": 28.01
+  },
+  "paths": {
+    "report_html": "report/IEEE_Paper_ML_PTBXL_MI.html",
+    "report_md": "report/IEEE_Paper_ML_PTBXL_MI.md",
+    "report_docx": "report/IEEE_Paper_ML_PTBXL_MI.docx",
+    "report_figures_dir": "report/figures",
+    "report_tables_dir": "report/tables",
+    "src_dir": "src",
+    "slides_pptx": "slides/ML_Presentation_PTBXL_MI_VI_with_notes.pptx",
+    "slides_html": "slides/ML_Presentation_PTBXL_MI_VI.html",
+    "transcript_md": "slides/ML_PRESENTATION_TRANSCRIPT_VI.md",
+    "transcript_docx": "slides/ML_PRESENTATION_TRANSCRIPT_VI.docx"
+  }
+}
