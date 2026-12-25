@@ -472,7 +472,7 @@ Mô hình hiện phù hợp để nghiên cứu **phân tầng nguy cơ tái nh�
 |Datasheet|Đạt|`datasheet.md` đã hoàn thành; có quần thể, tiêu chí chọn/loại, outcome, predictors, missing data, split, privacy, giới hạn và recommended use|
 |Phiên bản + checksum dữ liệu|Đạt|MIMIC-IV v3.1;<br />`checksums.txt` đã lưu SHA-256 đầy đủ của<br />`hf_model_dataset_final.csv.gz`|
 |Không định danh; căn cứ được phép dùng dữ liệu|Đạt|MIMIC-IV de-identified; credentialed access qua PhysioNet; ID được loại khỏi predictors; không public row-level data|
-|Chọn đúng hướng dẫn báo cáo + checklist đã điền|Đạt|Chọn TRIPOD+AI; `TRIPOD_AI_checklist.xlsx` đã điền 52/52 tiểu mục, không để mục không áp dụng trống|
+| Chọn đúng hướng dẫn báo cáo và thực hiện bảng kiểm | Đạt một phần | Nhóm lựa chọn TRIPOD+AI làm hướng dẫn báo cáo nghiên cứu mô hình dự báo. Nội dung áp dụng được trình bày trong phụ lục FAIR, TRIPOD+AI và PROBAST+AI thuộc thư mục `report/`. Cần đối chiếu lại tính đầy đủ của từng tiểu mục trong bảng kiểm chính thức. |
 |Định nghĩa kết cục, nhãn, T0|Đạt|`readmit_30d`, all-cause ≤30 ngày; T0=discharge; predictor timing đã xác định|
 |Chia theo bệnh nhân; tiền xử lý fit chỉ trên train|Đạt|Patient-level Train/Validation/Test; zero overlap; Imputer/Scaler/OHE fit Train only|
 |Mô hình mốc hồi quy logistic (hoặc mốc phù hợp, nêu lý do)|Đạt|Logistic Regression baseline: ROC-AUC=0.6586 trên Validation|
