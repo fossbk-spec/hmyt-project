@@ -1,0 +1,71 @@
+# Statistical Analysis and Machine Learning for Myocardial Infarction Localization on PTB-XL
+
+project:
+  name: "ptbxl-mi-localization"
+  title_en: "Statistical Analysis and Machine Learning for Myocardial Infarction Localization on PTB-XL"
+  title_vi: "Phân tích thống kê và ứng dụng học máy trong định vị nhồi máu cơ tim trên bộ dữ liệu PTB-XL"
+  advanced_title: "An Anatomy-Aware Hybrid Multi-Task Learning Framework for Long-Tailed Multi-Label Myocardial Infarction Localization on PTB-XL"
+  random_seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  ptbxl_database: "data/raw/ptbxl_database.csv"
+  scp_statements: "data/raw/scp_statements.csv"
+  features_12sl: "data/raw/12sl_features.csv"
+  feature_description: "data/raw/feature_description.csv"
+  records100_dir: "data/raw/records100"
+  records500_dir: "data/raw/records500"
+  processed_dir: "data/processed"
+  outputs_dir: "outputs"
+  tables_dir: "outputs/tables"
+  figures_dir: "outputs/figures"
+  models_dir: "outputs/models"
+  predictions_dir: "outputs/predictions"
+  logs_dir: "outputs/logs"
+  reports_dir: "reports"
+
+cohort:
+  mi_superclass: "MI"
+  target_labels:
+    - "AMI"
+    - "ASMI"
+    - "ALMI"
+    - "IMI"
+    - "ILMI"
+    - "LMI"
+    - "IPMI"
+    - "IPLMI"
+    - "PMI"
+  anatomical_regions:
+    Septal: ["ASMI"]
+    Anterior: ["AMI", "ASMI", "ALMI"]
+    Lateral: ["ALMI", "ILMI", "LMI", "IPLMI"]
+    Inferior: ["IMI", "ILMI", "IPMI", "IPLMI"]
+    Posterior: ["IPMI", "IPLMI", "PMI"]
+  splits:
+    train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+    val_folds: [9]
+    test_folds: [10]
+
+features:
+  leads: ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+  area_types: ["P_Area", "Q_Area", "R_Area", "S_Area", "T_Area", "QRS_Area"]
+  temporal_types: ["P_PeakTime", "Q_PeakTime", "R_PeakTime", "S_PeakTime", "T_PeakTime"]
+  balance_types: ["QRS_Balance"]
+  metadata_covariates: ["age", "sex"]
+
+statistics:
+  fdr_alpha: 0.05
+  fdr_method: "fdr_bh"
+  bootstrap_replicates: 2000
+  confidence_level: 0.95
+  patient_sampling_strategy: "first_ecg_per_patient" # sensitivity check also supported
+
+modeling:
+  cv_folds_on_train: 5
+  n_jobs: -1
+  models:
+    - "LogisticRegression"
+    - "RandomForest"
+    - "XGBoost"
+    - "HistGradientBoosting"
