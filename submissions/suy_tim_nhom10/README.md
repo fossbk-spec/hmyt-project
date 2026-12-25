@@ -124,9 +124,27 @@ Hai cấu hình được huấn luyện lại trong cùng thí nghiệm.
 Đây là phân tích bổ sung trên tập Test đã sử dụng trước đó.
 Kết quả Final Test chính thức được giữ nguyên.
 
-Mã nguồn: `src/16_feature_selection.py`
+### Mã nguồn và kết quả thực nghiệm
 
-Kết quả: `report/feature_selection/`
+Mã nguồn thực hiện lựa chọn đặc trưng được lưu tại
+[16_feature_selection.py](src/16_feature_selection.py).
+
+Các kết quả thực nghiệm được lưu trong thư mục `report/`:
+
+| Tệp kết quả | Nội dung |
+|---|---|
+| [comparison.csv](report/comparison.csv) | So sánh hiệu năng của 10 cấu hình trên Validation và 2 cấu hình trên Test |
+| [correlation.csv](report/correlation.csv) | Hệ số tương quan Spearman của 561 cặp đặc trưng trên Train |
+| [feature_checks.csv](report/feature_checks.csv) | Đánh giá sự thay đổi hiệu năng khi lần lượt loại từng đặc trưng |
+| [shap_train.csv](report/shap_train.csv) | Xếp hạng mức độ quan trọng của 41 đặc trưng gốc bằng SHAP trên Train |
+| [selected.csv](report/selected.csv) | Danh sách 20 đặc trưng được giữ lại và 21 đặc trưng bị loại |
+| [stability.csv](report/stability.csv) | Kiểm tra độ ổn định với ba random seed 42, 123 và 2026 |
+
+Các biểu đồ minh họa:
+
+- [Ma trận tương quan Spearman trên Train](report/Spearman_Train.png)
+- [Top 20 đặc trưng theo SHAP trên Train](report/SHAP_Top20_Train.png)
+- [Average Precision theo số lượng đặc trưng trên Validation](report/AP_Validation.png)
 
 ## Tái lập trên máy cục bộ
 
@@ -173,7 +191,14 @@ Dữ liệu bệnh nhân và dữ liệu dẫn xuất ở mức từng lượt n
 
 ### 4. Cài đặt thư viện và chạy thực nghiệm
 
-Mở PowerShell tại thư mục chứa `README.md`, `requirements.txt` và `src/`. Chạy lần lượt các lệnh bên dưới để cài đặt thư viện, thực hiện quy trình chính từ script 01 đến 14 và chạy thí nghiệm ablation bằng script 15.
+Mở PowerShell tại thư mục chứa `README.md`, `requirements.txt` và `src/`.
+
+Chạy lần lượt các lệnh bên dưới để cài đặt thư viện và thực hiện
+các giai đoạn thực nghiệm:
+
+- Script 01–14: Xây dựng dữ liệu, huấn luyện, tối ưu và đánh giá mô hình.
+- Script 15: Thực hiện Ablation Study để đánh giá đóng góp của từng nhóm đặc trưng.
+- Script 16: Thực hiện Feature Selection, huấn luyện lại các cấu hình rút gọn và kiểm tra độ ổn định.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -188,11 +213,35 @@ foreach ($step in $steps) {
     if ($LASTEXITCODE -ne 0) { throw "Lỗi khi chạy $($step.Name)" }
 }
 python .\src\15_run_ablation.py "D:\MIMIC_IV_3_1\processed\hf_model_dataset_final.csv.gz" --output "D:\MIMIC_IV_3_1\results\ablation_rerun.csv"
+if ($LASTEXITCODE -ne 0) { throw "Lỗi khi chạy Ablation Study" }
+
+$script16 = (Resolve-Path ".\src\16_feature_selection.py").Path
+
+$featureDir = "D:\MIMIC_IV_3_1\results\feature_selection"
+
+New-Item -ItemType Directory -Force -Path $featureDir | Out-Null
+
+Push-Location $featureDir
+
+try {
+    python $script16 "D:\MIMIC_IV_3_1\processed\hf_model_dataset_final.csv.gz"
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Lỗi khi chạy Feature Selection"
+    }
+}
+finally {
+    Pop-Location
+}
 ```
+Script 16 xuất sáu tệp CSV vào thư mục
+`D:\MIMIC_IV_3_1\results\feature_selection` trên máy cục bộ.
+
+Các bảng kết quả tổng hợp và biểu đồ minh họa đã được đưa vào thư mục `report/` của repository. Ba biểu đồ Feature Selection được tạo riêng từ kết quả thực nghiệm và chưa được tích hợp vào script 16.
 
 ### 5. Thứ tự thực hiện và chức năng của các script
 
-Quy trình thực nghiệm gồm 15 script Python. Các script từ 01 đến 14 thực hiện quy trình chính từ xây dựng dữ liệu đến đánh giá mô hình. Script 15 thực hiện thí nghiệm ablation riêng để đánh giá đóng góp của từng nhóm đặc trưng.
+Quy trình thực nghiệm gồm 16 script Python. Các script từ 01 đến 14 thực hiện quy trình chính từ xây dựng dữ liệu đến đánh giá và giải thích mô hình. Script 15 thực hiện Ablation Study nhằm đánh giá đóng góp của từng nhóm đặc trưng. Script 16 thực hiện Feature Selection nhằm khảo sát khả năng rút gọn bộ biến đầu vào thông qua phân tích tương quan Spearman, đánh giá đóng góp của từng biến, xếp hạng SHAP và kiểm tra độ ổn định của mô hình rút gọn.
 
 | Script trong `src/` | Vai trò |
 |---|---|
@@ -225,8 +274,16 @@ Các kết quả thực nghiệm được phân biệt như sau.
 | `ablation_results_compact.csv` | Kết quả rút gọn của thí nghiệm ablation ban đầu |
 | `ablation_rerun.csv` | Kết quả chạy lại ablation với cấu hình đầy đủ và sáu cấu hình loại nhóm đặc trưng |
 | `final_test_script09_rerun.csv` | Kết quả đối chiếu khi chạy lại script 09 |
+| `comparison.csv` | Kết quả so sánh các cấu hình lựa chọn đặc trưng trên Validation và Test |
+| `correlation.csv` | Kết quả phân tích tương quan Spearman trên Train |
+| `feature_checks.csv` | Kết quả đánh giá khi lần lượt loại từng đặc trưng |
+| `shap_train.csv` | Thứ hạng SHAP của 41 đặc trưng gốc trên Train |
+| `selected.csv` | Danh sách đặc trưng của cấu hình rút gọn |
+| `stability.csv` | Kết quả đánh giá độ ổn định với ba random seed |
 
 Trong lần kiểm tra tái lập, cấu hình đầy đủ của ablation và lần chạy độc lập của script 09 đều đạt F1 bằng 0,4419 trên Test tại ngưỡng 0,30. Kết quả đánh giá chính thức trước đó đạt F1 bằng 0,4435. Nhóm giữ riêng các kết quả để bảo đảm khả năng truy vết và chưa xác định được nguyên nhân chính xác của chênh lệch giữa các lần chạy.
+
+Trong thí nghiệm Feature Selection, cấu hình đầy đủ 41 biến được huấn luyện lại để làm mốc so sánh nội bộ với các cấu hình rút gọn. Mô hình 41 biến và mô hình Top 20 SHAP lần lượt đạt F1 bằng 0,4411 và 0,4430 trên Test tại ngưỡng 0,30. Các kết quả này thuộc thí nghiệm bổ sung và được lưu riêng trong `comparison.csv`. Kết quả Final Test chính thức của nghiên cứu vẫn được giữ nguyên với F1 bằng 0,4435. Do tập Test đã được sử dụng trong lần đánh giá chính thức, kết quả so sánh mô hình rút gọn được xem là phân tích khám phá và cần được xác thực thêm trên dữ liệu độc lập.
 
 ## Tài liệu và phạm vi chia sẻ
 
@@ -240,7 +297,7 @@ Trong lần kiểm tra tái lập, cấu hình đầy đủ của ablation và l
 | `data/checksums.txt` | Mã SHA-256 phục vụ đối chiếu tính toàn vẹn dữ liệu |
 | `report/` | Báo cáo nghiên cứu, bảng kết quả và hình minh họa tổng hợp |
 | `report/references.bib` | Danh mục tài liệu tham khảo dưới định dạng BibTeX |
-| `report/TRIPOD_AI_checklist.xlsx` | Bảng kiểm đánh giá mức độ đầy đủ của báo cáo theo TRIPOD+AI |
+| `report/Phụ lục FAIR, TRIPOD+AI và PROBAST+AI` | Bảng kiểm đánh giá mức độ đầy đủ của báo cáo theo TRIPOD+AI |
 | `report/kiem_tra_lan_2.md` | Nội dung tự kiểm tra tiến độ và đánh giá dự án |
 | `slides/` | Slide thuyết trình của nhóm |
 | `docs/ai_disclosure_log.md` | Nhật ký sử dụng công cụ AI và quá trình kiểm chứng của nhóm |
