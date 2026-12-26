@@ -19,6 +19,6 @@ Giữ tên biến NHANES, đơn vị mg/dL và mmHg, ngưỡng NCEP ATP III; bá
 ## 5. Riêng tư và đạo đức
 Dữ liệu công khai đã khử định danh; chỉ dùng `SEQN` để ghép; không tái định danh; tuân theo điều khoản sử dụng dữ liệu của NCHS; không đưa dữ liệu hạn chế vào công cụ AI.
 
-## 6. Giám sát thực thi (đề xuất phân công)
+## 6. Giám sát thực thi 
 - 202414851: checksum, từ điển dữ liệu, truy vết làm sạch.
 - 202414823: phiên bản mã, môi trường, đối chiếu số trong báo cáo với output.
