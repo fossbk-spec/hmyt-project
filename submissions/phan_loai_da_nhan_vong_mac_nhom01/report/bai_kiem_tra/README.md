@@ -1,13 +1,7 @@
-# Hồ sơ các mốc kiểm tra — Đề tài 2.8 (`phan_loai_da_nhan_vong_mac_nhom01`)
+# Hồ sơ Bài kiểm tra — nhom01 (phan_loai_da_nhan_vong_mac)
 
-- **Học phần:** ET4248 – Học máy trong Y tế (Mã lớp: `176336`)
-- **Nhóm:** `nhom01` (MSSV: `20233786`, `20233814`)
-- **Nhánh nộp bài:** `submit/phan_loai_da_nhan_vong_mac-nhom01` (PR #40)
-- **Tài liệu chính thức:** `../176336_N01_20233786_20233814_report_ver2.pdf`, `../176336_N01_20233786_20233814_slides_ver2.pdf` (các bản không có hậu tố `_ver2` là bản cũ)
-
-## Danh mục file kiểm tra
-| Mốc | File | Ghi chú |
-|---|---|---|
-| KT1 | `kiem_tra_lan_1.md` | (bổ sung nếu nhóm lưu ở nhánh cũ; đối chiếu lịch sử git nếu chưa có trong thư mục) |
-| KT2 | `kiem_tra_lan_2.md` | Bản sao từ `report/kiem_tra_lan_2.md` (khôi phục từ `gd5-proposed-model`, commit `98c3af64`); các lỗi tồn đọng được đính chính tại **Phần 0** của KT3 |
-| KT3 | `kiem_tra_lan_3.md` | Tổng hợp E2E Pipeline, đối soát `review_project.py`, quản lý dự án, RDM (7 giai đoạn, DMP rút gọn, Protocol–CRF) và tự thẩm định FAIR / TRIPOD+AI / PROBAST+AI |
+| Bài | File | Ngày nộp gốc | Nơi nộp gốc | SHA / link gốc | Ghi chú (che tên, định dạng…) |
+|---|---|---|---|---|---|
+| KT1 | `kiem_tra_lan_1.pdf` | 2026-10-19 | MS Teams + Google Docs/Drive | https://docs.google.com/document/d/1u8px8-notUU0kHwxbZudq6IVh1t4oRSx/edit?rtpof=true | Xuất PDF; đã rà soát/ẩn danh MSSV `20233786`, `20233814` (không sửa nội dung khác) |
+| KT2 | `kiem_tra_lan_2.md` | Theo bản nộp KT2 | Fork, nhánh `gd5-proposed-model` | `98c3af64f32389d05518242daf5308f05f2c4f29` | Chuyển bằng `git mv`; đối chiếu `1b6c9d6` -> `HEAD` diff rỗng |
+| KT3 | `kiem_tra_lan_3.md` | 2026-12-27 | Fork, nhánh `submit/phan_loai_da_nhan_vong_mac-nhom01` | `279f4b187cdd3c2a60f8d2158c4dbd089522f9da` | Cập nhật theo comment xác nhận PR #40 |

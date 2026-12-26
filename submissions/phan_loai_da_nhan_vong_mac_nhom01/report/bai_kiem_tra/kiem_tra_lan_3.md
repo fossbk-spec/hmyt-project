@@ -153,3 +153,7 @@
 - Commit theo thành viên (alias / hệ thống): `alias_1` (14), `fossbk-spec` (8), `Claude` (3), `admin` (3), `alias_2` (1) — nguồn: `git shortlog -sn --all` (đã ẩn danh tên thật)
 - Đối chiếu `kiem_tra_lan_2.md` (`1b6c9d6` vs `HEAD`): không có khác biệt (diff rỗng)
 - Checksum `data.xlsx` (268.198 B): `0507270F4EDAD478857A300514018EABEFFF5FE3CE04ED3B5BD4FCEFBD5F54BF` (nguồn cục bộ, đối chiếu D2/D4)
+### B3. Review nội bộ qua PR (ghi nhận thực tế)
+- Không mở đủ 2 PR nội bộ giữa các nhánh `gd` trên fork; quá trình rà soát/nghiệm thu tập trung tại PR #40 trên nhánh `submit/phan_loai_da_nhan_vong_mac-nhom01` (PR #8 đã đóng).
+- Bổ sung 95% CI: chưa xuất đầy đủ cho mọi dòng tổng hợp trong log/CSV hiện tại (đối chiếu mục A.2 và E.1).
+- Nguồn gốc KT1 (19/10/2026): https://docs.google.com/document/d/1u8px8-notUU0kHwxbZudq6IVh1t4oRSx/edit?rtpof=true
