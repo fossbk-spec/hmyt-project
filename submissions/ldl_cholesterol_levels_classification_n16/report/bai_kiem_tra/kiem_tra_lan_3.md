@@ -95,7 +95,7 @@ DMP của nhóm: `S/docs/DMP.md`.
 |---|---|---|---|
 | Dữ liệu được phép dùng; nguồn, phiên bản, link; không định danh | Đạt | NHANES 2021–2023 công khai; `src/download_data.py`; `data/CHECKSUMS.txt` | |
 | Chia theo bệnh nhân + assert | Đạt | `src/run_analysis.py:209`; `tests/test_pipeline.py:181` | |
-| Scaler/Imputer/chọn đặc trưng/SMOTE chỉ fit trên Train | Đạt | `src/ldl_common.py:347` (chia tập), `378–383` (ImbPipeline) | |
+| Scaler/Imputer/chọn đặc trưng/SMOTE chỉ fit trên Train | Đạt | `src/ldl_common.py` (chia tập), `378–383` (ImbPipeline) | |
 | Cố định random seed | Đạt | `src/ldl_common.py:48` (`RANDOM_STATE = 42`) | |
 | `requirements.txt` cố định phiên bản; README có lệnh tái lập | Đạt | Lệnh ở `README.md:75`; `requirements.txt` |  |
 | Sens, Spec, F1, ROC-AUC, PR-AUC + 95% CI | Đạt | Báo cáo mục 4.1–4.2 | |
