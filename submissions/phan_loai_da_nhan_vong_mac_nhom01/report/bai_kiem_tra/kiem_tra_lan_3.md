@@ -142,3 +142,13 @@
 | **3. Kết quả đầu ra (Outcome)** | **Trung bình** | Nhãn đa lớp gán theo quy ước ODIR; lớp `O` gộp tạp nhiều bệnh, lớp `H` có ít mẫu dương (`103` ca CV) dễ bị sót hoặc chồng lấp dấu hiệu với `D`. |
 | **4. Phân tích (Analysis)** | **Thấp–Trung bình** | Tách hoàn toàn theo `pid`, báo cáo trung thực `single-fold` vs `ensemble` và chuẩn hóa ngưỡng `0,50`. Rủi ro còn lại: (i) `early stopping` theo `val_final` trên Val nhỏ (~10% train) thay vì `val_loss`; (ii) `tune_thresholds` bị quá khớp khi bật; (iii) mẫu dương lớp `H` nhỏ (16 off-site, 30 on-site) khiến F1 dao động mạnh. |
 | **Kết luận chung PROBAST+AI** | **Trung bình (Moderate risk)** | Phù hợp nghiên cứu học thuật/PoC; cần hiệu chuẩn lại, mở rộng dữ liệu đa sắc tộc/đa máy chụp và thẩm định tiền cứu trước mọi ứng dụng lâm sàng thực tế. |
+
+### C2. Kỷ luật Git
+| Nhánh | Có? | SHA cuối |
+|---|---|---|
+| `submit/phan_loai_da_nhan_vong_mac-nhom01` | Có | `5dcc788b0d9975b17a1ec4ed79238ff1ea5d0b5d` |
+| `gd1`–`gd7` | Không có nhánh riêng | Đối chiếu `origin/gd5-proposed-model` |
+
+- Commit đúng quy ước: 17/27 (63,0%) — lệnh đếm: `git log --format="%s"`
+- Commit theo thành viên (alias / hệ thống): `alias_1` (14), `fossbk-spec` (8), `Claude` (3), `admin` (3), `alias_2` (1) — nguồn: `git shortlog -sn --all` (đã ẩn danh tên thật)
+- Đối chiếu `kiem_tra_lan_2.md` (`1b6c9d6` vs `HEAD`): không có khác biệt (diff rỗng)
