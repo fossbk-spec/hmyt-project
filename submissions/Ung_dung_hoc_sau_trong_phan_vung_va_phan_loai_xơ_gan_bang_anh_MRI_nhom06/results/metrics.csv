@@ -1,0 +1,148 @@
+split,level,scope,metric,value,ci_low,ci_high,ci_method,source
+seg_val,pixel,all,dice,0.9458,,,,Notebook mục 6
+seg_test,pixel,all,dice,0.9528,,,,Notebook mục 6
+seg_test,pixel,all,iou,0.9099,,,,Suy ra: IoU = Dice/(2-Dice)
+oof,slice,all,accuracy,0.5609,,,,"Notebook mục 15, 17"
+oof,slice,all,balanced_accuracy,0.588,,,,"Notebook mục 15, 17"
+oof,slice,all,macro_f1,0.5773,,,,"Notebook mục 15, 17"
+oof,slice,all,qwk,0.7152,,,,"Notebook mục 15, 17"
+oof,slice,all,mae,0.4783,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,all,within_one_level,0.9616,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F0,precision,0.566,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F0,recall,0.7281,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F0,f1,0.6369,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F0,specificity,0.886,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F0,support,1048.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F1,precision,0.5992,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F1,recall,0.4838,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F1,f1,0.5353,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F1,specificity,0.819,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F1,support,2216.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F2,precision,0.4684,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F2,recall,0.5252,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F2,f1,0.4952,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F2,specificity,0.7536,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F2,support,1807.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F3,precision,0.6709,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F3,recall,0.6152,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F3,f1,0.6418,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F3,specificity,0.9341,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,slice,F3,support,1107.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 15, 17"
+oof,patient,all,accuracy,0.6242,,,,Notebook mục 19
+oof,patient,all,balanced_accuracy,0.6521,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,all,macro_f1,0.6394,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,all,qwk,0.7726,,,,Notebook mục 19
+oof,patient,all,mae,0.396,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,all,within_one_level,0.9799,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F0,precision,0.6102,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F0,recall,0.8182,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F0,f1,0.699,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F0,specificity,0.9094,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F0,support,44.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F1,precision,0.6854,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F1,recall,0.581,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F1,f1,0.6289,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F1,specificity,0.8549,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F1,support,105.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F2,precision,0.52,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F2,recall,0.5714,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F2,f1,0.5445,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F2,specificity,0.7681,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F2,support,91.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F3,precision,0.74,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F3,recall,0.6379,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F3,f1,0.6852,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F3,specificity,0.9458,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+oof,patient,F3,support,58.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 19"
+test,slice,all,accuracy,0.6226,0.5485,0.6941,bootstrap theo bệnh nhân (B=2000),Notebook mục 21b
+test,slice,all,balanced_accuracy,0.6527,,,,Notebook mục 21b
+test,slice,all,macro_f1,0.6378,,,,Notebook mục 21b
+test,slice,all,qwk,0.7265,0.626,0.7974,bootstrap theo bệnh nhân (B=2000),Notebook mục 21b
+test,slice,all,mae,0.425,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,all,within_one_level,0.9562,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F0,precision,0.6114,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F0,recall,0.9112,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F0,f1,0.7318,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F0,specificity,0.8859,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F0,support,259.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F1,precision,0.6527,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F1,recall,0.5009,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F1,f1,0.5668,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F1,specificity,0.8651,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F1,support,529.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F2,precision,0.5461,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F2,recall,0.6349,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F2,f1,0.5872,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F2,specificity,0.7514,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F2,support,504.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F3,precision,0.8112,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F3,recall,0.5638,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F3,f1,0.6653,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F3,specificity,0.9714,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,slice,F3,support,282.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,all,accuracy,0.6933,0.5867,0.8,bootstrap theo bệnh nhân (B=2000),Notebook mục 21b
+test,patient,all,balanced_accuracy,0.722,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,all,macro_f1,0.7046,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,all,qwk,0.7936,0.675,0.8754,bootstrap theo bệnh nhân (B=2000),Notebook mục 21b
+test,patient,all,mae,0.3333,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,all,within_one_level,0.9733,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F0,precision,0.6471,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F0,recall,1.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F0,f1,0.7857,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F0,specificity,0.9062,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F0,support,11.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F1,precision,0.8,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F1,recall,0.6154,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F1,f1,0.6957,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F1,specificity,0.9184,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F1,support,26.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F2,precision,0.5667,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F2,recall,0.7391,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F2,f1,0.6415,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F2,specificity,0.75,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F2,support,23.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F3,precision,1.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F3,recall,0.5333,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F3,f1,0.6957,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F3,specificity,1.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+test,patient,F3,support,15.0,,,,"Tính từ ma trận nhầm lẫn, Notebook mục 21b"
+oof,slice,fold1,qwk,0.7027,,,,"Notebook mục 12, 15"
+oof,slice,fold2,qwk,0.727,,,,"Notebook mục 12, 15"
+oof,slice,fold3,qwk,0.7409,,,,"Notebook mục 12, 15"
+oof,slice,fold4,qwk,0.6652,,,,"Notebook mục 12, 15"
+oof,slice,fold5,qwk,0.7152,,,,"Notebook mục 12, 15"
+oof,slice,fold_mean,qwk,0.7102,0.6744,0.746,Student-t quanh trung bình 5 fold,"Notebook mục 12, 15"
+oof,slice,fold_mean,qwk_sd,0.0258,,,,"Notebook mục 12, 15 (ddof=0)"
+oof,slice,fold1,accuracy,0.5634,,,,"Notebook mục 12, 15"
+oof,slice,fold2,accuracy,0.5914,,,,"Notebook mục 12, 15"
+oof,slice,fold3,accuracy,0.5818,,,,"Notebook mục 12, 15"
+oof,slice,fold4,accuracy,0.5097,,,,"Notebook mục 12, 15"
+oof,slice,fold5,accuracy,0.5566,,,,"Notebook mục 12, 15"
+oof,slice,fold_mean,accuracy,0.5606,0.5213,0.5999,Student-t quanh trung bình 5 fold,"Notebook mục 12, 15"
+oof,slice,fold_mean,accuracy_sd,0.0283,,,,"Notebook mục 12, 15 (ddof=0)"
+oof_tta,slice,fold1,qwk,0.7012,,,,Notebook mục 16
+oof_tta,slice,fold2,qwk,0.7377,,,,Notebook mục 16
+oof_tta,slice,fold3,qwk,0.7513,,,,Notebook mục 16
+oof_tta,slice,fold4,qwk,0.672,,,,Notebook mục 16
+oof_tta,slice,fold5,qwk,0.7205,,,,Notebook mục 16
+oof_tta,slice,fold_mean,qwk,0.7165,0.6778,0.7553,Student-t quanh trung bình 5 fold,Notebook mục 16
+oof_tta,slice,fold_mean,qwk_sd,0.0279,,,,Notebook mục 16 (ddof=0)
+oof_tta,slice,fold1,accuracy,0.57,,,,Notebook mục 16
+oof_tta,slice,fold2,accuracy,0.5914,,,,Notebook mục 16
+oof_tta,slice,fold3,accuracy,0.5827,,,,Notebook mục 16
+oof_tta,slice,fold4,accuracy,0.5113,,,,Notebook mục 16
+oof_tta,slice,fold5,accuracy,0.5458,,,,Notebook mục 16
+oof_tta,slice,fold_mean,accuracy,0.5602,0.5201,0.6004,Student-t quanh trung bình 5 fold,Notebook mục 16
+oof_tta,slice,fold_mean,accuracy_sd,0.0289,,,,Notebook mục 16 (ddof=0)
+oof_tta,slice,all,qwk,0.722,,,,Notebook mục 16
+oof_tta,slice,all,accuracy,0.5605,,,,Notebook mục 16
+oof_tta,slice,all,macro_f1,0.5781,,,,Notebook mục 16
+oof,slice,F0,roc_auc,0.9161,,,,Notebook mục 18
+oof,slice,F1,roc_auc,0.7504,,,,Notebook mục 18
+oof,slice,F2,roc_auc,0.7092,,,,Notebook mục 18
+oof,slice,F3,roc_auc,0.8799,,,,Notebook mục 18
+oof,slice,macro,roc_auc,0.814,,,,Notebook mục 18
+oof,slice,micro,roc_auc,0.8244,,,,Notebook mục 18
+test,patient,mean_prob,qwk,0.8243,,,,Notebook mục 21b
+test,slice,single_fold_models,qwk,0.7119,,,,Notebook mục 21b
+test,slice,single_fold_models,qwk_sd,0.0068,,,,Notebook mục 21b
