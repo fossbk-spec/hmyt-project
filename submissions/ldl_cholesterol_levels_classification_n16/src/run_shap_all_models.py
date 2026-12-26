@@ -15,7 +15,7 @@ except ImportError:
     import shap
 import ldl_common as lc
 
-SC = "A"            # kịch bản: "A" hoặc "C"
+SC = sys.argv[1] if len(sys.argv) > 1 else "A"
 CLS = 4             # 4 = Very high
 OUT = "reports/shap"
 os.makedirs(OUT, exist_ok=True)
@@ -42,6 +42,7 @@ def shap_for_class(shap_values, c):
 def fit_and_transform(name):
     """Fit pipeline đầy đủ rồi lấy dữ liệu đã qua tiền xử lý + chọn lọc (đầu vào thật của mô hình)."""
     clf = lc.make_models(include=[name])[name]
+    clf = lc.tune_model(name, clf, Xtr, y_tr, k_nb)
     pipe = lc.build_pipeline(clf, k_neighbors=k_nb).fit(Xtr, y_tr)
     selected = lc.trace_selection(pipe, cols)[0]
     names = [lc.FEATURE_DESC.get(f, f) for f in selected]
