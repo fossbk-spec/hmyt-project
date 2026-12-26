@@ -152,3 +152,4 @@
 - Commit đúng quy ước: 17/27 (63,0%) — lệnh đếm: `git log --format="%s"`
 - Commit theo thành viên (alias / hệ thống): `alias_1` (14), `fossbk-spec` (8), `Claude` (3), `admin` (3), `alias_2` (1) — nguồn: `git shortlog -sn --all` (đã ẩn danh tên thật)
 - Đối chiếu `kiem_tra_lan_2.md` (`1b6c9d6` vs `HEAD`): không có khác biệt (diff rỗng)
+- Checksum `data.xlsx` (268.198 B): `0507270F4EDAD478857A300514018EABEFFF5FE3CE04ED3B5BD4FCEFBD5F54BF` (nguồn cục bộ, đối chiếu D2/D4)
