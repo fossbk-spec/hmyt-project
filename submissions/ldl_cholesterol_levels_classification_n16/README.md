@@ -67,7 +67,7 @@
 
 ## Cài đặt và thực thi
 
-Cần Python 3.12 trở lên. Dữ liệu được tải tự động từ CDC/NCHS (https://wwwn.cdc.gov/nchs/nhanes/). Tái lập toàn bộ kết quả bằng một lệnh, chạy trong thư mục bài nộp:
+Cần Python 3.12 trở lên (VD:3.12.10). Dữ liệu được tải tự động từ CDC/NCHS (https://wwwn.cdc.gov/nchs/nhanes/). Tái lập toàn bộ kết quả bằng một lệnh, chạy trong thư mục bài nộp:
 
 ```bash
 bash run_all.sh
