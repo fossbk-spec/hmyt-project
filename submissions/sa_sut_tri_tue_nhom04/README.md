@@ -2,153 +2,92 @@
 
 ---
 **Tóm tắt bài làm**
-* **Đề tài:** Xử lý dữ liệu khuyết trong phân loại tiến trình bệnh Alzheimer (3 lớp: CN / MCI / AD)
-* **Nhóm:** N04
-* **Mô hình chính:** Pipeline chống rò rỉ dữ liệu (Zero Data Leakage) kết hợp điền khuyết đa biến (missForest / MICE) với XGBoost, LightGBM, Random Forest, Logistic Regression, Soft Voting Ensemble (cân bằng trọng số lớp) và giải thích mô hình bằng TreeSHAP
-* **Kết quả nổi bật:** Trên tập Test độc lập ($N = 523$, 1.000 lần Bootstrap):
-  * **XGBoost:** Macro-F1 = 0,8182 (95% CI: [0,782–0,851]), ROC-AUC (OvR) = 0,9358, Brier Score = 0,0888
-  * **LightGBM & Logistic Regression:** Độ nhạy (Recall) lớp AD = 87,34% (NPV = 97,7%)
-  * **Soft Voting Ensemble:** Balanced Accuracy = 0,8213, Macro-F1 = 0,8127
+* **Đề tài:** `3.2` (`sa_sut_tri_tue`) — Xử lý dữ liệu khuyết trong phân loại tiến trình bệnh Alzheimer (3 lớp: `CN` → `MCI` → `AD`)
+* **Nhóm:** `nhom04` (`20233800`, `20233740`)
+* **Mô hình chính:** Pipeline chống rò rỉ dữ liệu (Zero Data Leakage) kết hợp điền khuyết đa biến (`missForest` / `MICE`) với `XGBoost`, `LightGBM`, `Random Forest`, `Logistic Regression`, `Soft Voting Ensemble` + Hiệu chuẩn xác suất (`CITL`, `Calibration Slope`, `Brier`) + giải thích `TreeSHAP`
+* **Kết quả nổi bật:** Xem bảng kết quả tái lập đầy đủ trong `results/` (truy vết 100% tới output code) và báo cáo tổng hợp `report/bai_kiem_tra/kiem_tra_lan_3.md`.
 
 ---
 
 ## 1. Cài đặt môi trường
 
-Yêu cầu Python >= 3.10 (đã kiểm thử đầy đủ trên Python 3.12). Di chuyển vào thư mục mã nguồn `src/` và cài đặt các thư viện cần thiết:
+Yêu cầu Python 3.11+ (đã kiểm chứng trên Python 3.11.9, Windows 64-bit). Cài đặt các thư viện đã khóa phiên bản cứng:
 
 ```bash
-cd src
 pip install -r requirements.txt
 ```
 
+*(Bản sao giống hệt nằm tại `src/requirements.txt`.)*
+
 ---
 
-## 2. Chuẩn bị dữ liệu ADNI gốc (`.rda`) & Tạo file CSV tổng hợp
+## 2. Chuẩn bị dữ liệu ADNI gốc (`.rda` hoặc `.csv`)
 
-Dữ liệu nguồn không được đính kèm trong repository/PR theo thỏa thuận sử dụng dữ liệu ADNI (ADNI Data Use Agreement). Người dùng cần tải gói dữ liệu R **`ADNIMERGE2`** từ [ADNI LONI](https://adni.loni.usc.edu/) (xem thêm hướng dẫn tải gốc tại [ADNIMERGE2_README.md](ADNIMERGE2_README.md)), giải nén thư mục `data/` chứa các file `.rda` và đặt vào `src/data/` (tức `<repo>/src/data/`).
+Dữ liệu nguồn **không được commit** lên repository theo thỏa thuận sử dụng dữ liệu ADNI (**ADNI Data Use Agreement — DUA**). Tải gói dữ liệu R **`ADNIMERGE2`** từ [ADNI LONI](https://adni.loni.usc.edu/) (xem thêm [src/ADNIMERGE2_README.md](src/ADNIMERGE2_README.md)). Script [src/src/build_cohort.py](src/src/build_cohort.py) hỗ trợ trực tiếp cả định dạng `.rda` và `.csv`.
 
-### 2.1. Chi tiết các bảng ADNI gốc được sử dụng
+Các bảng ADNI chính được tích hợp (`8` bảng cho cohort mô hình `3.485 × 33`, `SHA-256: a6572e75edd8d738c0ac08d204cb7457ec6a7cad9956ffcbd4e262e5638cd501`; cộng `3` bảng `PTDEMOG`, `MOCA`, `NEUROBAT` cho phân tích EDA thô 10 bảng):
+- `ADSP_PHC_DEMODX`, `APOERES`, `MMSE`, `CDR`, `ADAS`, `FAQ`, `ADSP_PHC_COGN`, `ADSP_PHC_T1_FS`
 
-Pipeline phân tách rõ 2 tác vụ tạo dữ liệu từ các file `.rda` trong `src/data/`:
+---
 
-1. **Tập dữ liệu tổng hợp chính cho mô hình ML (`src/adni_eda/adni_baseline_cn_mci_ad.csv`, 3,485 dòng × 33 cột) — Gộp từ 8 bảng ADNI:**
-   | STT | Bảng `.rda` | Cách lọc / rút trích baseline | Các cột đầu ra |
-   |---:|---|---|---|
-   | 1 | `ADSP_PHC_DEMODX.rda` | `PHC_Visit == 1` & `PHC_Diagnosis in {1,2,3}` (`1→CN`, `2→MCI`, `3→AD`) | `RID`, `PTID`, `Diagnosis`, `Age`, `Sex`, `Sex_Label`, `Education`, `Ethnicity`, `Race`, `Diagnosis_Date` |
-   | 2 | `APOERES.rda` | Lọc `GENOTYPE` không rỗng, giữ duy nhất 1 dòng / `RID` | `GENOTYPE`, `APOE4_Count` (số alen `'4'`) |
-   | 3 | `MMSE.rda` | Sắp xếp `(RID, VISDATE)`, bỏ NaN `MMSCORE`, lấy lần đo đầu tiên theo `RID` | `MMSCORE` |
-   | 4 | `CDR.rda` | Sắp xếp `(RID, VISDATE)`, bỏ NaN `(CDGLOBAL, CDRSB)`, lấy lần đo đầu tiên | `CDGLOBAL`, `CDRSB` |
-   | 5 | `ADAS.rda` | Sắp xếp `(RID, VISDATE)`, bỏ NaN `TOTAL13`, lấy lần đo đầu tiên | `ADAS11` (`TOTSCORE`), `ADAS13` (`TOTAL13`) |
-   | 6 | `FAQ.rda` | Sắp xếp `(RID, VISDATE)`, bỏ NaN `FAQTOTAL`, lấy lần đo đầu tiên | `FAQTOTAL` |
-   | 7 | `ADSP_PHC_COGN.rda` | Lọc `PHC_Visit == 1` (điểm tổng hợp IRT đã hài hòa hóa) | `Composite_Memory` (`PHC_MEM`), `Composite_Executive` (`PHC_EXF`), `Composite_Language` (`PHC_LAN`), `Composite_Visuospatial` (`PHC_VSP`) |
-   | 8 | `ADSP_PHC_T1_FS.rda` | Lọc `PHC_Visit == 1` (FreeSurfer đã hiệu chỉnh ComBat) | 8 cột `_combat` + 3 biến tổng hợp `Hippocampus_Total`, `Ventricles_Total`, `Entorhinal_Thickness_Avg` |
+## 3. Chạy lại toàn bộ Pipeline (một lệnh duy nhất)
 
-   *(Gộp `LEFT JOIN` theo khóa bệnh nhân `RID` xuất phát từ bảng `ADSP_PHC_DEMODX`.)*
-
-2. **Tập dữ liệu EDA thô đa thang đo (`src/adni_eda/adni_raw_cognitive_missing_cohort.csv`, 3,485 dòng × 32 cột) — Gộp từ 10 bảng ADNI:**
-   - Gồm 7 bảng chung (`ADSP_PHC_DEMODX`, `APOERES`, `MMSE`, `CDR`, `ADAS`, `FAQ`, `ADSP_PHC_T1_FS`) **cộng thêm 3 bảng thô**:
-     - `PTDEMOG.rda` → `Marital_Status` (`PTMARRY`)
-     - `MOCA.rda` → `MOCA_Total` (`MOCA`)
-     - `NEUROBAT.rda` → `Logical_Mem_Imm` (`LIMMTOTAL`), `Logical_Mem_Del` (`LDELTOTAL`), `Trails_A` (`TRAASCOR`), `Trails_B` (`TRABSCOR`), `Boston_Naming` (`BNTTOTAL`), `Digit_Span` (`DIGITSCOR`), `Clock_Draw` (`CLOCKSCOR`)
-   - Tập 10 bảng này phục vụ phân tích trực tiếp tỷ lệ khuyết theo từng thang đo/giao thức ADNI trước khi chuyển sang 4 điểm tổng hợp hài hòa hóa của `ADSP_PHC_COGN.rda`.
-
-### 2.2. Chạy script tạo file tổng hợp
-
-Đứng tại thư mục `src/` (nơi chứa các file `run_milestone*.py`), sử dụng script [`src/src/build_cohort.py`](src/build_cohort.py) (tự động tạo thư mục `adni_eda/` nếu chưa có sẵn):
+Từ thư mục `submissions/sa_sut_tri_tue_nhom04/`:
 
 ```bash
-# Tạo adni_eda/adni_baseline_cn_mci_ad.csv (8 bảng ADNI)
-python src/build_cohort.py
-
-# Hoặc tạo đồng thời cả 2 file (8 bảng chính + 10 bảng raw EDA)
-python src/build_cohort.py --raw-eda
+python src/run_all.py --adni-dir <duong_dan_thu_muc_ADNIMERGE2_data> --out-dir results
 ```
 
-Tham số tuỳ chọn:
-- `--data-dir <path>`: chỉ định thư mục chứa các file `.rda` (mặc định `<repo>/src/data`).
-- `--output <path>`: đường dẫn file CSV đầu ra chính (mặc định `<repo>/src/adni_eda/adni_baseline_cn_mci_ad.csv`).
+Lệnh trên sẽ tạo file cohort/split trung gian trong **thư mục tạm ngoài repo** (tự động xóa sau khi chạy xong để đảm bảo không rò rỉ dữ liệu bệnh nhân), lần lượt chạy:
+1. Tích hợp dữ liệu (`src/src/build_cohort.py`)
+2. Kiểm toán đặc trưng & chia tập theo `RID` 70/15/15 + `assert_no_rid_overlap` (`src/src/m2_feature_selection.py`, `src/src/m2_split.py`)
+3. So sánh điền khuyết 15% masking (`src/src/m2_imputation_comparison.py`) & Baseline LR/RF (`src/src/m2_baseline.py`)
+4. 4 thí nghiệm Ablation & Proposed Benchmark trên Validation (`src/src/m3_ablation.py`, `src/src/m3_models.py`)
+5. Mở khóa Test khóa kín (`n = 523`), Calibration (`CITL`, `Slope`, `Brier`, Reliability Diagrams), 1.000× Bootstrap 95% CI và `TreeSHAP` (`src/src/m4_evaluation.py`)
 
 ---
 
-## 3. Cơ chế `DATA_PATH` và Kiểm tra chạy trực tiếp `src/src/m2_feature_selection.py`
-
-Trong [`src/src/m2_feature_selection.py`](src/m2_feature_selection.py), đường dẫn dữ liệu mặc định được neo theo gốc project mã nguồn `src/` (chạy được cả từ `<repo>/src` lẫn từ `<repo>/src/src`) và tự động phân giải qua hàm `resolve_data_path()` theo thứ tự ưu tiên:
-
-1. Biến môi trường `ADNI_DATA_PATH` (nếu được thiết lập).
-2. `<repo>/src/adni_eda/adni_baseline_cn_mci_ad.csv`
-3. `<repo>/src/data/adni_baseline_cn_mci_ad.csv`
-4. `<repo>/src/artifacts/adni_baseline_cn_mci_ad.csv`
-5. `<repo>/src/adni_baseline_cn_mci_ad.csv`
-6. **Tự động tạo từ `src/data/*.rda`**: Nếu file CSV chưa tồn tại nhưng thư mục `src/data/` đã có đủ 8 bảng `.rda` bắt buộc, `load_and_prep()` tự động gọi `src/build_cohort.py` để tạo `src/adni_eda/adni_baseline_cn_mci_ad.csv` rồi tiếp tục chạy ngay. Nếu thiếu cả CSV lẫn `.rda`, script báo lỗi `FileNotFoundError` liệt kê chính xác từng bảng `.rda` còn thiếu và lệnh khắc phục.
-
-Kiểm tra chạy độc lập bước Feature Audit (đứng tại `<repo>/src`, xuất `src/config/feature_config.json`):
-
-```bash
-python src/m2_feature_selection.py
-```
-
----
-
-## 4. Thứ tự chạy toàn bộ Pipeline (Milestones 2 → 4)
-
-Đứng tại thư mục `<repo>/src/` để thực thi lần lượt các bước:
-
-```bash
-cd src
-
-# 1. (Tuỳ chọn) Tạo file dữ liệu tổng hợp từ data/*.rda
-python src/build_cohort.py
-
-# 2. Chạy Milestone 2: Audit feature, chia Train/Val/Test (70/15/15 theo RID),
-#    so sánh imputation (Mean/KNN/MICE) và baseline models (LR, RF)
-python run_milestone2.py
-
-# 3. Chạy Milestone 3: LightGBM, XGBoost, Voting Ensemble, Protocol-Missing Ablation
-python run_milestone3.py
-
-# 4. Chạy Milestone 4: Đánh giá cuối cùng trên Test set & phân tích SHAP
-python run_milestone4.py
-```
-
-Các kết quả chia tập dữ liệu và mô hình được lưu vào thư mục `src/artifacts/`.
-
----
-
-## 5. Cấu trúc thư mục chính
+## 4. Cấu trúc thư mục bài nộp
 
 ```text
 sa_sut_tri_tue_nhom04/
-├── report/                           # Báo cáo tổng hợp & tài liệu tham khảo
-│   ├── result/                       # Biểu đồ, bảng kết quả đưa vào báo cáo
-│   ├── .gitkeep
-│   ├── kiem_tra_lan_2.md
-│   ├── references.bib
-│   ├── report.docx
-│   └── report.pdf
-├── slides/                           # Slide thuyết trình của nhóm
-│   ├── .gitkeep
-│   └── sa_sut_tri_tue_nhom04.pptx
-└── src/                              # Thư mục gốc của mã nguồn & pipeline thực nghiệm
-    ├── README.md                     # Tài liệu hướng dẫn chạy mã nguồn (file này)
-    ├── ADNIMERGE2_README.md          # Tài liệu gốc của gói dữ liệu R ADNIMERGE2
-    ├── requirements.txt
-    ├── __init__.py
-    ├── .gitkeep
+├── README.md                          # Hướng dẫn tổng quan & lệnh tái lập (file này)
+├── submission.json                    # Manifest chuẩn (topic_slug, topic_id, group_code, members MSSV, milestone)
+├── requirements.txt                   # Phiên bản thư viện Python khóa cứng (==)
+├── docs/
+│   └── ai_disclosure_log.md           # Nhật ký khai báo sử dụng AI & cách kiểm chứng
+├── results/                           # Bảng CSV/JSON output tái lập + plots/ (không chứa dữ liệu bệnh nhân)
+├── report/
+│   ├── bai_kiem_tra/                  # Hồ sơ gộp 3 bài kiểm tra (KT1, KT2 nguyên bản, KT3 + maDMP)
+│   │   ├── README.md                  # Mục lục 3 bài kiểm tra, ngày nộp & SHA gốc
+│   │   ├── kiem_tra_lan_1.pdf         # KT1 đã che họ tên (chỉ giữ MSSV 20233740)
+│   │   ├── kiem_tra_lan_2.md          # KT2 nguyên bản tại commit f81f1f7 (không sửa)
+│   │   ├── kiem_tra_lan_3.md          # KT3 tổng hợp (Pipeline, Review, QLDA, RDM, Tự thẩm định)
+│   │   └── dmp.json                   # maDMP (RDA DMP Common Standard v1.1 — điểm thưởng)
+│   ├── references.bib                 # 19 tài liệu tham khảo đã xác minh DOI qua Crossref API
+│   ├── report.docx                    # Báo cáo Word (tách GVHD, bỏ email, giải trình PHC & 3 lớp)
+│   ├── report.pdf                     # Báo cáo PDF đồng bộ
+│   └── result/                        # Các hình ảnh gốc đưa vào báo cáo
+├── slides/
+│   └── sa_sut_tri_tue_nhom04.pptx     # Slide thuyết trình
+└── src/
+    ├── run_all.py                     # Wrapper chạy toàn bộ pipeline M1 -> M4 bằng 1 lệnh
     ├── run_milestone2.py
     ├── run_milestone3.py
     ├── run_milestone4.py
-    ├── src/                          # Package chứa các module xử lý chính
-    │   ├── build_cohort.py           # Tạo CSV tổng hợp từ 8 / 10 bảng ADNI (.rda)
-    │   ├── m2_feature_selection.py   # Audit feature, chống rò rỉ nhãn & phân giải DATA_PATH
-    │   ├── m2_split.py               # Chia Train/Val/Test phân tầng theo RID (seed=42)
-    │   ├── m2_pipeline.py            # ColumnTransformer anti-leakage (fit riêng trên Train)
-    │   ├── m2_imputation_comparison.py
-    │   ├── m2_baseline.py
-    │   ├── m3_models.py
-    │   ├── m3_tracking.py
-    │   ├── m3_ablation.py
-    │   └── m4_evaluation.py
-    ├── data/                         # Đặt các file .rda từ ADNIMERGE2 (gitignored)
-    ├── adni_eda/                     # CSV tổng hợp & biểu đồ EDA (CSV/PNG gitignored)
-    └── artifacts/                    # Kết quả split, metrics, plots đầu ra (gitignored)
+    ├── requirements.txt
+    ├── ADNIMERGE2_README.md
+    ├── README_milestone.md
+    └── src/                           # Package module chính (đã sửa lỗi tên từ src_milstone/)
+        ├── __init__.py
+        ├── build_cohort.py
+        ├── m2_feature_selection.py
+        ├── m2_split.py
+        ├── m2_pipeline.py
+        ├── m2_imputation_comparison.py
+        ├── m2_baseline.py
+        ├── m3_models.py
+        ├── m3_tracking.py
+        ├── m3_ablation.py
+        └── m4_evaluation.py
 ```

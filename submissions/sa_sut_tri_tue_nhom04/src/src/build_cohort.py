@@ -8,8 +8,8 @@ dữ liệu gốc ADNIMERGE2 (hỗ trợ cả định dạng .rda của R và .c
   2. (Tùy chọn `--export-raw-eda`) `adni_eda/adni_raw_cognitive_missing_cohort.csv` —
      bảng mở rộng ghép thêm `PTDEMOG`, `MOCA`, `NEUROBAT` phục vụ phân tích EDA 3 tầng khuyết.
 
-Cách chạy từ thư mục `submissions/sa_sut_tri_tue_n04/`:
-    python src/m1_build_cohort.py --adni-dir <đường_dẫn_thư_mục_ADNIMERGE2_data>
+Cách chạy từ thư mục `submissions/sa_sut_tri_tue_nhom04/`:
+    python src/src/build_cohort.py --adni-dir <đường_dẫn_thư_mục_ADNIMERGE2_data>
 """
 
 import argparse
