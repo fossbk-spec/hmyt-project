@@ -25,7 +25,7 @@
 
 | File trong `src/` | Chức năng | Kết quả |
 |---|---|---|
-| `download_data.py` | Tải các tệp `.xpt` từ CDC | `data/raw/` |
+| `download_data.py` | Tải các tệp `.xpt` từ CDC | `data/raw.csv/` |
 | `make_checksums.py` | Ghi mã SHA-256 của dữ liệu | `data/CHECKSUMS.txt` |
 | `ldl_common.py` | Mã dùng chung: đọc, làm sạch, gán nhãn, pipeline, đánh giá | (không chạy trực tiếp) |
 | `data_audit.py` | Kiểm toán dữ liệu, phân bố lớp, giá trị khuyết | `reports/audit/` |
