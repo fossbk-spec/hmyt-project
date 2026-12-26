@@ -552,6 +552,6 @@ Tóm lại, công tác quản trị dữ liệu được ghi nhận đầy đủ
 
 ## AI Disclosure
 
-Trong quá trình thực hiện dự án, nhóm có sử dụng công cụ AI hỗ trợ (cụ thể: [tên công cụ, ví dụ: Claude / Gemini]) cho các tác vụ: hỗ trợ debug mã nguồn, gợi ý cấu trúc script đánh giá/vẽ biểu đồ và rà soát trình bày báo cáo.
+Trong quá trình thực hiện dự án, nhóm có sử dụng công cụ AI hỗ trợ (Claude,Gemini) cho các tác vụ: hỗ trợ debug mã nguồn, gợi ý cấu trúc script đánh giá/vẽ biểu đồ và rà soát trình bày báo cáo.
 
 Toàn bộ dữ liệu thực nghiệm (NHANES 2021–2023), quá trình chạy mô hình trên Google Colab, số liệu kết quả và phân tích đều do nhóm trực tiếp thực thi, kiểm tra và xác minh. Chi tiết lịch sử sử dụng AI được ghi nhận đầy đủ tại `docs/ai_disclosure_log.md`.
