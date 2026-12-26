@@ -1,0 +1,260 @@
+{
+ "_note": "Số chép từ output của notebook chạy ngày 25/12/2026. Ma trận nhầm lẫn và AUC đọc từ hình của notebook, đã kiểm khớp với số in.",
+ "summary_json": {
+  "alpha": 0.7,
+  "fusion_mode": "shape",
+  "crop": false,
+  "test_frac": 0.2,
+  "test_patients": 75,
+  "crop_margin": 0.15,
+  "quick_test": false,
+  "slices": 6178,
+  "patients": 298,
+  "qwk_mean": 0.7101970492876981,
+  "qwk_std": 0.025806292651099818,
+  "oof_qwk": 0.7152103389450432,
+  "oof_acc": 0.5608611201035933,
+  "tta_qwk": 0.7220239805514013,
+  "tta_acc": 0.5605373907413402,
+  "patient_qwk": 0.7726285640501931,
+  "patient_acc": 0.6241610738255033,
+  "test_n_patients": 75,
+  "test_n_slices": 1574,
+  "test_slice_qwk": 0.7265053877431196,
+  "test_slice_qwk_ci": [
+   0.6260263281793887,
+   0.7974114670105473
+  ],
+  "test_slice_acc": 0.6226175349428208,
+  "test_slice_acc_ci": [
+   0.5485312199358472,
+   0.6940572999021157
+  ],
+  "test_slice_macro_f1": 0.6377639488381198,
+  "test_patient_qwk": 0.793623683461429,
+  "test_patient_qwk_ci": [
+   0.6749870737634097,
+   0.875356623903745
+  ],
+  "test_patient_acc": 0.6933333333333334,
+  "test_patient_acc_ci": [
+   0.5866666666666667,
+   0.8
+  ],
+  "test_patient_qwk_meanprob": 0.8242901321338206,
+  "test_foldmodels_qwk_mean": 0.7119272327810328,
+  "test_foldmodels_qwk_std": 0.0067614184305796075
+ },
+ "segmentation": {
+  "val_dice_best": 0.9458,
+  "test_dice": 0.9528
+ },
+ "folds": {
+  "qwk": [
+   0.7027,
+   0.727,
+   0.7409,
+   0.6652,
+   0.7152
+  ],
+  "accuracy": [
+   0.5634,
+   0.5914,
+   0.5818,
+   0.5097,
+   0.5566
+  ]
+ },
+ "folds_tta": {
+  "qwk": [
+   0.7012,
+   0.7377,
+   0.7513,
+   0.672,
+   0.7205
+  ],
+  "accuracy": [
+   0.57,
+   0.5914,
+   0.5827,
+   0.5113,
+   0.5458
+  ]
+ },
+ "oof_tta_overall": {
+  "qwk": 0.722,
+  "accuracy": 0.5605,
+  "macro_f1": 0.5781
+ },
+ "auc_oof": {
+  "F0": 0.9161,
+  "F1": 0.7504,
+  "F2": 0.7092,
+  "F3": 0.8799,
+  "macro": 0.814,
+  "micro": 0.8244
+ },
+ "test_extra": {
+  "patient/mean_prob/qwk": 0.8242901321338206,
+  "slice/single_fold_models/qwk": 0.7119272327810328,
+  "slice/single_fold_models/qwk_sd": 0.0067614184305796075
+ },
+ "confusion_matrices": {
+  "oof/slice": {
+   "source": "Notebook mục 15, 17",
+   "matrix": [
+    [
+     763,
+     248,
+     37,
+     0
+    ],
+    [
+     455,
+     1072,
+     647,
+     42
+    ],
+    [
+     125,
+     441,
+     949,
+     292
+    ],
+    [
+     5,
+     28,
+     393,
+     681
+    ]
+   ],
+   "printed": {
+    "qwk": 0.7152103389450432,
+    "accuracy": 0.5608611201035933,
+    "macro_f1": 0.5773,
+    "balanced_accuracy": 0.588
+   }
+  },
+  "oof/patient": {
+   "source": "Notebook mục 19",
+   "matrix": [
+    [
+     36,
+     8,
+     0,
+     0
+    ],
+    [
+     17,
+     61,
+     27,
+     0
+    ],
+    [
+     6,
+     20,
+     52,
+     13
+    ],
+    [
+     0,
+     0,
+     21,
+     37
+    ]
+   ],
+   "printed": {
+    "qwk": 0.7726285640501931,
+    "accuracy": 0.6241610738255033
+   }
+  },
+  "test/slice": {
+   "source": "Notebook mục 21b",
+   "matrix": [
+    [
+     236,
+     16,
+     7,
+     0
+    ],
+    [
+     105,
+     265,
+     155,
+     4
+    ],
+    [
+     39,
+     112,
+     320,
+     33
+    ],
+    [
+     6,
+     13,
+     104,
+     159
+    ]
+   ],
+   "printed": {
+    "qwk": 0.7265053877431196,
+    "accuracy": 0.6226175349428208,
+    "macro_f1": 0.6377639488381198,
+    "balanced_accuracy": 0.6527
+   },
+   "ci95": {
+    "qwk": [
+     0.6260263281793887,
+     0.7974114670105473
+    ],
+    "accuracy": [
+     0.5485312199358472,
+     0.6940572999021157
+    ]
+   }
+  },
+  "test/patient": {
+   "source": "Notebook mục 21b",
+   "matrix": [
+    [
+     11,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     16,
+     6,
+     0
+    ],
+    [
+     2,
+     4,
+     17,
+     0
+    ],
+    [
+     0,
+     0,
+     7,
+     8
+    ]
+   ],
+   "printed": {
+    "qwk": 0.793623683461429,
+    "accuracy": 0.6933333333333334
+   },
+   "ci95": {
+    "qwk": [
+     0.6749870737634097,
+     0.875356623903745
+    ],
+    "accuracy": [
+     0.5866666666666667,
+     0.8
+    ]
+   }
+  }
+ }
+}
