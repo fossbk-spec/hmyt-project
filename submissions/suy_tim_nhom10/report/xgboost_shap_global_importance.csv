@@ -1,0 +1,112 @@
+feature,display_feature,mean_abs_shap,mean_signed_shap
+num__prior_admissions_1y,prior_admissions_1y,0.2143666,-0.042615976
+num__prior_admissions_90d,prior_admissions_90d,0.11566326,-0.014702864
+num__hemoglobin_last,hemoglobin_last,0.08529887,-0.0067313462
+num__prior_admissions,prior_admissions,0.061022084,-0.011308677
+num__sodium_last,sodium_last,0.05346966,-0.0050701206
+cat__race_UNKNOWN,race_UNKNOWN,0.047173906,-0.010494049
+num__bun_last,bun_last,0.046958864,-0.0015288417
+num__creatinine_last,creatinine_last,0.043843664,2.6739928e-05
+num__wbc_last,wbc_last,0.04175419,-0.0024238327
+cat__discharge_location_HOSPICE,discharge_location_HOSPICE,0.039904695,-0.0065710545
+num__los_days,los_days,0.038769327,-0.0036221365
+struct__days_since_last_discharge,days_since_last_discharge,0.033531602,-0.003377563
+num__n_unique_drugs,n_unique_drugs,0.03308504,-0.00078259176
+num__platelet_last,platelet_last,0.02844283,-0.0017609008
+num__n_procedures,n_procedures,0.027861094,-0.0002877792
+num__prior_admissions_30d,prior_admissions_30d,0.01919599,-0.0022899283
+num__age,age,0.018819464,-0.0032254884
+num__calcium_last,calcium_last,0.018722747,-0.0003191418
+cat__admission_type_OBSERVATION ADMIT,admission_type_OBSERVATION ADMIT,0.014645466,0.00019168506
+num__n_diagnoses,n_diagnoses,0.011715597,-0.0013964947
+cat__admission_location_EMERGENCY ROOM,admission_location_EMERGENCY ROOM,0.010556722,-0.0012984612
+cat__discharge_location_REHAB,discharge_location_REHAB,0.0101183625,0.000522841
+cat__admission_type_DIRECT EMER.,admission_type_DIRECT EMER.,0.0094025675,-0.001130598
+num__glucose_last,glucose_last,0.009387652,-0.00033258463
+cat__admission_location_TRANSFER FROM HOSPITAL,admission_location_TRANSFER FROM HOSPITAL,0.009369226,-0.0006301801
+cat__gender_F,gender_F,0.0089858575,-5.1007573e-05
+cat__admission_type_EW EMER.,admission_type_EW EMER.,0.007802023,0.00016228938
+cat__discharge_location_HOME HEALTH CARE,discharge_location_HOME HEALTH CARE,0.007751696,-0.0006607086
+num__prior_hf_admissions,prior_hf_admissions,0.007588594,-0.000666993
+cat__admission_type_SURGICAL SAME DAY ADMISSION,admission_type_SURGICAL SAME DAY ADMISSION,0.007378063,-0.00036628795
+num__bicarbonate_last,bicarbonate_last,0.006492286,-0.0004243119
+num__copd,copd,0.005760823,-0.00012852775
+cat__marital_status_SINGLE,marital_status_SINGLE,0.0051208516,-0.0001664163
+cat__admission_type_URGENT,admission_type_URGENT,0.0039115273,-0.00022569424
+cat__race_BLACK/AFRICAN AMERICAN,race_BLACK/AFRICAN AMERICAN,0.0036894432,0.00012220454
+num__potassium_last,potassium_last,0.0034709114,-0.00041815173
+cat__race_UNABLE TO OBTAIN,race_UNABLE TO OBTAIN,0.0029755395,0.00035786376
+cat__marital_status_MARRIED,marital_status_MARRIED,0.0026061477,0.00014453752
+cat__race_HISPANIC OR LATINO,race_HISPANIC OR LATINO,0.0024093597,-0.00015413445
+cat__race_PATIENT DECLINED TO ANSWER,race_PATIENT DECLINED TO ANSWER,0.0020237907,-0.0002733932
+cat__gender_M,gender_M,0.0018865074,1.2093272e-05
+num__ckd,ckd,0.0017286643,1.24829085e-05
+num__chloride_last,chloride_last,0.0017236263,4.8168426e-05
+cat__discharge_location_PSYCH FACILITY,discharge_location_PSYCH FACILITY,0.0016717688,-0.00048715854
+cat__discharge_location_SKILLED NURSING FACILITY,discharge_location_SKILLED NURSING FACILITY,0.001387687,-0.00021419168
+cat__discharge_location_CHRONIC/LONG TERM ACUTE CARE,discharge_location_CHRONIC/LONG TERM ACUTE CARE,0.0011589052,-0.00012220508
+cat__admission_location_PROCEDURE SITE,admission_location_PROCEDURE SITE,0.0011403413,-0.00021265361
+cat__discharge_location_HOME,discharge_location_HOME,0.0010961937,4.3771073e-05
+cat__insurance_Other,insurance_Other,0.001082859,-0.00012377273
+num__has_prior_admission,has_prior_admission,0.0010782998,-0.00016688222
+cat__race_WHITE,race_WHITE,0.00085840013,5.092007e-05
+cat__insurance_Medicare,insurance_Medicare,0.0007676519,9.831004e-05
+cat__insurance_Private,insurance_Private,0.00063153805,6.605577e-05
+num__loop_diuretic,loop_diuretic,0.0005204619,-1.1642815e-06
+num__sglt2_inhibitor,sglt2_inhibitor,0.0005144693,-3.8661055e-05
+cat__admission_location_PACU,admission_location_PACU,0.00040005267,-0.00016155957
+cat__marital_status_WIDOWED,marital_status_WIDOWED,0.0003881459,-1.716794e-05
+cat__admission_location_TRANSFER FROM SKILLED NURSING FACILITY,admission_location_TRANSFER FROM SKILLED NURSING FACILITY,0.00038799542,4.736691e-06
+num__atrial_fibrillation,atrial_fibrillation,0.00037497637,-2.5704865e-05
+cat__admission_location_PHYSICIAN REFERRAL,admission_location_PHYSICIAN REFERRAL,0.00032782345,0.00010818388
+cat__race_HISPANIC/LATINO - DOMINICAN,race_HISPANIC/LATINO - DOMINICAN,0.00030843023,6.2499275e-05
+num__cad,cad,0.00030330959,-6.0082653e-05
+cat__insurance_Medicaid,insurance_Medicaid,0.00029191683,-4.8874215e-05
+cat__race_BLACK/CARIBBEAN ISLAND,race_BLACK/CARIBBEAN ISLAND,0.00027957943,-3.1951677e-05
+cat__race_OTHER,race_OTHER,0.00027653467,2.248552e-06
+num__acei_arb_arni,acei_arb_arni,0.0002537233,-8.983458e-05
+num__beta_blocker,beta_blocker,0.00023349145,1.1876578e-05
+cat__discharge_location_AGAINST ADVICE,discharge_location_AGAINST ADVICE,0.00021171542,-4.255373e-06
+cat__discharge_location_ACUTE HOSPITAL,discharge_location_ACUTE HOSPITAL,0.00020416452,-2.4592098e-05
+cat__race_WHITE - OTHER EUROPEAN,race_WHITE - OTHER EUROPEAN,0.00016072809,-4.8373924e-05
+cat__race_AMERICAN INDIAN/ALASKA NATIVE,race_AMERICAN INDIAN/ALASKA NATIVE,0.00015706429,-9.9667064e-05
+num__diabetes,diabetes,0.0001498623,-2.1591328e-05
+cat__admission_type_ELECTIVE,admission_type_ELECTIVE,0.00013837383,3.8552025e-05
+cat__admission_type_DIRECT OBSERVATION,admission_type_DIRECT OBSERVATION,0.00012706112,-7.595536e-06
+cat__admission_location_CLINIC REFERRAL,admission_location_CLINIC REFERRAL,0.00012435572,4.9629666e-06
+cat__race_HISPANIC/LATINO - GUATEMALAN,race_HISPANIC/LATINO - GUATEMALAN,9.192602e-05,2.977275e-05
+cat__admission_type_EU OBSERVATION,admission_type_EU OBSERVATION,8.957275e-05,-3.561811e-06
+cat__race_HISPANIC/LATINO - PUERTO RICAN,race_HISPANIC/LATINO - PUERTO RICAN,8.873879e-05,-2.0794483e-05
+cat__race_WHITE - EASTERN EUROPEAN,race_WHITE - EASTERN EUROPEAN,8.23595e-05,2.0224968e-05
+cat__admission_location_WALK-IN/SELF REFERRAL,admission_location_WALK-IN/SELF REFERRAL,7.926215e-05,-1.7868326e-05
+cat__race_ASIAN - CHINESE,race_ASIAN - CHINESE,4.892726e-05,-2.2183385e-05
+num__anemia,anemia,4.5513734e-05,-4.624122e-06
+cat__race_ASIAN - SOUTH EAST ASIAN,race_ASIAN - SOUTH EAST ASIAN,4.4379547e-05,-1.326584e-05
+cat__admission_type_AMBULATORY OBSERVATION,admission_type_AMBULATORY OBSERVATION,0.0,0.0
+num__mra,mra,0.0,0.0
+cat__race_HISPANIC/LATINO - SALVADORAN,race_HISPANIC/LATINO - SALVADORAN,0.0,0.0
+cat__race_MULTIPLE RACE/ETHNICITY,race_MULTIPLE RACE/ETHNICITY,0.0,0.0
+cat__race_ASIAN - KOREAN,race_ASIAN - KOREAN,0.0,0.0
+cat__race_ASIAN - ASIAN INDIAN,race_ASIAN - ASIAN INDIAN,0.0,0.0
+cat__race_ASIAN,race_ASIAN,0.0,0.0
+cat__insurance_No charge,insurance_No charge,0.0,0.0
+cat__race_BLACK/CAPE VERDEAN,race_BLACK/CAPE VERDEAN,0.0,0.0
+cat__race_BLACK/AFRICAN,race_BLACK/AFRICAN,0.0,0.0
+cat__race_HISPANIC/LATINO - CENTRAL AMERICAN,race_HISPANIC/LATINO - CENTRAL AMERICAN,0.0,0.0
+cat__race_HISPANIC/LATINO - COLUMBIAN,race_HISPANIC/LATINO - COLUMBIAN,0.0,0.0
+cat__race_SOUTH AMERICAN,race_SOUTH AMERICAN,0.0,0.0
+cat__race_PORTUGUESE,race_PORTUGUESE,0.0,0.0
+cat__race_NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER,race_NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER,0.0,0.0
+cat__race_HISPANIC/LATINO - CUBAN,race_HISPANIC/LATINO - CUBAN,0.0,0.0
+cat__race_HISPANIC/LATINO - HONDURAN,race_HISPANIC/LATINO - HONDURAN,0.0,0.0
+cat__race_HISPANIC/LATINO - MEXICAN,race_HISPANIC/LATINO - MEXICAN,0.0,0.0
+cat__race_WHITE - RUSSIAN,race_WHITE - RUSSIAN,0.0,0.0
+cat__race_WHITE - BRAZILIAN,race_WHITE - BRAZILIAN,0.0,0.0
+cat__admission_location_INTERNAL TRANSFER TO OR FROM PSYCH,admission_location_INTERNAL TRANSFER TO OR FROM PSYCH,0.0,0.0
+cat__admission_location_INFORMATION NOT AVAILABLE,admission_location_INFORMATION NOT AVAILABLE,0.0,0.0
+cat__admission_location_AMBULATORY SURGERY TRANSFER,admission_location_AMBULATORY SURGERY TRANSFER,0.0,0.0
+cat__marital_status_DIVORCED,marital_status_DIVORCED,0.0,0.0
+cat__discharge_location_DIED,discharge_location_DIED,0.0,0.0
+cat__discharge_location_ASSISTED LIVING,discharge_location_ASSISTED LIVING,0.0,0.0
+cat__discharge_location_HEALTHCARE FACILITY,discharge_location_HEALTHCARE FACILITY,0.0,0.0
+cat__discharge_location_OTHER FACILITY,discharge_location_OTHER FACILITY,0.0,0.0

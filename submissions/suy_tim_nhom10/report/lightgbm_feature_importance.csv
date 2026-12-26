@@ -1,0 +1,112 @@
+feature,importance
+num__los_days,756
+num__platelet_last,714
+num__wbc_last,660
+num__hemoglobin_last,644
+num__glucose_last,634
+num__age,580
+num__n_unique_drugs,577
+num__bun_last,567
+struct__days_since_last_discharge,547
+num__creatinine_last,475
+num__calcium_last,433
+num__potassium_last,410
+num__sodium_last,393
+num__n_diagnoses,392
+num__prior_admissions,356
+num__chloride_last,352
+num__bicarbonate_last,339
+num__prior_hf_admissions,253
+num__prior_admissions_1y,250
+num__n_procedures,241
+num__prior_admissions_90d,138
+cat__discharge_location_HOSPICE,115
+cat__admission_location_EMERGENCY ROOM,91
+num__prior_admissions_30d,75
+cat__discharge_location_HOME HEALTH CARE,74
+cat__race_UNKNOWN,71
+cat__marital_status_MARRIED,71
+num__atrial_fibrillation,70
+cat__admission_type_EW EMER.,68
+cat__race_WHITE,63
+num__loop_diuretic,60
+num__anemia,59
+num__beta_blocker,59
+num__cad,58
+num__acei_arb_arni,57
+cat__marital_status_SINGLE,55
+cat__gender_F,52
+num__copd,48
+cat__race_BLACK/AFRICAN AMERICAN,47
+cat__admission_location_PHYSICIAN REFERRAL,46
+cat__admission_type_URGENT,46
+num__diabetes,45
+cat__insurance_Medicare,45
+cat__admission_type_DIRECT EMER.,41
+cat__admission_type_OBSERVATION ADMIT,41
+cat__admission_location_TRANSFER FROM HOSPITAL,41
+cat__discharge_location_REHAB,38
+cat__marital_status_WIDOWED,35
+cat__insurance_Private,35
+cat__discharge_location_SKILLED NURSING FACILITY,35
+num__mra,35
+cat__gender_M,34
+cat__discharge_location_HOME,32
+cat__marital_status_DIVORCED,28
+num__ckd,27
+cat__discharge_location_CHRONIC/LONG TERM ACUTE CARE,27
+cat__discharge_location_PSYCH FACILITY,27
+cat__race_PATIENT DECLINED TO ANSWER,26
+cat__race_UNABLE TO OBTAIN,26
+cat__admission_type_SURGICAL SAME DAY ADMISSION,25
+cat__race_BLACK/CARIBBEAN ISLAND,22
+cat__admission_type_DIRECT OBSERVATION,21
+cat__admission_location_PROCEDURE SITE,20
+cat__race_WHITE - OTHER EUROPEAN,20
+cat__insurance_Medicaid,20
+cat__discharge_location_DIED,19
+cat__admission_location_TRANSFER FROM SKILLED NURSING FACILITY,17
+cat__race_HISPANIC/LATINO - PUERTO RICAN,16
+cat__race_HISPANIC OR LATINO,15
+cat__insurance_Other,13
+cat__race_OTHER,12
+num__sglt2_inhibitor,11
+cat__race_HISPANIC/LATINO - GUATEMALAN,11
+cat__race_HISPANIC/LATINO - DOMINICAN,11
+cat__discharge_location_AGAINST ADVICE,11
+cat__discharge_location_OTHER FACILITY,10
+cat__admission_location_CLINIC REFERRAL,9
+cat__admission_type_EU OBSERVATION,8
+cat__race_WHITE - RUSSIAN,8
+cat__race_HISPANIC/LATINO - CENTRAL AMERICAN,8
+cat__admission_location_PACU,8
+cat__admission_location_WALK-IN/SELF REFERRAL,8
+cat__discharge_location_ACUTE HOSPITAL,7
+cat__admission_type_ELECTIVE,7
+num__has_prior_admission,6
+cat__race_HISPANIC/LATINO - HONDURAN,6
+cat__race_WHITE - EASTERN EUROPEAN,5
+cat__race_BLACK/CAPE VERDEAN,5
+cat__race_HISPANIC/LATINO - SALVADORAN,5
+cat__race_BLACK/AFRICAN,4
+cat__admission_type_AMBULATORY OBSERVATION,3
+cat__race_ASIAN - CHINESE,3
+cat__race_ASIAN,2
+cat__race_HISPANIC/LATINO - COLUMBIAN,2
+cat__race_PORTUGUESE,2
+cat__race_ASIAN - ASIAN INDIAN,2
+cat__race_HISPANIC/LATINO - MEXICAN,2
+cat__race_AMERICAN INDIAN/ALASKA NATIVE,1
+cat__race_ASIAN - SOUTH EAST ASIAN,1
+cat__admission_location_INTERNAL TRANSFER TO OR FROM PSYCH,0
+cat__admission_location_INFORMATION NOT AVAILABLE,0
+cat__discharge_location_ASSISTED LIVING,0
+cat__admission_location_AMBULATORY SURGERY TRANSFER,0
+cat__race_WHITE - BRAZILIAN,0
+cat__discharge_location_HEALTHCARE FACILITY,0
+cat__race_SOUTH AMERICAN,0
+cat__race_NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER,0
+cat__race_MULTIPLE RACE/ETHNICITY,0
+cat__race_HISPANIC/LATINO - CUBAN,0
+cat__insurance_No charge,0
+cat__race_ASIAN - KOREAN,0
