@@ -17,6 +17,11 @@
 ## Cách chạy lại (reproducibility)
 Dataset: Incidence - SEER Research Data, 17 Registries, Nov 2024 Sub (2000-2022)
 Tải dataset lên google drive cá nhân hoặc folder dự án
+### Cài đặt môi trường (Local)
+```bash
+git clone [https://github.com/imissh3r-tester/hmyt-project.git](https://github.com/imissh3r-tester/hmyt-project.git)
+cd hmyt-project/submissions/breast_cancer_nhom33
+pip install -r requirements.txt
 ### 2. Chạy trực tiếp trên Google Colab (Khuyên dùng)
 1. Mở lần lượt các file notebook trong thư mục `src/` bằng **Google Colab** (nhấn nút *"Open in Colab"* hoặc tải file `.ipynb` lên Google Drive và mở bằng Google Colaboratory)
 2. Kết nối Google Drive (`drive.mount('/content/drive')`) và chỉnh lại biến đường dẫn file `.csv` (nếu cần).
