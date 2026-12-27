@@ -1,0 +1,11 @@
+{
+  "train_patients_with_inconsistent_sex": 1,
+  "cross_role_patient_overlap": 0,
+  "labels_changed": false,
+  "rows_excluded": 0,
+  "alignment_limitation": "Released metadata has no per-exam echo date; source pairs echo within12 months using maxima. True CXR-to-echo lag cannot be recovered from cxr_time_offset.",
+  "images_scanned": 71589,
+  "decode_errors": 0,
+  "duplicate_groups": 14,
+  "cross_role_duplicate_groups": 0
+}

@@ -1,0 +1,30 @@
+{
+  "name": "global_lr_C.1_meta",
+  "config": {
+    "name": "global_lr_C.1_meta",
+    "representation": "global",
+    "kind": "lr",
+    "C": 0.1,
+    "metadata": true
+  },
+  "role": "fusion_fit",
+  "seconds": 15.054998145000127,
+  "utility": 0.6796470946151506,
+  "images": 3956,
+  "positive_images": 669,
+  "threshold": 0.387265874109961,
+  "tp": 455,
+  "fn": 214,
+  "fp": 1053,
+  "tn": 2234,
+  "recall": 0.680119581464873,
+  "specificity": 0.6796470946151506,
+  "fnr": 0.31988041853512705,
+  "fpr": 0.3203529053848494,
+  "accuracy": 0.679726996966633,
+  "precision": 0.3017241379310345,
+  "worst_class_error": 0.3203529053848494,
+  "target_met": false,
+  "roc_auc": 0.756557403514229,
+  "average_precision": 0.4439537721348893
+}

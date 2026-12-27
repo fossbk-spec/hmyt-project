@@ -1,0 +1,16 @@
+[
+  {
+    "model": "LogisticRegression",
+    "selection_role": "branch_val",
+    "images": 2548,
+    "average_precision": 0.13548402371684867,
+    "roc_auc": 0.5002823593817061
+  },
+  {
+    "model": "HistGradientBoosting",
+    "selection_role": "branch_val",
+    "images": 2548,
+    "average_precision": 0.13303735660504595,
+    "roc_auc": 0.4945115979946504
+  }
+]

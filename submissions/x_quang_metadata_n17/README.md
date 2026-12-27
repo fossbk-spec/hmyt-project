@@ -84,3 +84,6 @@ python -m unittest discover -s tests -v
 ```
 
 The test uses synthetic records. Actual training additionally requires the official private dataset.
+
+## KT3 and completed December evidence
+See `report/bai_kiem_tra/kiem_tra_lan_3.md`, `report/Current-20261211.md`, `results/completed_20261211/` and `docs/data_dictionary.md`. Earlier HW12-15 files describe the November snapshot; latest real-image fusion is reused development, AUROC0.7712, AP0.4003, FN86, FP571. KT3 is a preparation draft pending final SHA and genuine internal reviews.

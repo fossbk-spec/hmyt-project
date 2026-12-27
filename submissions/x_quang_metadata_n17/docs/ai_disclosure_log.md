@@ -41,3 +41,8 @@ No new DL/fusion result is claimed. Historical Colab aggregates are preserved
 separately. Public Office copies replace student names with identifiers.
 The new development audit has conditional patient-bootstrap intervals; this does
 not supply missing uncertainty or prediction-level evidence for the old run.
+## KT3 preparation 27 December 2026
+Codex assisted evidence mapping, DMP/dictionary drafting and aggregate checks. Group allocation 60/20/20 was supplied by the user; no individual historical Git authorship inferred. No new GPU training, no internal PR review, no issue submission or Drive sync claimed. KT1 selected explicitly by the user; KT2 retained byte-exact.
+
+## User-authorized GitHub publication
+The user requested completion on the fork. Codex integrated the historical KT2 branch, preserved KT1/KT2 identity, staged the KT3 package and performed validation. No independent human PR review or historical weekly issue was fabricated.

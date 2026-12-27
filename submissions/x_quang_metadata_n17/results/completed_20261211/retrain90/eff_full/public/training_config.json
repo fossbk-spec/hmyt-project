@@ -1,0 +1,24 @@
+{
+  "architecture": "efficientnet_b0",
+  "seed": 43,
+  "loss": "unweighted",
+  "epochs": 12,
+  "patience": 3,
+  "warmup_epochs": 1,
+  "batch_size": 32,
+  "workers": 2,
+  "backbone_lr": 3e-05,
+  "head_lr": 0.0003,
+  "pretrained": true,
+  "source_sha256": "24d26b59ec8058f95df4b6111385cb5810bbf000a7d106b17a4f99d2996b6650",
+  "objective_sha256": "4a32dc53678584621f8f4f44aef0a139d367ace0596fea7e5be67b324cadc8c8",
+  "cohort_sha256": "834ad87d0049d3b74d8e2ee4f12d5d786290a3bddad53cdf83c5e3207a738699",
+  "torch_version": "2.14.1+cu130",
+  "device": "cuda",
+  "positive_weights": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "patient_weighting": "inverse train examinations per patient, mean1"
+}

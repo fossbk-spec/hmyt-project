@@ -1,0 +1,26 @@
+{
+  "baseline_run": "20261211T052934Z_7661e300",
+  "repair_run": "20261211T080404Z_2a10122c",
+  "goal": "FNR<.20 AND FPR<.20; both strict",
+  "candidates": [
+    "lr_interactions",
+    "gb_old_scores",
+    "gb_old_with_metadata",
+    "gb_all_with_metadata"
+  ],
+  "model_selection": "3 patient-group folds on fusion_fit only",
+  "baseline": "Recreate original LR_C.01 OOF control, not in-sample saved fusion_fit predictions",
+  "gate": "balanced-utility gain>=.01 and conditional paired-patient bootstrap lower bound>0",
+  "independent_validation": false,
+  "historical_used": false,
+  "old_files_preserved": true,
+  "CNN_retraining": false,
+  "source_sha256": {
+    "fusion_protocol.py": "be924cf48b55265857da55fc7eb03a3073cd19f3a17fc6f33b3283764e65ce29",
+    "objective90.py": "4a32dc53678584621f8f4f44aef0a139d367ace0596fea7e5be67b324cadc8c8",
+    "repair_audit.py": "2da911cbfd0812c3d03b350096db5008d452e3d55d85a628bbd4883927c04900",
+    "target20.py": "1d51286d31f6a88e9405f115a2ca344b2c2a51e7966dc05ea58b23be9964c9b0",
+    "training90.py": "24d26b59ec8058f95df4b6111385cb5810bbf000a7d106b17a4f99d2996b6650",
+    "workflow90.py": "99a246675679cd163e0f9bfa332d22eea2af5a7e5a65807fc025583a4d258173"
+  }
+}

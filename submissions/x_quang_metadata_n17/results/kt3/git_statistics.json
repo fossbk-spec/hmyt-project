@@ -1,0 +1,21 @@
+{
+  "scope": "Remote submit branch at 98fba86d40ace6c059704c0ee6e525e991d26fdb; KT2 branch separate",
+  "group_commits": 2,
+  "conventional_commits": 1,
+  "conventional_percent": 50.0,
+  "author_alias_counts": {
+    "N17": 2
+  },
+  "commits": [
+    {
+      "sha": "98fba86d40ace6c059704c0ee6e525e991d26fdb",
+      "date": "2026-11-22T22:55:20+07:00",
+      "subject": "docs(n17): update HW12-15 report slides and V2 evidence"
+    },
+    {
+      "sha": "cac2f3403970f49a9da30037ee3268bdc5aa34e2",
+      "date": "2026-11-01T21:12:44+07:00",
+      "subject": "N17: add CheXchoNet ML and DL M3 submission"
+    }
+  ]
+}

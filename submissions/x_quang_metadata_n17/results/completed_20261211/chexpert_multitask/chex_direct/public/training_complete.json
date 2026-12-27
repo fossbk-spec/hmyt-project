@@ -1,0 +1,18 @@
+{
+  "epoch": 5,
+  "checkpoint_sha256": "c44ec748a58456989eca1b96ed69967d22d018a82e8f7ec69d97ca2dd31bf3a9",
+  "stopped_after_epoch": 6,
+  "selection": {
+    "epoch": 5,
+    "train_images": 50233,
+    "updated_images": 50209,
+    "loss": 0.8360080897553436,
+    "branch_recall": 0.7038123167155426,
+    "branch_specificity": 0.704123244222927,
+    "branch_ap": 0.35587271433430456,
+    "seconds": 439.4383964639999,
+    "amp_skipped_batches": 1
+  },
+  "device": "Tesla T4",
+  "torch_version": "2.14.1+cu130"
+}

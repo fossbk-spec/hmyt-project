@@ -1,0 +1,13 @@
+{
+  "checked_on": "2026-12-27",
+  "fork": "https://github.com/pthaianh2006-rgb/hmyt-project",
+  "branches": {
+    "gd5-proposed-model": "9ba640266d7170bc37385fa0e8da931af91dcb98",
+    "main": "006a1c772c51b1a050925b8a7c67db0b91c07910",
+    "submit/x_quang_metadata-n17": "98fba86d40ace6c059704c0ee6e525e991d26fdb"
+  },
+  "internal_pull_requests_count": 0,
+  "fork_issues_count": 0,
+  "source_api": "https://api.github.com/repos/pthaianh2006-rgb/hmyt-project/pulls?state=all&per_page=100",
+  "scope": "Public remote snapshot; local draft gd7 branch is not a remote submission."
+}

@@ -1,0 +1,29 @@
+{
+  "config": {
+    "epochs": 6,
+    "patience": 2,
+    "warmup_epochs": 1,
+    "batch_size": 16,
+    "workers": 0,
+    "seed": 20261211,
+    "backbone_lr": 1e-05,
+    "head_lr": 0.0001,
+    "ranking_weight": 0.1,
+    "pretraining": "densenet121-res224-nih"
+  },
+  "cohort": "834ad87d0049d3b74d8e2ee4f12d5d786290a3bddad53cdf83c5e3207a738699",
+  "source_sha256": "4c9c120eeed2a35b19a5508bdb02925b60525e6823a4e8616fa41dc658a4f057",
+  "torch_version": "2.14.1+cu130",
+  "pretrained": true,
+  "pretraining": {
+    "weights": "densenet121-res224-nih",
+    "library_version": "1.4.0",
+    "pretrained_file_sha256": "31a5475c6b1383a7edbfcaf96af9ce302eb9969cfe28b6b8b5859afc6f274fdf",
+    "source_url": "https://github.com/mlmed/torchxrayvision",
+    "training_cohort": "NIH chest X-ray8; not a mixed all/MIMIC checkpoint",
+    "independence_limit": "Different documented source institution; no patient-level identity linkage was available for direct overlap verification"
+  },
+  "input": "one grayscale channel, [-1024,1024], native224",
+  "sampling": "exactly one train examination per patient per epoch; deterministic random rotation, no labels changed",
+  "selection": "branch_val maximum minimum(recall,specificity), AP tie-break; no threshold/historical labels used"
+}

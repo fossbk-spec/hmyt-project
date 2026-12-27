@@ -1,0 +1,14 @@
+{
+  "epoch": 6,
+  "checkpoint_sha256": "0e84aaadef36eaa37ca2970a836eb6f6828bcd4628af3c5a6b870582e1a42a8b",
+  "selection": {
+    "epoch": 6,
+    "train_images": 17282,
+    "loss": 0.4603316453634182,
+    "branch_recall": 0.6510263929618768,
+    "branch_specificity": 0.6506570004531037,
+    "branch_ap": 0.2877592699720915,
+    "seconds": 126.08158040099988,
+    "amp_skipped_batches": 0
+  }
+}

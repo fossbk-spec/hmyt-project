@@ -1,0 +1,60 @@
+{
+  "checked_on": "2026-12-27",
+  "scope": "Publication candidate; exact final SHA recorded after GitHub commit",
+  "base_sha": "98fba86d40ace6c059704c0ee6e525e991d26fdb",
+  "tooling_sha": "1e80ef79b889f1e16d0c65808e73f856088410f0",
+  "online": true,
+  "validator": "PASSED",
+  "counts": {
+    "PASS": 30,
+    "WARN": 8,
+    "FAIL": 1,
+    "MANUAL": 5,
+    "NA": 5
+  },
+  "findings_summary": [
+    {
+      "check_id": "S.MANIFEST",
+      "status": "WARN"
+    },
+    {
+      "check_id": "M1.GIT",
+      "status": "WARN"
+    },
+    {
+      "check_id": "M2.LEAK_FIT",
+      "status": "WARN"
+    },
+    {
+      "check_id": "M3.TRACKING",
+      "status": "WARN"
+    },
+    {
+      "check_id": "M4.XAI",
+      "status": "WARN"
+    },
+    {
+      "check_id": "F.REQUIREMENTS",
+      "status": "WARN"
+    },
+    {
+      "check_id": "F.ABS_PATH",
+      "status": "WARN"
+    },
+    {
+      "check_id": "F.NOTEBOOK_EXEC",
+      "status": "WARN"
+    },
+    {
+      "check_id": "I.PHI",
+      "status": "FAIL"
+    },
+    {
+      "check_id": "I.CITATION_INTEGRITY",
+      "status": "FAIL"
+    }
+  ],
+  "full_review_in_submission": false,
+  "limitations": "No internal PRs; remote gd7 absent; private scores/latest uncertainty and end-to-end rerun absent; two parser false positives explained in KT3.",
+  "privacy_check": "PASS after omitting nonessential model-selection CSV; no critical findings"
+}

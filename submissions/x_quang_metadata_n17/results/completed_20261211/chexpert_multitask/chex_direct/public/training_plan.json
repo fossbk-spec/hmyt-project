@@ -1,0 +1,45 @@
+{
+  "config": {
+    "epochs": 6,
+    "patience": 2,
+    "warmup_epochs": 1,
+    "batch_size": 24,
+    "workers": 2,
+    "seed": 20261212,
+    "backbone_lr": 2e-05,
+    "head_lr": 0.0002,
+    "auxiliary_weight": 0.2,
+    "ranking_weight": 0.05,
+    "weight_decay": 0.0001
+  },
+  "arm": "chex_direct",
+  "auxiliary": false,
+  "torch_version": "2.14.1+cu130",
+  "pretraining_sha256": "1a914ae802170187a4852e594708206c12468eeeefd66aa4e8e26141649d61a4",
+  "source_sha256": "2aa5e886fac4327ca7889b8945860f93efc2d2703b6012126ba79b3b9d8c171c",
+  "cohort": "834ad87d0049d3b74d8e2ee4f12d5d786290a3bddad53cdf83c5e3207a738699",
+  "auxiliary_transform": {
+    "center": [
+      1.09887,
+      1.05048,
+      4.55159
+    ],
+    "scale": [
+      0.2925650000000001,
+      0.27334900000000006,
+      0.7389799999999997
+    ],
+    "invalid_auxiliary_values_per_field": [
+      0,
+      2,
+      1
+    ],
+    "fit_role": "train",
+    "binary_examples_removed": 0
+  },
+  "training_images": 50233,
+  "selection_images": 2548,
+  "sampling": "all train images each epoch; inverse examination-count patient weights",
+  "selection": "branch_val minimum(recall,specificity), AP tie-break",
+  "observed_echo_predictors": false
+}

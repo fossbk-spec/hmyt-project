@@ -1,0 +1,29 @@
+{
+  "name": "spatial_rbf_meta",
+  "config": {
+    "name": "spatial_rbf_meta",
+    "representation": "spatial",
+    "kind": "rbf",
+    "metadata": true
+  },
+  "role": "fusion_fit",
+  "seconds": 1.2536156659998596,
+  "utility": 0.6965620328849028,
+  "images": 3956,
+  "positive_images": 669,
+  "threshold": 0.4428367441860993,
+  "tp": 466,
+  "fn": 203,
+  "fp": 991,
+  "tn": 2296,
+  "recall": 0.6965620328849028,
+  "specificity": 0.6985092789777912,
+  "fnr": 0.3034379671150972,
+  "fpr": 0.30149072102220875,
+  "accuracy": 0.6981799797775531,
+  "precision": 0.31983527796842826,
+  "worst_class_error": 0.3034379671150972,
+  "target_met": false,
+  "roc_auc": 0.7612536226644531,
+  "average_precision": 0.4668564030526017
+}

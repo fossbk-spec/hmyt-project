@@ -1,0 +1,7 @@
+{
+  "no_training": true,
+  "original_files_unchanged": true,
+  "historical_predictions_read": false,
+  "per_exam_records": "private/original_error_cases.csv; never in public ZIP",
+  "no_timing_claim": "cxr_time_offset is not an echo-to-CXR lag; no temporal pairing repair is possible from this metadata alone"
+}

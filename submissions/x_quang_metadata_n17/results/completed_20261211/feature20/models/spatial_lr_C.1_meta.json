@@ -1,0 +1,30 @@
+{
+  "name": "spatial_lr_C.1_meta",
+  "config": {
+    "name": "spatial_lr_C.1_meta",
+    "representation": "spatial",
+    "kind": "lr",
+    "C": 0.1,
+    "metadata": true
+  },
+  "role": "fusion_fit",
+  "seconds": 0.8380964390000827,
+  "utility": 0.6995515695067265,
+  "images": 3956,
+  "positive_images": 669,
+  "threshold": 0.45237859907812233,
+  "tp": 468,
+  "fn": 201,
+  "fp": 987,
+  "tn": 2300,
+  "recall": 0.6995515695067265,
+  "specificity": 0.6997261940979617,
+  "fnr": 0.3004484304932735,
+  "fpr": 0.30027380590203834,
+  "accuracy": 0.6996966632962589,
+  "precision": 0.3216494845360825,
+  "worst_class_error": 0.3004484304932735,
+  "target_met": false,
+  "roc_auc": 0.7696078631998229,
+  "average_precision": 0.47504270898854073
+}
