@@ -1,75 +1,261 @@
 import argparse
-import csv
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+
 from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (classification_report, confusion_matrix, ConfusionMatrixDisplay,
-                             roc_auc_score, average_precision_score, precision_recall_fscore_support)
-from sklearn.model_selection import GroupShuffleSplit
+from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.metrics import roc_auc_score, average_precision_score
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--input', default='FAERS_2025_65plus_ML.csv', help='Duong dan den CSV ML')
-parser.add_argument('--output', default='BASELINE_KET_QUA', help='Thu muc ket qua')
+parser.add_argument("--gerabs", default="results/gerabs/05_ML_GHEP_GerABS_2018.csv")
+parser.add_argument("--ddi", default="results/ddi/05_ML_GHEP_DDI.csv")
+parser.add_argument("--rxnorm", default="results/rxnorm_snapshot.csv")
+parser.add_argument("--gerabs-meta", default="results/gerabs/07_THONG_KE.json")
+parser.add_argument("--ddi-meta", default="results/ddi/07_THONG_KE.json")
+parser.add_argument("--components", default=str(
+    Path.home() / "Downloads/KET_QUA_TACH_THUOC/04_MOI_HO_SO_MOI_HOAT_CHAT_KHONG_TRUNG.csv"
+))
+parser.add_argument("--output", default="BASELINE_KET_QUA")
 args = parser.parse_args()
-source = Path(args.input)
-if not source.exists():
-    raise SystemExit(f'Khong thay CSV: {source.resolve()}\nHay dat CSV cung thu muc voi file .py, hoac dung --input "DUONG_DAN"')
-out = Path(args.output); out.mkdir(parents=True, exist_ok=True)
 
-cols = ['primaryid','caseid','caseversion','age_years','sex','n_unique_meds','fall_reported']
-df = pd.read_csv(source, usecols=cols, dtype={'primaryid':'string','caseid':'string','sex':'string'}, low_memory=False)
-for name in ('age_years','n_unique_meds','fall_reported','caseversion'):
-    df[name] = pd.to_numeric(df[name], errors='coerce')
-df = df[df['fall_reported'].isin([0,1]) & df['caseid'].notna()].copy()
-# Neu 1 case co nhieu phien ban: chon phien ban cao nhat, de 1 dong / case.
-df = df.sort_values(['caseid','caseversion'], na_position='first').drop_duplicates('caseid', keep='last')
-df = df[df['age_years'].isna() | df['age_years'].between(65,115)].copy()
-df['sex'] = df['sex'].fillna('UNKNOWN').astype(str).str.upper().str.strip()
-df.loc[~df['sex'].isin(['F','M']), 'sex'] = 'UNKNOWN'
-X = df[['age_years','sex','n_unique_meds']]
-y = df['fall_reported'].astype(int)
-if len(df) < 100 or y.nunique()<2:
-    raise SystemExit('Dataset khong du ho so hoac chi co mot nhan.')
-# Group-aware split: caseid khong the bi chia sang hai tap.
-train_idx, test_idx = next(GroupShuffleSplit(n_splits=1,test_size=.2,random_state=42).split(X,y,groups=df['caseid']))
-X_train,X_test = X.iloc[train_idx],X.iloc[test_idx]
-y_train,y_test = y.iloc[train_idx],y.iloc[test_idx]
-if y_train.nunique()<2 or y_test.nunique()<2:raise SystemExit('Thieu lop duong tinh o train/test; can dieu chinh split.')
+out = Path(args.output)
+out.mkdir(parents=True, exist_ok=True)
+
+KEY = ["primaryid", "caseid"]
+BASE = ["age_years", "sex", "n_unique_meds"]
+G = "gerabs_2018_total"
+D = "ddi_documented_pair_count_full_mapping"
+
+# 1. Kiem tra cac nguon du lieu cung snapshot RxNorm
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+gm = json.loads(Path(args.gerabs_meta).read_text(encoding="utf-8-sig"))
+dm = json.loads(Path(args.ddi_meta).read_text(encoding="utf-8-sig"))
+
+assert sha(args.rxnorm) == gm["rxnorm_snapshot_sha256"]
+assert sha(args.rxnorm) == dm["rxnorm_snapshot_sha256"]
+assert "DDInter" in dm["source"]
+
+# 2. Doc lai ket qua GerABS, DDI va RxNorm cu
+
+g = pd.read_csv(args.gerabs, dtype={k: str for k in KEY}, low_memory=False)
+d = pd.read_csv(args.ddi, dtype={k: str for k in KEY}, low_memory=False)
+
+assert g.caseid.is_unique and d.caseid.is_unique
+assert g[KEY].notna().all().all()
+assert d[KEY].notna().all().all()
+
+common = [
+    "caseversion", "fall_reported",
+    "fall_related_PT_AUDIT_ONLY"
+] + BASE
+
+df = g.merge(
+    d, on=KEY, how="outer",
+    validate="one_to_one",
+    suffixes=("", "_ddi"), indicator=True
+)
+
+assert df["_merge"].eq("both").all()
+
+for c in common:
+    x, y = df[c], df[c + "_ddi"]
+    assert (x.eq(y).fillna(False) | (x.isna() & y.isna())).all()
+
+r = pd.read_csv(args.rxnorm, dtype={"rxnorm_rxcui": str})
+a = pd.read_csv(args.components, dtype={k: str for k in KEY})
+
+for t in [r, a]:
+    t["key"] = t.ingredient_provisional.str.strip().str.upper()
+
+assert not r.key.duplicated().any()
+assert not a.duplicated(KEY + ["key"]).any()
+
+j = a.merge(
+    r[["key", "mapping_status", "ingredient_verified", "rxnorm_rxcui"]],
+    on="key", how="left", validate="many_to_one"
+)
+
+j["ok"] = (
+    j.mapping_status.eq("RXNORM_MAPPED")
+    & j.ingredient_verified.notna()
+    & j.rxnorm_rxcui.notna()
+)
+
+j["canonical"] = j.ingredient_verified.str.strip().str.upper().where(j.ok)
+
+rx = j.groupby(KEY).agg(
+    rxnorm_ok=("ok", "all"),
+    n_active=("canonical", "nunique")
+).reset_index()
+
+df = df.merge(rx, on=KEY, how="left", validate="one_to_one")
+
+# 3. Kiem dinh va loc ho so
+
+label = df.fall_related_PT_AUDIT_ONLY.fillna("").str.split("|").map(
+    lambda x: any(v.strip().casefold() == "fall" for v in x)
+)
+
+conditions = [
+    ("Nhan FALL nhat quan",
+     df.fall_reported.isin([0, 1]) & label.eq(df.fall_reported.astype(bool))),
+
+    ("Tuoi hop le", df.age_years.between(65, 115)),
+    ("Gioi tinh day du", df.sex.isin(["F", "M"])),
+    ("Co thuoc", df.n_unique_meds.gt(0)),
+
+    ("RxNorm day du", df.rxnorm_ok.fillna(False) & df.n_active.gt(0)),
+
+    ("GerABS day du",
+     df.gerabs_status.eq("FULLY_MAPPED_TO_ACB_SCALE")
+     & df[G].notna()
+     & df.gerabs_n_pending.eq(0)
+     & df.gerabs_n_route_qc.eq(0)),
+
+    ("DDInter day du",
+     df.ddi_status.eq("ALL_COMPONENTS_MATCHED_TO_DOWNLOAD")
+     & df[D].notna()
+     & df.ddi_n_rxnorm_unresolved.eq(0)
+     & df.ddi_n_verified_not_in_ddinter.eq(0)),
+
+    ("Kiem tra cheo GerABS va DDI",
+     df.n_active.eq(df.gerabs_n_ingredients)
+     & df.n_active.eq(df.ddi_n_ddinter_ingredients)
+     & df.gerabs_n_ingredients.eq(
+         df.gerabs_n_listed + df.gerabs_n_not_listed)
+     & df[G].eq(df.gerabs_score1_count
+               + 2 * df.gerabs_score2_count
+               + 3 * df.gerabs_score3_count)
+     & df.ddi_n_pairs_among_matched.eq(
+         df.ddi_n_ddinter_ingredients
+         * (df.ddi_n_ddinter_ingredients - 1) // 2)
+     & df.ddi_n_pairs_among_matched.eq(
+         df[D] + df.ddi_n_pairs_not_listed_among_matched)
+     & df[D].eq(df.ddi_major_count + df.ddi_moderate_count
+               + df.ddi_minor_count + df.ddi_unknown_count))
+]
+
+keep = pd.Series(True, index=df.index)
+audit = [("Du lieu ban dau", len(df), int(df.fall_reported.sum()))]
+
+for name, condition in conditions:
+    keep &= condition.fillna(False).astype(bool)
+    audit.append((name, int(keep.sum()), int(df.loc[keep, "fall_reported"].sum())))
+
+df = df.loc[keep].sort_values("caseid").reset_index(drop=True)
+
+# Count reported medication entries, not unique ingredients.
+med_path = Path.home() / "Downloads/FAERS_2025_65plus_medications.csv"
+
+med = pd.read_csv(
+    med_path,
+    usecols=KEY + ["drug_seq"],
+    dtype=str
+)
+
+assert med[KEY + ["drug_seq"]].notna().all().all()
+
+med_count = (
+    med.groupby(KEY)["drug_seq"]
+    .nunique()
+    .rename("n_reported_drugs")
+    .reset_index()
+)
+
+df = df.merge(
+    med_count, on=KEY, how="left",
+    validate="one_to_one"
+)
+
+assert df.n_reported_drugs.notna().all()
+assert df.n_reported_drugs.gt(0).all()
+
+df["n_unique_meds"] = df.n_reported_drugs.astype(int)
+
+print("\nReported medication count:")
+print(df.n_unique_meds.describe())
+
+
+audit = pd.DataFrame(audit, columns=["Buoc loc", "So ho so", "So FALL"])
+audit.to_csv(out / "kiem_dinh_du_lieu.csv", index=False, encoding="utf-8-sig")
+
+print(audit.to_string(index=False))
+print("\nThong tin thieu sau khi loc:")
+print(df[BASE + [G, D]].isna().sum())
+
+assert df[BASE + [G, D]].notna().all().all()
+assert df.fall_reported.nunique() == 2
+assert df.fall_reported.value_counts().min() >= 5
+
+# 4. Co dinh cach chia 60-20-20
+
+fold = np.full(len(df), -1)
+
+for i, (_, idx) in enumerate(
+    StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    .split(df, df.fall_reported)
+):
+    fold[idx] = i
+
+df["split"] = np.select(
+    [fold < 3, fold == 3],
+    ["train", "validation"], default="test"
+)
+
+df[KEY + ["split", "n_unique_meds", "n_active", "fall_reported"]].rename(
+    columns={
+        "n_unique_meds": "n_reported_drugs",
+        "n_active": "n_unique_meds_canonical",
+        "fall_reported": "fall_reported_manifest"
+    }
+).to_csv(out / "split_manifest.csv", index=False)
+
+print("\nPhan chia du lieu:")
+print(df.groupby("split").fall_reported.agg(["size", "sum", "mean"]))
+
+# 5. Giu nguyen hoi quy Logistic lam Baseline
+
+train = df[df.split == "train"]
+val = df[df.split == "validation"]
+
 pre = ColumnTransformer([
- ('numeric', Pipeline([('missing',SimpleImputer(strategy='median')),('scale',StandardScaler())]), ['age_years','n_unique_meds']),
- ('categorical', OneHotEncoder(handle_unknown='ignore'), ['sex'])
+    ("num", StandardScaler(), ["age_years", "n_unique_meds"]),
+    ("cat", OneHotEncoder(handle_unknown="ignore"), ["sex"])
 ])
-model = Pipeline([('prep',pre),('clf',LogisticRegression(max_iter=1000,class_weight='balanced',random_state=42))])
-model.fit(X_train,y_train)
-probs=model.predict_proba(X_test)[:,1]
-preds=(probs>=0.5).astype(int)
-report=classification_report(y_test,preds,zero_division=0)
-auc=roc_auc_score(y_test,probs)
-ap=average_precision_score(y_test,probs)
-cm=confusion_matrix(y_test,preds,labels=[0,1])
-with (out/'bao_cao_baseline.txt').open('w',encoding='utf-8') as f:
- f.write('FAERS 2025 - Baseline Logistic Regression\n')
- f.write('Dinh nghia nhan: bao cao co FALL / khong bao cao FALL, KHONG phai nguy co te nga lam sang.\n')
- f.write('Features: age_years, sex, n_unique_meds; bo ACB va DDI (chua tinh).\n')
- f.write('Tach 80/20 theo caseid; neu case trung phien ban, giu caseversion cao nhat.\n')
- f.write('Can kiem tra nhan va phuong phap xu ly duplicate truoc khi cong bo khoa hoc.\n\n')
- f.write(f'Tong case: {len(df):,}\nTrain: {len(train_idx):,}\nTest: {len(test_idx):,}\n')
- f.write(f'FALL=1 overall: {int(y.sum()):,} ({y.mean():.2%})\n')
- f.write(f'FALL=1 test: {int(y_test.sum()):,} ({y_test.mean():.2%})\n')
- f.write(f'ROC-AUC: {auc:.4f}\nAverage precision (PR-AUC summary/AP): {ap:.4f}\n')
- f.write(f'Test prevalence (AP random baseline): {y_test.mean():.4f}\n\n')
- f.write(report+'\nConfusion matrix [0,1]:\n'+str(cm)+'\n')
-pd.DataFrame({'caseid':df.iloc[test_idx]['caseid'].to_numpy(), 'y_true':y_test.to_numpy(), 'prob_fall_reported':probs, 'y_pred_0_5':preds}).to_csv(out/'du_doan_test.csv',index=False,encoding='utf-8-sig')
-fig,ax=plt.subplots(figsize=(5,4));ConfusionMatrixDisplay(confusion_matrix=cm,display_labels=['No FALL report','FALL report']).plot(ax=ax,colorbar=False,cmap='Blues');fig.tight_layout();fig.savefig(out/'confusion_matrix.png',dpi=170);plt.close(fig)
-print('\nHOAN THANH BASELINE!')
-print(f'Case: {len(df):,} | FALL: {int(y.sum()):,} | Test: {len(test_idx):,}')
-print(f'ROC-AUC: {auc:.4f} | Average Precision: {ap:.4f}')
+
+model = Pipeline([
+    ("prep", pre),
+    ("clf", LogisticRegression(
+        max_iter=1000, class_weight="balanced", random_state=42
+    ))
+])
+
+model.fit(train[BASE], train.fall_reported)
+prob = model.predict_proba(val[BASE])[:, 1]
+
+auc = roc_auc_score(val.fall_reported, prob)
+ap = average_precision_score(val.fall_reported, prob)
+
+report = (
+    audit.to_string(index=False)
+    + "\n\n" + df.groupby("split").fall_reported.agg(["size", "sum", "mean"]).to_string()
+    + f"\n\nValidation ROC-AUC: {auc:.5f}"
+    + f"\nValidation AP: {ap:.5f}"
+    + "\nTest not evaluated."
+    + "\nGerABS SHA256: " + sha(args.gerabs)
+    + "\nDDI SHA256: " + sha(args.ddi)
+)
+
+(out / "bao_cao_baseline.txt").write_text(report, encoding="utf-8")
+
 print(report)
-print('Ket qua o:',out.resolve())
