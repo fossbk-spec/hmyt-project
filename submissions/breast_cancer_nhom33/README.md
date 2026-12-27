@@ -20,4 +20,4 @@ Tải dataset lên google drive cá nhân hoặc folder dự án
 ### 2. Chạy trực tiếp trên Google Colab (Khuyên dùng)
 1. Mở lần lượt các file notebook trong thư mục `src/` bằng **Google Colab** (nhấn nút *"Open in Colab"* hoặc tải file `.ipynb` lên Google Drive và mở bằng Google Colaboratory)
 2. Kết nối Google Drive (`drive.mount('/content/drive')`) và chỉnh lại biến đường dẫn file `.csv` (nếu cần).
-3. Cài đặt bổ sung thư viện còn thiếu bằng lệnh sau tại cell đầu tiên (các thư viện phổ biến như `numpy`, `pandas`, `scikit-learn`, `xgboost`, `matplotlib`, `seaborn` đã có sẵn trên Colab):
+3. Cài đặt bổ sung thư viện còn thiếu trong requirements.txt bằng lệnh sau tại cell đầu tiên (các thư viện phổ biến như `numpy`, `pandas`, `scikit-learn`, `xgboost`, `matplotlib`, `seaborn` đã có sẵn trên Colab): !pip install -q gdown imbalanced-learn statsmodels shap wandb 
