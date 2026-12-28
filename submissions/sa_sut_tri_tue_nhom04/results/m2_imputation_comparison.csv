@@ -1,0 +1,10 @@
+Strategy,Target,RMSE,MAE,N_masked
+Mean,ADAS13,10.0317,8.0013,61
+Mean,Composite_Memory,0.6146,0.4925,78
+Mean,Hippocampus_Total,931.267,765.3889,45
+KNN-5,ADAS13,2.2703,1.7355,61
+KNN-5,Composite_Memory,0.6961,0.5612,78
+KNN-5,Hippocampus_Total,952.2241,757.5466,45
+MICE,ADAS13,1.7199,1.363,61
+MICE,Composite_Memory,0.3667,0.2872,78
+MICE,Hippocampus_Total,677.8684,530.4485,45

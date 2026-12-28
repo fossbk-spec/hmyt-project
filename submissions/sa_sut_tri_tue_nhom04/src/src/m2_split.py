@@ -73,6 +73,9 @@ def patient_level_split(df: pd.DataFrame, seed: int = SEED):
 def assert_no_rid_overlap(df, split_dict):
     """Đảm bảo không có RID nào xuất hiện ở hai tập khác nhau."""
     sets = {k: set(df.iloc[v][ID_COL].values) for k, v in split_dict.items()}
+    assert sets["train"].isdisjoint(sets["val"]), "❌ RID trùng giữa train và val!"
+    assert sets["train"].isdisjoint(sets["test"]), "❌ RID trùng giữa train và test!"
+    assert sets["val"].isdisjoint(sets["test"]), "❌ RID trùng giữa val và test!"
     pairs = [("train", "val"), ("train", "test"), ("val", "test")]
     for a, b in pairs:
         overlap = sets[a] & sets[b]

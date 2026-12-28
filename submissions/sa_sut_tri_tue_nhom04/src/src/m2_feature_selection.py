@@ -129,7 +129,7 @@ def load_and_prep(path: str = DATA_PATH) -> pd.DataFrame:
         raise FileNotFoundError(
             f"Không tìm thấy file cohort '{path}'.\n"
             f"Hãy tạo file trước bằng lệnh:\n"
-            f"  python src/m1_build_cohort.py --adni-dir <thư_mục_ADNIMERGE2_data> --out-csv {DATA_PATH}\n"
+            f"  python src/build_cohort.py --adni-dir <thư_mục_ADNIMERGE2_data> --out-csv {DATA_PATH}\n"
             f"hoặc đặt biến môi trường ADNI_COHORT_CSV trỏ tới file CSV đã tạo."
         )
     df = pd.read_csv(path)

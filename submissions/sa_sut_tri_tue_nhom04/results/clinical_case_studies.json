@@ -1,0 +1,46 @@
+[
+  {
+    "case_id": "case_study_1_true_AD",
+    "patient_index": 139,
+    "RID": 5029,
+    "True_Diagnosis": "AD",
+    "Predicted_Diagnosis": "AD",
+    "Prob_CN": 0.08,
+    "Prob_MCI": 0.36,
+    "Prob_AD": 99.56,
+    "plot_path": "submissions\\sa_sut_tri_tue_nhom04\\report\\results\\plots\\case_study_1_true_AD.png"
+  },
+  {
+    "case_id": "case_study_2_true_CN",
+    "patient_index": 394,
+    "RID": 301,
+    "True_Diagnosis": "CN",
+    "Predicted_Diagnosis": "CN",
+    "Prob_CN": 99.38,
+    "Prob_MCI": 0.5,
+    "Prob_AD": 0.12,
+    "plot_path": "submissions\\sa_sut_tri_tue_nhom04\\report\\results\\plots\\case_study_2_true_CN.png"
+  },
+  {
+    "case_id": "case_study_3_true_MCI",
+    "patient_index": 309,
+    "RID": 10151,
+    "True_Diagnosis": "MCI",
+    "Predicted_Diagnosis": "MCI",
+    "Prob_CN": 0.84,
+    "Prob_MCI": 98.81,
+    "Prob_AD": 0.35,
+    "plot_path": "submissions\\sa_sut_tri_tue_nhom04\\report\\results\\plots\\case_study_3_true_MCI.png"
+  },
+  {
+    "case_id": "case_study_4_borderline",
+    "patient_index": 37,
+    "RID": 1102,
+    "True_Diagnosis": "AD",
+    "Predicted_Diagnosis": "AD",
+    "Prob_CN": 2.08,
+    "Prob_MCI": 48.58,
+    "Prob_AD": 49.34,
+    "plot_path": "submissions\\sa_sut_tri_tue_nhom04\\report\\results\\plots\\case_study_4_borderline.png"
+  }
+]
