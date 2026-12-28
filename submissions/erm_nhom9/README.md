@@ -73,8 +73,8 @@ Get-FileHash 'OCTDL.zip' \-Algorithm SHA256
 | :---- | :---- |
 | README.md | Tài liệu tổng quan, dữ liệu, kiến trúc, kết quả và hướng dẫn tái lập. |
 | kiem\_tra\_lan\_2.md | Báo cáo Kiểm tra lần 2 (Literature Review, kết quả, FAIR/TRIPOD+AI/PROBAST+AI). |
-| tong\_hop\_kt1\_kt2\_kt3\_erm\_oct.docx | Bản tổng hợp đầy đủ 3 bài kiểm tra lần 1, 2 và 3\. |
-| hmyt (2).ipynb | Mã nguồn huấn luyện và đánh giá DualHeadSparseBagNet33. |
+| 3_bai_kiem_tra.md | Bản tổng hợp đầy đủ 3 bài kiểm tra lần 1, 2 và 3\. |
+| erm.ipynb | Mã nguồn huấn luyện và đánh giá DualHeadSparseBagNet33. |
 | OCTDL\_labels.csv | Tệp nhãn nội bộ (không commit ảnh gốc bệnh nhân lên GitHub công khai). |
 
 **Giới hạn sử dụng:** Đây là đánh giá nội bộ trên một bộ dữ liệu duy nhất (OCTDL, máy Optovue), chưa có kiểm định độc lập đa trung tâm. Chưa tính khoảng tin cậy bootstrap 95% CI và điểm Brier/calibration. Mô hình hiện phục vụ mục đích học tập và nghiên cứu hỗ trợ sàng lọc, không thay thế chẩn đoán lâm sàng của bác sĩ chuyên khoa.
