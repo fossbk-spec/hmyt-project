@@ -1,0 +1,26 @@
+{
+  "purpose": "Supplementary learning curve using fixed frozen RF; no test evaluation or selection",
+  "input_hashes": {
+    "gerabs": "ea8a574208d44d0ab75b3dc890f67593b3259df8954ad11c6fe12d72164351c2",
+    "ddi": "2131278b9d8befb0a562b4b02b127893c1bf6f52282fd7ae73a1f4a0075497d0",
+    "split": "abaa80e1b23cfcbabc42d5c93cd9d9adba04fe4283db942dbd922663f140a508"
+  },
+  "settings": {
+    "n_estimators": 100,
+    "max_depth": 8,
+    "min_samples_leaf": 30,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "n_jobs": 4
+  },
+  "versions": {
+    "sklearn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "seed": 42,
+  "test_evaluated": false,
+  "sampling": "stratified training subsets; one seed, one fixed validation subset",
+  "regularization": "max_depth=8, min_samples_leaf=30",
+  "limitations": "No uncertainty bands or external validation; exploratory only."
+}

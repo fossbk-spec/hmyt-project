@@ -1,0 +1,44 @@
+{
+  "source": "Kiesel et al. - German anticholinergic burden score 2018, positive list Table 4",
+  "source_url": "https://doi.org/10.1186/s12877-018-0929-6",
+  "snapshot_utc": "2026-12-20T22:51:13.869480+00:00",
+  "rxnorm_snapshot_sha256": "a19f40f2c5b7d14a242fb8dda02fa1795e15a475c38f85b5030d3d6597695597",
+  "table_sha256": "fa4f3ac77b49f8c0e8d74d4b228c2a317bb988e9a6fd58144d32a779249e2152",
+  "n_gerabs_table_ingredients": 151,
+  "n_catalog_drug_names": 27926,
+  "n_catalog_queried": 12705,
+  "catalog_status_count": {
+    "NOT_LISTED_IN_GerABS_2018": 3752,
+    "ACB_LISTED": 316,
+    "PENDING_RXNORM_QC": 23845,
+    "ROUTE_QC": 13
+  },
+  "rxnorm_mapping_status_count": {
+    "RXNORM_MAPPED": 4081,
+    "NO_RXNORM_MATCH": 8161,
+    "REVIEW_AMBIGUOUS": 45,
+    "API_ERROR": 10,
+    "REVIEW_BRAND_OR_PRODUCT": 272,
+    "REVIEW_COMBINATION": 134,
+    "REVIEW_MULTIPLE_RXCUI": 2,
+    "NOT_QUERIED": 15221
+  },
+  "baseline_rows_by_gerabs_status": {
+    "FULLY_MAPPED_TO_ACB_SCALE": 300201,
+    "PARTIAL_UNRESOLVED": 42749
+  },
+  "baseline_rows": 342950,
+  "source_drug_rows": 1710030,
+  "medication_rows_missing_id": 0,
+  "components_missing_name": 0,
+  "components_not_in_catalog": 0,
+  "unique_verified_names": 2715,
+  "matched_unique_names": 145,
+  "matched_catalog_occurrences": 282414,
+  "matched_raw_names": 329,
+  "eligible_catalog_occurrences": 1771255,
+  "total_catalog_occurrences": 1854074,
+  "scored_unique_names": 140,
+  "route_qc_unique_names": 5,
+  "note": "Exact generic-name matching; synonyms, combination products and ambiguous mappings require QC. Positive-list convention: NOT_LISTED contributes no points, not an explicit zero rating or proof of no anticholinergic activity. Route-specific entries are held for QC and excluded from partial score; unresolved names or route QC leave total blank. Catalogue match frequencies include route-QC names and count component occurrences, not patients. All reported drugs included, deduplicated by verified ingredient within primaryid+caseid. Additional entry-weighted score counts each verified ingredient once per distinct drug_seq; it is not a validated dose-adjusted GerABS score. Baseline rows preserved without retraining. Snapshot may be incomplete; not a final clinical exposure measure."
+}

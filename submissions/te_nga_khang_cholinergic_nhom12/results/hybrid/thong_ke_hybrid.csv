@@ -1,0 +1,8 @@
+﻿metric,n_reports,percent_of_validation
+validation_total,39975,100.0
+ml_available,39975,100.0
+ml_unavailable,0,0.0
+hard_stop_total,409,1.0231394621638523
+hard_stop_ml_available,409,1.0231394621638523
+hard_stop_ml_unavailable,0,0.0
+hard_stop_preserved,409,1.0231394621638523
