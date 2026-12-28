@@ -1,6 +1,13 @@
-# Danh sach PHIEN BAN ghi trong frozen_config.json, chua phai lock day du.
-# Xac nhan tu moi truong chay goc va bo sung cac dependency con lai (SHAP, matplotlib, ...).
+# N12 final model: versions explicitly recorded in frozen_config / project metadata
 numpy==2.5.3
 pandas==3.0.6
 scikit-learn==1.9.1
 xgboost==3.4.1
+
+# Additional runtime imports observed in the supplied source code.
+# Exact versions were not recorded in the supplied project metadata; pin these
+# from the original execution environment before claiming full environment reproduction.
+matplotlib
+shap
+scipy
+requests
