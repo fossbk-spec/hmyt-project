@@ -75,7 +75,7 @@ Trường bắt buộc: `topic_slug`, `topic_id`, `group_code`, `members`.
 `milestone` (tùy chọn: `m1`, `m2`, `m3`, `m4`, `final` — mặc định `final`) cho
 công cụ review biết chỉ đánh giá các tiêu chí đến mốc đó.
 
-## 3. Quy tắc bắt buộc về quyền riêng tư (CI sẽ chặn nếu vi phạm)
+## 3. Quy tắc bắt buộc về quyền riêng tư (CI kiểm một phần; giảng viên kiểm phần còn lại)
 
 1. **Không đưa dữ liệu bệnh nhân thật** vào bất kỳ đâu trong PR — dùng dữ
    liệu công khai (MIMIC/PTB-XL/PhysioNet...) hoặc dữ liệu tự mô phỏng
@@ -91,10 +91,77 @@ công cụ review biết chỉ đánh giá các tiêu chí đến mốc đó.
    `submission.json` không phải placeholder) — đây là **lưới an toàn cuối**,
    không thay thế trách nhiệm tự rà soát của nhóm trước khi nộp.
 
-## 4. Câu hỏi thường gặp
+## 4. Hồ sơ nộp bài chung kết (Final Grading / Final Assignment)
+
+Đối với bài nộp chung kết, ngoài việc hoàn tất Pull Request theo quy trình trên,
+mỗi nhóm cần cập nhật **đầy đủ 7 nhóm tài liệu** sau để giảng viên có thể kiểm
+tra kết quả, tính tái lập và đóng góp của nhóm. Danh mục này là checklist hồ sơ
+nộp bài, không thay đổi trọng số của rubric đã công bố.
+
+| STT | Tài liệu | Yêu cầu kiểm tra trước khi nộp |
+|---:|---|---|
+| 1 | Reference papers / Tài liệu tham khảo | Danh mục bài báo đã đọc và sử dụng, DOI/URL nguồn, file BibTeX hoặc danh mục trích dẫn khớp báo cáo. Chỉ chia sẻ toàn văn khi có quyền; nếu không, nộp link/DOI hợp lệ và ma trận tổng quan. |
+| 2 | Slide | Bản slide bảo vệ cuối kỳ; ưu tiên PDF hoặc định dạng trình chiếu được giảng viên chấp nhận. Nội dung và số liệu khớp báo cáo. |
+| 3 | Report | Báo cáo cuối kỳ theo cấu trúc IEEE/IMRAD của rubric; gồm kết quả, thảo luận, hạn chế, trích dẫn, AI Disclosure và đóng góp CRediT; khớp phiên bản mã và đầu ra. |
+| 4 | Dataset | Nguồn, phiên bản, giấy phép/điều kiện truy cập, mô tả dữ liệu, cách chia train/validation/test và hướng dẫn lấy dữ liệu hợp lệ. Dataset chỉ đính kèm nếu được phép chia sẻ; dữ liệu hạn chế truy cập (ví dụ MIMIC) chỉ nộp metadata/hướng dẫn truy cập chính thức, không tải lại lên GitHub/Drive. |
+| 5 | Code | Mã nguồn/notebook cuối cùng, README cách chạy, môi trường/requirements, seed và lệnh tái lập; GitHub link/commit SHA hoặc bản mã được phép. Không chứa secret, dữ liệu bệnh nhân hay đường dẫn cá nhân. |
+| 6 | POSTER | Poster tổng hợp bài toán, phương pháp, kết quả, kết luận/hạn chế và nguồn; ưu tiên PDF, số liệu phải khớp báo cáo. |
+| 7 | Three exam sheets | Ba phiếu/bài kiểm tra riêng: **Exam Sheet 1, Exam Sheet 2, Exam Sheet 3**. Nộp đúng mẫu đã giao; phạm vi nộp theo từng nhóm hay từng cá nhân cần giảng viên xác nhận. Không đưa phiếu có thông tin cá nhân/điểm số lên GitHub công khai. |
+
+### Nộp trên Final Assignment và Google Drive
+
+1. Chuẩn bị phiên bản cuối cùng của cả 7 nhóm tài liệu, dùng mã nhóm giảng viên
+   cấp để đặt tên folder (khuyến nghị `<ma_nhom>_<topic_slug>_FINAL`); ghi rõ
+   phiên bản/ngày cập nhật và commit SHA của code. Kiểm tra file mở được,
+   tài liệu không lỗi, số liệu nhất quán và không có dữ liệu/secret trái phép.
+2. Tải hồ sơ lên **Final Assignment** của học phần theo vị trí giảng viên chỉ
+   định, đồng thời cập nhật thư mục **Google Drive** của nhóm. Hai nơi phải
+   trỏ tới cùng bản cuối cùng; tài liệu bị hạn chế chia sẻ chỉ dùng link nguồn/
+   metadata phù hợp, không sao chép dữ liệu bị hạn chế.
+3. Trên Drive, đặt quyền xem cho giảng viên và các thành viên nhóm được phép.
+   Kiểm tra đường dẫn/file và quyền mở trước khi gửi thông báo. Không bật
+   Anyone with the link đối với hồ sơ có dữ liệu cá nhân, phiếu bài thi hoặc dữ
+   liệu hạn chế. Không đăng thông tin định danh, điểm, dữ liệu bệnh nhân lên
+   repo công khai.
+4. Gửi **email thông báo cho giảng viên và các thành viên nhóm** ngay sau khi
+   đã upload thành công cả Final Assignment và Google Drive (và có link PR/
+   commit nếu áp dụng). Email thông báo không thay thế việc nộp trên hệ thống.
+   Nếu cập nhật sau đó, ghi phiên bản mới và thông báo lại.
+5. Giữ xác nhận upload và email; kiểm tra thời hạn chính thức do giảng viên
+   thông báo. Không tự suy ra thời hạn từ ngày minh họa trong
+   `submission.json`.
+
+**Mẫu email thông báo (sinh viên tự gửi):**
+
+- To: giảng viên; Cc: các thành viên nhóm.
+- Subject: `[ET4248][FINAL][<ma_nhom>] Xác nhận nộp hồ sơ đồ án`
+- Nội dung: đề tài/mã nhóm; thời điểm và phiên bản nộp; xác nhận đã cập nhật
+  7 nhóm tài liệu trên Final Assignment và Google Drive; link Drive đã cấp
+  quyền; link GitHub PR/commit; liệt kê tài liệu còn thiếu hoặc ngoại lệ (nếu
+  có) và giải trình; xin xác nhận thông tin đã nhận.
+
+### Checklist xác nhận hoàn tất
+
+- [ ] Reference papers
+- [ ] Slide
+- [ ] Report
+- [ ] Dataset (hoặc metadata/link truy cập theo giấy phép)
+- [ ] Code + README tái lập
+- [ ] POSTER
+- [ ] Exam Sheet 1, Exam Sheet 2, Exam Sheet 3
+- [ ] Final Assignment đã upload; Google Drive cùng phiên bản và cấp quyền đúng
+- [ ] Email đã gửi giảng viên và các thành viên nhóm (không gửi kèm dữ liệu nhạy cảm)
+- [ ] Pull Request / commit cuối cùng đã ghi rõ; đã đọc kết quả CI và rubric
+
+Checklist trên được giảng viên/TA đối soát thủ công. `validate_submission.py`
+hiện kiểm schema, README, kích thước file và một số mẫu secret/cách ly thư
+mục; không tự xác nhận đủ 7 nhóm hồ sơ, đã gửi email hoặc đã upload LMS/Drive.
+CI xanh không đồng nghĩa hồ sơ chung kết đầy đủ hay đã được chấm điểm.
+
+## 5. Câu hỏi thường gặp
 
 **Check "Review Submission (rubric)" báo nhiều ❌/⚠️, có bị trừ điểm không?**
-Không trực tiếp — đó là kiểm tra tự động mang tính tư vấn (xem Mục 5). Điểm
+Không trực tiếp — đó là kiểm tra tự động mang tính tư vấn (xem Mục 6). Điểm
 do giảng viên chấm theo rubric. Nhưng các mục ❌ thường trùng đúng chỗ bị
 trừ điểm, nên sửa trước khi nghiệm thu; nếu cho là dương tính giả, giải
 trình trong mô tả PR.
@@ -112,7 +179,7 @@ Có — mỗi nhóm vẫn có thư mục riêng (`ma_nhom` khác nhau), không x
 Vì `main` được bảo vệ (branch protection) — chỉ nhận thay đổi qua PR đã
 qua CI xanh, tránh 1 nhóm vô tình (hoặc cố ý) ghi đè bài của nhóm khác.
 
-## 5. Tự kiểm tra theo rubric và nâng cao chất lượng
+## 6. Tự kiểm tra theo rubric và nâng cao chất lượng
 
 `scripts/review_project.py` đối chiếu bài nộp với
 [Khung Quản Lý & Rubric](https://fossbk-spec.github.io/hmyt-book/du_an_mon_hoc)
