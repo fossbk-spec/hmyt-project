@@ -36,11 +36,11 @@ CI "Review Submission (rubric)" đọc checklist bên dưới — đánh dấu [
 - [ ] Dataset hoặc metadata/link truy cập chính thức theo điều kiện cấp phép
 - [ ] Code, môi trường và lệnh tái lập
 - [ ] POSTER
-- [ ] Exam Sheet 1, Exam Sheet 2 và Exam Sheet 3 (nộp riêng tư nếu có định danh/điểm; phạm vi nhóm/cá nhân theo giảng viên)
+- [ ] Exam Sheet 1, Exam Sheet 2 và Exam Sheet 3 (theo mẫu đã giao; không đăng phiếu có định danh/điểm công khai)
 - [ ] Final Assignment và Google Drive đã cập nhật cùng phiên bản; giảng viên và các thành viên nhóm có quyền phù hợp
 - [ ] Đã gửi email thông báo cho giảng viên và các thành viên nhóm; không đưa email, phiếu thi có dữ liệu cá nhân hoặc liên kết riêng tư vào PR công khai
 
-Checklist này để giảng viên/TA đối soát thủ công, không phải kết quả CI hay điểm tự động. Xem [CONTRIBUTING.md](../CONTRIBUTING.md) về hướng dẫn và mẫu email.
+Checklist này để giảng viên/TA đối soát thủ công, không phải kết quả CI hay điểm tự động. Xem [CONTRIBUTING.md](https://github.com/fossbk-spec/hmyt-project/blob/main/CONTRIBUTING.md) về hướng dẫn và mẫu email.
 
 ## Giải trình (nếu có)
 
