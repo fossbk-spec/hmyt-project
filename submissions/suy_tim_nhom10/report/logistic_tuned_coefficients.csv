@@ -1,0 +1,112 @@
+feature,coefficient,abs_coefficient,direction
+cat__race_UNKNOWN,-1.0916132245213401,1.0916132245213401,decrease_risk
+cat__discharge_location_HOSPICE,-1.0223801518018152,1.0223801518018152,decrease_risk
+cat__race_UNABLE TO OBTAIN,-0.24472600114126056,0.24472600114126056,decrease_risk
+num__prior_admissions_1y,0.23925359363200183,0.23925359363200183,increase_risk
+cat__admission_type_DIRECT EMER.,0.23304129349711336,0.23304129349711336,increase_risk
+cat__race_HISPANIC OR LATINO,0.18785453171156555,0.18785453171156555,increase_risk
+cat__discharge_location_REHAB,-0.16974000407365816,0.16974000407365816,decrease_risk
+num__prior_admissions_90d,0.14779096193699767,0.14779096193699767,increase_risk
+cat__race_PATIENT DECLINED TO ANSWER,-0.13443490265548544,0.13443490265548544,decrease_risk
+cat__admission_type_SURGICAL SAME DAY ADMISSION,-0.12975091147009768,0.12975091147009768,decrease_risk
+cat__admission_type_URGENT,0.11710976668322601,0.11710976668322601,increase_risk
+cat__discharge_location_PSYCH FACILITY,0.1102277482571208,0.1102277482571208,increase_risk
+num__hemoglobin_last,-0.10782329268193848,0.10782329268193848,decrease_risk
+cat__admission_location_TRANSFER FROM HOSPITAL,-0.0919003903766744,0.0919003903766744,decrease_risk
+num__bun_last,0.07740351909898653,0.07740351909898653,increase_risk
+cat__gender_F,-0.07553712498549447,0.07553712498549447,decrease_risk
+num__prior_admissions_30d,0.07130292561491226,0.07130292561491226,increase_risk
+cat__admission_location_TRANSFER FROM SKILLED NURSING FACILITY,-0.06750174340933086,0.06750174340933086,decrease_risk
+cat__insurance_Other,-0.06710185592818502,0.06710185592818502,decrease_risk
+num__prior_admissions,0.062195383309768315,0.062195383309768315,increase_risk
+cat__admission_type_EW EMER.,0.05981205640003709,0.05981205640003709,increase_risk
+cat__discharge_location_HOME HEALTH CARE,0.05661255352150224,0.05661255352150224,increase_risk
+num__sodium_last,-0.054822233513133804,0.054822233513133804,decrease_risk
+cat__marital_status_MARRIED,-0.05131569063448513,0.05131569063448513,decrease_risk
+cat__admission_location_PROCEDURE SITE,0.051121224415516996,0.051121224415516996,increase_risk
+num__n_procedures,0.04777084014407324,0.04777084014407324,increase_risk
+cat__admission_type_EU OBSERVATION,-0.04629570170086927,0.04629570170086927,decrease_risk
+cat__race_BLACK/AFRICAN AMERICAN,0.04276307918311582,0.04276307918311582,increase_risk
+num__wbc_last,0.0406743274438778,0.0406743274438778,increase_risk
+struct__days_since_last_discharge,-0.04050735570172832,0.04050735570172832,decrease_risk
+num__has_prior_admission,0.04004999308297125,0.04004999308297125,increase_risk
+num__n_diagnoses,0.039979508295698254,0.039979508295698254,increase_risk
+cat__marital_status_WIDOWED,-0.03847286819621044,0.03847286819621044,decrease_risk
+num__n_unique_drugs,0.03508814031594953,0.03508814031594953,increase_risk
+cat__admission_location_PHYSICIAN REFERRAL,-0.03266277684984509,0.03266277684984509,decrease_risk
+num__los_days,0.02997455291121729,0.02997455291121729,increase_risk
+num__acei_arb_arni,-0.028460581767858994,0.028460581767858994,decrease_risk
+cat__discharge_location_CHRONIC/LONG TERM ACUTE CARE,-0.028437835278202966,0.028437835278202966,decrease_risk
+num__calcium_last,-0.024225321106516148,0.024225321106516148,decrease_risk
+num__copd,0.02406235691233746,0.02406235691233746,increase_risk
+num__mra,0.02368431323216823,0.02368431323216823,increase_risk
+cat__admission_location_EMERGENCY ROOM,0.022747877005841396,0.022747877005841396,increase_risk
+cat__admission_type_OBSERVATION ADMIT,-0.022680507737721185,0.022680507737721185,decrease_risk
+cat__race_WHITE,-0.0211531744652435,0.0211531744652435,decrease_risk
+num__sglt2_inhibitor,-0.01860679676066047,0.01860679676066047,decrease_risk
+num__beta_blocker,-0.013322154468090689,0.013322154468090689,decrease_risk
+num__bicarbonate_last,-0.012155477105429776,0.012155477105429776,decrease_risk
+num__atrial_fibrillation,-0.012091831393481592,0.012091831393481592,decrease_risk
+num__age,-0.011548395962637379,0.011548395962637379,decrease_risk
+num__ckd,0.010127666315589711,0.010127666315589711,increase_risk
+num__platelet_last,-0.009332525492172528,0.009332525492172528,decrease_risk
+cat__marital_status_SINGLE,0.007785930183895969,0.007785930183895969,increase_risk
+cat__insurance_Medicare,0.005516074260653715,0.005516074260653715,increase_risk
+num__chloride_last,-0.0047213533678237595,0.0047213533678237595,decrease_risk
+num__creatinine_last,0.004432422944497586,0.004432422944497586,increase_risk
+num__cad,-0.0036271492476132663,0.0036271492476132663,decrease_risk
+num__glucose_last,0.0035278638316193762,0.0035278638316193762,increase_risk
+num__anemia,0.0021656072445100597,0.0021656072445100597,increase_risk
+cat__race_HISPANIC/LATINO - PUERTO RICAN,0.0012035204462132751,0.0012035204462132751,increase_risk
+num__potassium_last,-0.00084965505745217,0.00084965505745217,decrease_risk
+cat__race_WHITE - BRAZILIAN,0.0,0.0,increase_risk
+cat__race_WHITE - EASTERN EUROPEAN,0.0,0.0,increase_risk
+cat__race_WHITE - OTHER EUROPEAN,0.0,0.0,increase_risk
+cat__race_WHITE - RUSSIAN,0.0,0.0,increase_risk
+cat__marital_status_DIVORCED,0.0,0.0,increase_risk
+cat__discharge_location_ASSISTED LIVING,0.0,0.0,increase_risk
+cat__admission_location_AMBULATORY SURGERY TRANSFER,0.0,0.0,increase_risk
+cat__admission_location_CLINIC REFERRAL,0.0,0.0,increase_risk
+cat__discharge_location_AGAINST ADVICE,0.0,0.0,increase_risk
+cat__admission_location_INFORMATION NOT AVAILABLE,0.0,0.0,increase_risk
+cat__admission_location_INTERNAL TRANSFER TO OR FROM PSYCH,0.0,0.0,increase_risk
+cat__admission_location_PACU,0.0,0.0,increase_risk
+cat__discharge_location_OTHER FACILITY,0.0,0.0,increase_risk
+cat__discharge_location_HOME,0.0,0.0,increase_risk
+cat__discharge_location_DIED,0.0,0.0,increase_risk
+cat__admission_location_WALK-IN/SELF REFERRAL,0.0,0.0,increase_risk
+cat__discharge_location_ACUTE HOSPITAL,0.0,0.0,increase_risk
+cat__discharge_location_HEALTHCARE FACILITY,0.0,0.0,increase_risk
+cat__race_ASIAN - SOUTH EAST ASIAN,0.0,0.0,increase_risk
+cat__race_SOUTH AMERICAN,0.0,0.0,increase_risk
+cat__race_PORTUGUESE,0.0,0.0,increase_risk
+num__prior_hf_admissions,0.0,0.0,increase_risk
+num__diabetes,0.0,0.0,increase_risk
+num__loop_diuretic,0.0,0.0,increase_risk
+cat__gender_M,0.0,0.0,increase_risk
+cat__admission_type_AMBULATORY OBSERVATION,0.0,0.0,increase_risk
+cat__admission_type_DIRECT OBSERVATION,0.0,0.0,increase_risk
+cat__admission_type_ELECTIVE,0.0,0.0,increase_risk
+cat__insurance_Medicaid,0.0,0.0,increase_risk
+cat__insurance_No charge,0.0,0.0,increase_risk
+cat__insurance_Private,0.0,0.0,increase_risk
+cat__race_AMERICAN INDIAN/ALASKA NATIVE,0.0,0.0,increase_risk
+cat__race_ASIAN,0.0,0.0,increase_risk
+cat__race_ASIAN - ASIAN INDIAN,0.0,0.0,increase_risk
+cat__race_ASIAN - CHINESE,0.0,0.0,increase_risk
+cat__race_ASIAN - KOREAN,0.0,0.0,increase_risk
+cat__race_BLACK/AFRICAN,0.0,0.0,increase_risk
+cat__race_BLACK/CAPE VERDEAN,0.0,0.0,increase_risk
+cat__race_BLACK/CARIBBEAN ISLAND,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - CENTRAL AMERICAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - COLUMBIAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - CUBAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - DOMINICAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - GUATEMALAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - HONDURAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - MEXICAN,0.0,0.0,increase_risk
+cat__race_HISPANIC/LATINO - SALVADORAN,0.0,0.0,increase_risk
+cat__race_MULTIPLE RACE/ETHNICITY,0.0,0.0,increase_risk
+cat__race_NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER,0.0,0.0,increase_risk
+cat__race_OTHER,0.0,0.0,increase_risk
+cat__discharge_location_SKILLED NURSING FACILITY,0.0,0.0,increase_risk

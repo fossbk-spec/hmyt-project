@@ -1,0 +1,112 @@
+feature,importance
+num__prior_admissions_1y,0.15203772
+num__prior_admissions_90d,0.10436674
+num__prior_admissions,0.037956905
+cat__race_UNKNOWN,0.027008781
+num__has_prior_admission,0.023966989
+num__hemoglobin_last,0.020885907
+cat__discharge_location_HOSPICE,0.019008704
+struct__days_since_last_discharge,0.018243274
+num__prior_admissions_30d,0.018171791
+num__sodium_last,0.017683933
+num__creatinine_last,0.016460462
+num__bun_last,0.016406639
+num__prior_hf_admissions,0.013878352
+num__los_days,0.013085391
+num__n_unique_drugs,0.013039708
+cat__race_WHITE - EASTERN EUROPEAN,0.012641351
+num__platelet_last,0.011801533
+num__ckd,0.01046443
+cat__discharge_location_ACUTE HOSPITAL,0.010192421
+cat__admission_location_EMERGENCY ROOM,0.009837446
+num__age,0.009730655
+cat__discharge_location_CHRONIC/LONG TERM ACUTE CARE,0.009647036
+cat__discharge_location_PSYCH FACILITY,0.009454546
+num__wbc_last,0.009320891
+cat__insurance_Private,0.009305035
+cat__admission_location_TRANSFER FROM SKILLED NURSING FACILITY,0.009177701
+cat__admission_type_URGENT,0.009163624
+num__n_diagnoses,0.009102495
+cat__admission_type_DIRECT EMER.,0.00903546
+cat__admission_location_TRANSFER FROM HOSPITAL,0.00885987
+cat__discharge_location_HOME,0.008754015
+num__n_procedures,0.008622559
+cat__insurance_Medicaid,0.00846146
+cat__insurance_Medicare,0.008353847
+cat__admission_type_SURGICAL SAME DAY ADMISSION,0.008195227
+cat__admission_location_PACU,0.00804171
+cat__race_UNABLE TO OBTAIN,0.007874459
+cat__discharge_location_SKILLED NURSING FACILITY,0.007825786
+cat__discharge_location_HOME HEALTH CARE,0.007735132
+cat__race_BLACK/AFRICAN AMERICAN,0.0076213554
+cat__admission_location_CLINIC REFERRAL,0.0075195357
+cat__discharge_location_REHAB,0.007493136
+num__calcium_last,0.007439079
+cat__admission_location_PROCEDURE SITE,0.0072808904
+cat__admission_type_OBSERVATION ADMIT,0.007203102
+cat__race_HISPANIC/LATINO - PUERTO RICAN,0.0070003765
+cat__race_BLACK/CARIBBEAN ISLAND,0.006942052
+cat__admission_location_PHYSICIAN REFERRAL,0.0069364407
+cat__race_PATIENT DECLINED TO ANSWER,0.0068411417
+num__glucose_last,0.0068334723
+cat__admission_type_EW EMER.,0.006707646
+num__acei_arb_arni,0.006688965
+cat__race_OTHER,0.0066708676
+num__atrial_fibrillation,0.0066702915
+cat__admission_location_WALK-IN/SELF REFERRAL,0.006579634
+cat__race_WHITE - OTHER EUROPEAN,0.0065405224
+cat__marital_status_SINGLE,0.006468001
+cat__gender_M,0.0064638923
+cat__admission_type_DIRECT OBSERVATION,0.006442504
+num__bicarbonate_last,0.0064145164
+cat__admission_type_EU OBSERVATION,0.0063958345
+cat__race_HISPANIC OR LATINO,0.006386905
+cat__admission_type_ELECTIVE,0.006136783
+cat__insurance_Other,0.00602567
+num__copd,0.006004756
+cat__marital_status_MARRIED,0.0059766187
+num__potassium_last,0.0059652594
+cat__gender_F,0.0058728163
+cat__race_ASIAN - SOUTH EAST ASIAN,0.0058484045
+cat__marital_status_WIDOWED,0.005836991
+num__chloride_last,0.0057749525
+cat__race_ASIAN - CHINESE,0.0055982275
+num__anemia,0.0055647097
+num__beta_blocker,0.0051037497
+num__sglt2_inhibitor,0.0050185896
+cat__race_WHITE,0.0049542217
+num__cad,0.004809258
+cat__race_AMERICAN INDIAN/ALASKA NATIVE,0.0045824856
+cat__discharge_location_AGAINST ADVICE,0.004428993
+num__loop_diuretic,0.0042365566
+cat__race_HISPANIC/LATINO - GUATEMALAN,0.004143588
+cat__race_HISPANIC/LATINO - DOMINICAN,0.0035571097
+num__diabetes,0.00321997
+cat__insurance_No charge,0.0
+cat__race_ASIAN - KOREAN,0.0
+cat__discharge_location_HEALTHCARE FACILITY,0.0
+cat__discharge_location_DIED,0.0
+cat__discharge_location_ASSISTED LIVING,0.0
+cat__discharge_location_OTHER FACILITY,0.0
+cat__race_ASIAN,0.0
+cat__admission_type_AMBULATORY OBSERVATION,0.0
+cat__race_ASIAN - ASIAN INDIAN,0.0
+cat__race_HISPANIC/LATINO - SALVADORAN,0.0
+cat__admission_location_INFORMATION NOT AVAILABLE,0.0
+num__mra,0.0
+cat__race_WHITE - RUSSIAN,0.0
+cat__race_NATIVE HAWAIIAN OR OTHER PACIFIC ISLANDER,0.0
+cat__race_HISPANIC/LATINO - MEXICAN,0.0
+cat__race_HISPANIC/LATINO - HONDURAN,0.0
+cat__race_SOUTH AMERICAN,0.0
+cat__race_WHITE - BRAZILIAN,0.0
+cat__race_HISPANIC/LATINO - CUBAN,0.0
+cat__marital_status_DIVORCED,0.0
+cat__race_BLACK/AFRICAN,0.0
+cat__race_HISPANIC/LATINO - COLUMBIAN,0.0
+cat__race_HISPANIC/LATINO - CENTRAL AMERICAN,0.0
+cat__admission_location_AMBULATORY SURGERY TRANSFER,0.0
+cat__race_BLACK/CAPE VERDEAN,0.0
+cat__race_MULTIPLE RACE/ETHNICITY,0.0
+cat__admission_location_INTERNAL TRANSFER TO OR FROM PSYCH,0.0
+cat__race_PORTUGUESE,0.0

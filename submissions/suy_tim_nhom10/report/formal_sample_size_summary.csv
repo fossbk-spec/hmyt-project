@@ -1,0 +1,3 @@
+Scenario,Parameters,Prevalence,Prior_C_statistic,Approx_CS_R2,Approx_Nagelkerke_R2,Criterion1_N,Criterion2_N,Criterion3_N,Minimum_required_N,Minimum_required_events,Actual_train_N,Actual_train_events,N_ratio_actual_required
+Kịch bản chính - 111 features sau encoding,111,0.2501367582352242,0.664,0.06293595344016711,0.09319178281541281,15312,3126,289,15312,3830.0940420977527,42045,10517,2.745885579937304
+Kịch bản phụ - 41 predictors gốc,41,0.2501367582352242,0.664,0.06293595344016711,0.09319178281541281,5656,1155,289,5656,1414.773504578428,42045,10517,7.433698727015559

@@ -1,0 +1,3 @@
+error_type,n,proportion_within_0.05_of_threshold,median_probability
+FN,1219,0.43970467596390483,0.24350642
+FP,4511,0.33806251385502106,0.38061118
