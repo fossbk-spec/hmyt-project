@@ -1,0 +1,7 @@
+﻿split,group,n,fall_n,fall_rate
+train,all,119927,3034,0.025298723390062287
+train,included,119927,3034,0.025298723390062287
+train,excluded,0,0,
+validation,all,39975,1011,0.02529080675422139
+validation,included,39975,1011,0.02529080675422139
+validation,excluded,0,0,
