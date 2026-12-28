@@ -23,7 +23,7 @@ Không chọn theo chất lượng ảnh hay độ tự tin của mô hình, và
 | `image` | Tên ảnh trong tập test EyeQ |
 | `true` | Nhãn thật |
 | `pred` | Nhãn mô hình dự đoán |
-| `p_reject` | Xác suất Reject do mô hình gán |
+| `p_reject` | Xác suất Reject, đã hiệu chỉnh bằng nhiệt độ T = 0.831 (từ E2) |
 | `map` | Tên file bản đồ Grad-CAM tương ứng |
 
 ## `e6_gradcam_results.json`
