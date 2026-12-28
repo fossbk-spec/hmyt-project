@@ -85,3 +85,39 @@ Get-FileHash 'OCTDL.zip' \-Algorithm SHA256
 | :---- | :---- | :---- |
 | Gemini | Rà soát lỗi đường dẫn ảnh OCTDL\_labels.csv, sửa lỗi confusion\_matrix trong evaluate\_dual, định dạng README và báo cáo KT1–KT3. | Đối chiếu trực tiếp số liệu với Slide final.pdf và OCTDL\_labels.csv; giữ placeholder \<...\> cho các URL/SHA chưa cung cấp. |
 
+## Cấu trúc dự án
+
+```text
+submissions/erm_nhom9/
+├── data/
+│   └── OCTDL_labels.csv                         # Tệp nhãn dữ liệu OCTDL (2.064 ảnh, 820 bệnh nhân)
+├── report/
+│   ├── Report N09 (1).pdf                       # Báo cáo dự án bản thảo
+│   ├── Report final.pdf                         # Báo cáo tổng kết cuối kỳ
+│   └── report n09.pdf                           # Báo cáo tổng hợp Nhóm 9
+├── result/
+│   ├── best_sparse_bagnet_oct...                # Trọng số mô hình SparseBagNet33 tốt nhất
+│   ├── label_map.json                           # Bảng ánh xạ nhãn lớp
+│   ├── labels.csv                               # Tệp nhãn bài toán nhị phân
+│   └── labels_multiclass.csv                    # Tệp nhãn bài toán đa lớp (7 bệnh lý)
+├── review paper/
+│   ├── 2022_Automated Detect...                 # Tài liệu tham khảo (2022)
+│   ├── 2023_Clinical evaluation ...             # Tài liệu tham khảo (2023)
+│   ├── 2024_Development of a ...                # Tài liệu tham khảo (2024)
+│   ├── 2024_Interpretable dete...               # Ayhan et al. (2024)
+│   ├── 2025_Artificial intelligen...            # Tài liệu tham khảo (2025)
+│   ├── 2025_Clinically Interpret...             # Mensah et al. (2025) - Sparse BagNets
+│   ├── 2025_Using a Deep Lear...                # Tài liệu tham khảo (2025)
+│   └── Review học máy (1).xlsx                  # Bảng tổng hợp rà soát y văn
+├── slide/
+│   ├── N09_20233741.pdf                         # Slide thuyết trình cá nhân/nhóm
+│   └── Slide final.pdf                          # Slide báo cáo cuối kỳ
+├── src/
+│   └── erm.ipynb                                # Notebook huấn luyện, đánh giá & trực quan hóa Heatmap
+├── three exam sheet/
+│   ├── 3_bai_kiem_tra.md                        # Tổng hợp cả 3 bài kiểm tra
+│   ├── Phụ lục FAIR, TRIPOD+A...                # Phụ lục tự đánh giá FAIR, TRIPOD+AI, PROBAST+AI
+│   ├── kiem_tra_lan_1 (3).pdf                   # Bài kiểm tra lần 1
+│   ├── kiem_tra_lan_2.md                        # Bài kiểm tra lần 2
+│   └── kiem_tra_lan_3.md                        # Bài kiểm tra lần 3
+└── README.md                                    # Tài liệu tổng quan và hướng dẫn dự án
