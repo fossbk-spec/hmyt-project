@@ -27,9 +27,9 @@ Ngày 28/12/2026. Codex hỗ trợ rà soát code và thực thi kiểm tra theo
 13 test methods qua ở Python thường và Python -O. Chạy cùng test mới trên bản PR #2 trước sửa tái hiện failures/errors, sau sửa cả hai chế độ đều qua. Lệnh:
 
 ```sh
-python -m unittest discover -s submissions/x_quang_metadata_n17/tests -p 'test_kt3_*.py'
-python -O -m unittest discover -s submissions/x_quang_metadata_n17/tests -p 'test_kt3_*.py'
-python submissions/x_quang_metadata_n17/src/verify_kt3_aggregate.py --receipt verification.json
+python -m unittest discover -s submissions/x_quang_metadata_nhom17/tests -p 'test_kt3_*.py'
+python -O -m unittest discover -s submissions/x_quang_metadata_nhom17/tests -p 'test_kt3_*.py'
+python submissions/x_quang_metadata_nhom17/src/verify_kt3_aggregate.py --receipt verification.json
 ```
 
 Kiểm aggregate công khai vẫn qua: 71.589 ảnh, 24.689 bệnh nhân, 9.861 ảnh dương; retained TP199/FN86/FP571/TN1356. KT1 và KT2 giữ byte nguồn. Không chạy train, inference hay external evaluation mới; không suy CI mới từ counts. Chỉ dùng fixture tổng hợp và bản sao tài liệu trong regression tests; không đưa hàng bệnh nhân vào test hoặc log công khai.

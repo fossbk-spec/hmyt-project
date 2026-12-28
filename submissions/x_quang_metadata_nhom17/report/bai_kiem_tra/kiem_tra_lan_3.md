@@ -5,7 +5,7 @@
 - SHA nộp KT2: `9ba640266d7170bc37385fa0e8da931af91dcb98`. [Comment nộp gốc](https://github.com/fossbk-spec/hmyt-project/issues/20#issuecomment-6878946794).
 - KT1 là `kiem_tra_lan_1.pdf`, bản **CheXchoNet Project Exam Answers** được đại diện nhóm xác nhận. Ngày và link nộp gốc trên Teams/Drive chưa được cung cấp.
 - Ngày chuẩn bị: 27/12/2026. SHA cuối được lấy sau commit và kiểm tra; chưa tìm thấy issue theo dõi KT3 của lớp hoặc xác nhận đồng bộ Drive. Hạn nộp phải lấy từ Assignment, không suy từ hạn 12/12 của bộ báo cáo trước.
-- Các đường dẫn dưới đây tương đối với `submissions/x_quang_metadata_n17/`. Số trang KT1 là số trang PDF; không đổi nội dung KT1/KT2 để khớp kết quả mới.
+- Các đường dẫn dưới đây tương đối với `submissions/x_quang_metadata_nhom17/`. Số trang KT1 là số trang PDF; không đổi nội dung KT1/KT2 để khớp kết quả mới.
 
 ## 0. Nối Bài kiểm tra 1 và 2
 ### 0.1. Truy vết cam kết
@@ -107,8 +107,8 @@ for left, right in combinations(groups, 2):
 Base được review: `98fba86d40ace6c059704c0ee6e525e991d26fdb`, nhánh submit hiện có. Ngày chạy: 27/12/2026. Công cụ upstream `1e80ef79b889f1e16d0c65808e73f856088410f0`, scripts v1.0.0. Validate base trả **[PASSED]**. Review base: **28 PASS, 9 WARN, 2 FAIL, 5 MANUAL, 5 NA**.
 
 ```bash
-python scripts/validate_submission.py submissions/x_quang_metadata_n17
-python scripts/review_project.py submissions/x_quang_metadata_n17 --milestone final --online
+python scripts/validate_submission.py submissions/x_quang_metadata_nhom17
+python scripts/review_project.py submissions/x_quang_metadata_nhom17 --milestone final --online
 ```
 Bảng sau là kết quả công cụ đối với base, không phải điểm của GV hoặc kết quả ở một SHA nộp KT3 chưa tồn tại. Báo cáo review đầy đủ giữ ngoài thư mục nộp.
 
@@ -235,8 +235,8 @@ N17 AUROC 0,7712/AP 0,4003 không so như leaderboard với Bhave 0,80 internal,
 | gd7-ieee-paper | Đã tạo trong đợt hoàn thiện này | SHA cuối ghi tại xác nhận nộp; không tính là nhánh đã tồn tại ở các mốc cũ |
 
 - Issue tuần trên fork: **0/15 tuần** theo API. Mẫu số 15 là khung môn học, không phải ghi nhận 15 lần trễ. Báo cáo Drive/Teams chưa đối chiếu nên không suy nhóm không làm việc.
-- Base submit có 2 commit chạm thư mục nhóm, 1 đúng quy ước → **50%**. Lệnh: `git log origin/submit/x_quang_metadata-n17 --format=%s -- submissions/x_quang_metadata_n17`, đếm regex `^[a-z]+\([^)]+\): .+`. Commit KT2 ở nhánh gd5 được thống kê riêng.
-- `git shortlog -sn origin/submit/x_quang_metadata-n17 -- submissions/x_quang_metadata_n17` → **2 commit alias N17**. Không ánh xạ tài khoản chung sang ba MSSV. `results/kt3/git_statistics.json`.
+- Base submit có 2 commit chạm thư mục nhóm, 1 đúng quy ước → **50%**. Lệnh: `git log origin/submit/x_quang_metadata-n17 --format=%s -- submissions/x_quang_metadata_nhom17`, đếm regex `^[a-z]+\([^)]+\): .+`. Commit KT2 ở nhánh gd5 được thống kê riêng.
+- `git shortlog -sn origin/submit/x_quang_metadata-n17 -- submissions/x_quang_metadata_nhom17` → **2 commit alias N17**. Không ánh xạ tài khoản chung sang ba MSSV. `results/kt3/git_statistics.json`.
 
 ### C3. Vai trò và đóng góp
 Nhóm xác nhận phân bổ đóng góp 60/20/20 như bảng dưới. Đây là khai báo đóng góp của nhóm theo xác nhận đại diện, không quy đổi từ Git authorship. KT1 và KT2 giữ nguyên nội dung gốc.
@@ -389,3 +389,8 @@ Sau khi lược bỏ bảng không thiết yếu, công cụ đã được chạ
 Các snapshot 0 PR hoặc chưa có issue KT3 ở các phần trước mô tả thời điểm soạn 27/12. Hiện đã có hai PR nháp nội bộ, PR final upstream #52 và comment xác nhận tại https://github.com/fossbk-spec/hmyt-project/issues/50#issuecomment-8143466979; comment được sửa SHA khi chốt bản cập nhật, không đăng lần hai. Drive đã có poster, bản gộp ba bài, phụ lục riêng và slide/report PDF cùng bản nguồn; cập nhật này tiếp tục đồng bộ bản KT3 mới và bản gộp. Trạng thái Turn in Teams và gửi reply-all chưa được xác minh.
 
 Codex hỗ trợ kiểm chứng và sửa lỗi thật, 13 test methods qua normal/-O; không ghi hai thành viên còn lại đã review và không tạo bằng chứng thay họ. Không có huấn luyện hoặc đánh giá mô hình mới, không thay đổi kết quả chính. KT1 và KT2 giữ nguyên từng byte. Giới hạn independent review vẫn giữ rõ ở B3.
+
+
+## Đồng bộ hồ sơ theo phản hồi giảng viên ngày 28/12
+
+Đã cập nhật group_code thành nhom17, submitted_at thành 2026-12-28 và thư mục thành submissions/x_quang_metadata_nhom17/ để đúng quy ước. README gốc đã được viết lại theo kết quả final hiện có, bỏ thông tin V2 GPU chưa chạy của snapshot tháng 11. Không thay đổi metric hoặc chạy train mới. KT1/KT2 giữ nguyên byte; các đường dẫn cũ trong KT2 là dẫn chứng lịch sử.
