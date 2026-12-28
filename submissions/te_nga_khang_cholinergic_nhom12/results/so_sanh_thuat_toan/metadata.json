@@ -1,0 +1,89 @@
+{
+  "snapshot_sha256": "a19f40f2c5b7d14a242fb8dda02fa1795e15a475c38f85b5030d3d6597695597",
+  "input_hashes": {
+    "gerabs": "ea8a574208d44d0ab75b3dc890f67593b3259df8954ad11c6fe12d72164351c2",
+    "ddi": "2131278b9d8befb0a562b4b02b127893c1bf6f52282fd7ae73a1f4a0075497d0",
+    "gerabs_meta": "7ac29803a9987c2913ddcb7cff4e9db212af0898db268c85e6a9d2a66a7ffe7c",
+    "ddi_meta": "a0fafbacb66188c5e00624554b8bd2a4e105076bd41aaf854823df9977717793",
+    "split": "abaa80e1b23cfcbabc42d5c93cd9d9adba04fe4283db942dbd922663f140a508"
+  },
+  "test_evaluated": false,
+  "cohort": [
+    {
+      "split": "train",
+      "group": "all",
+      "n": 119927,
+      "fall_n": 3034,
+      "fall_rate": 0.025298723390062287
+    },
+    {
+      "split": "train",
+      "group": "included",
+      "n": 119927,
+      "fall_n": 3034,
+      "fall_rate": 0.025298723390062287
+    },
+    {
+      "split": "train",
+      "group": "excluded",
+      "n": 0,
+      "fall_n": 0,
+      "fall_rate": null
+    },
+    {
+      "split": "validation",
+      "group": "all",
+      "n": 39975,
+      "fall_n": 1011,
+      "fall_rate": 0.02529080675422139
+    },
+    {
+      "split": "validation",
+      "group": "included",
+      "n": 39975,
+      "fall_n": 1011,
+      "fall_rate": 0.02529080675422139
+    },
+    {
+      "split": "validation",
+      "group": "excluded",
+      "n": 0,
+      "fall_n": 0,
+      "fall_rate": null
+    }
+  ],
+  "settings": {
+    "LR": {
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "RF": {
+      "n_estimators": 100,
+      "max_depth": 8,
+      "min_samples_leaf": 30,
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": 4
+    },
+    "XGB": {
+      "n_estimators": 150,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "min_child_weight": 10,
+      "subsample": 0.9,
+      "colsample_bytree": 1.0,
+      "random_state": 42,
+      "n_jobs": 4,
+      "tree_method": "hist",
+      "eval_metric": "logloss"
+    }
+  },
+  "versions": {
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "note": "Medication count uses distinct drug_seq per report, not distinct active ingredients. Fixed configurations exploratory; no hyperparameter tuning. All algorithms balanced class weighting, XGB equivalent balanced sample weights. Raw probabilities uncalibrated. All configurations use the same audited cohort. Source selection and algorithm exploration reuse validation; no external validation. No test evaluation."
+}
