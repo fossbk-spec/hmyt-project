@@ -1,7 +1,5 @@
 **Phát hiện Màng trước võng mạc (ERM) qua ảnh OCT bằng SparseBagNet33**
 
-Topic slug: erm\_oct\_sparsebagnet \| Fork: \<URL fork hmyt-project của nhóm\> \| Học phần: Học máy trong Y tế (ET4248)
-
 GVHD: TS. Hoàng Quang Huy \| Sinh viên thực hiện: Nguyễn Thị Thùy Dương – 20233741
 
 Đồ án học máy ứng dụng kiến trúc học sâu có khả năng giải thích nội tại SparseBagNet33 trong phát hiện Màng trước võng mạc (Epiretinal Membrane – ERM) trên ảnh cắt lớp quang học OCT B-scan (bộ dữ liệu công khai OCTDL 2024). Trên tập Test nội bộ gồm 314 ảnh (31 ảnh ERM, 283 ảnh Không ERM) được chia độc lập theo bệnh nhân, mô hình cải tiến (Class Weighting \[1.0, 9.1\] kết hợp ngưỡng Youden p \= 0,25) đạt ROC-AUC 0,9839, phát hiện 96,77% số ca bệnh ERM (giảm âm tính giả FN từ 14 xuống 1 ca so với Baseline) và xuất bản đồ bằng chứng Class Evidence Map 48×48×2 hỗ trợ bác sĩ nhãn khoa.
