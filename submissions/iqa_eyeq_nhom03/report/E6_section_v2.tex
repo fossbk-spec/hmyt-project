@@ -1,0 +1,115 @@
+\subsection{E6 (supplementary, single seed): multi-colour-space, high-pass and cross-attention ablation}
+\label{sec:e6}
+This experiment was run after reviewer feedback at the progress defence and is
+reported as a \emph{supplementary} result. It comes from a single training run
+(one seed) and does not replace the main model. Following that feedback, we
+revisited the multi-colour-space idea (MCF-Net style) that we had set aside
+earlier, and added two components: a high-pass branch and a cross-attention
+fusion step.
+Each input view is computed from the same augmented image: RGB, HSV, LAB, and a
+high-pass map of the LAB lightness channel ($L-G_{\sigma=3}*L$, restricted to
+the fundus disc). We feed the high-pass map to the model as an \emph{extra}
+input and leave the RGB image unchanged, because blur is itself the evidence
+for Reject. Each view has its own ImageNet-pretrained ResNet18~\cite{he2016resnet} branch. The
+branches are fused either by concatenation or by a learned query that attends
+over all view tokens (4 heads, $d=256$). Augmentation is geometric only
+(flips, $\pm15^\circ$ rotation), so that it does not change image quality.
+Every model uses the same patient-level split, the same early stopping on
+validation macro-F1, and the same gate as E5a (Eq.~\eqref{eq:taurule}).
+Because the new branches also bring a new backbone, we add a control,
+\textbf{R0}: the same ResNet18 and training recipe, with RGB input only.
+
+\begin{table*}[t]
+\centering
+\caption{E6 on the EyeQ test set ($n{=}16{,}249$; $3{,}220$ Reject), argmax decisions.
+$\mathrm{Leak_R}$: Reject images not flagged; R$\to$G: Reject accepted as Good;
+U-blk: Usable images wrongly blocked as Reject. Single seed.}
+\label{tab:e6}
+\footnotesize
+\begin{tabular}{llllccccc}
+\toprule
+ID & Model & Views & Fusion & macro-F1 & Rej.\ sens & $\mathrm{Leak_R}$ & R$\to$G & U-blk \\
+\midrule
+-- & FGR-Net (E1)                       & RGB & -- & $0.812$ & $0.673$ & $1{,}052$ & $79$ & $268$ \\
+-- & FGR-Net $+T+\tau$ (E5a)$^\dagger$  & RGB & -- & $0.818$ & $0.780$ & $707$ & $79$ & $564$ \\
+\midrule
+R0 & ResNet18 control                   & RGB & -- & $0.865$ & $0.836$ & $528$ & $37$ & $295$ \\
+A0 & + colour spaces                    & RGB, HSV, LAB & concat & $0.868$ & $0.850$ & $483$ & $30$ & $289$ \\
+A1 & + high-pass                        & + HP & concat & $\mathbf{0.877}$ & $\mathbf{0.869}$ & $\mathbf{423}$ & $12$ & $324$ \\
+A2 & + cross-attention                  & RGB, HSV, LAB & x-attn & $0.862$ & $0.848$ & $489$ & $\mathbf{7}$ & $322$ \\
+A3 & full                               & + HP & x-attn & $0.872$ & $0.866$ & $433$ & $16$ & $336$ \\
+\bottomrule
+\multicolumn{9}{l}{\scriptsize $^\dagger$Recomputed from E2 logits with the E6 gate code ($T{=}0.813$, $\tau{=}0.37$); E5a reports $699$ with $T{=}0.831$ from the E2 notebook.}
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{What each component adds on top of the same backbone: difference vs R0
+(argmax), 95\% paired-bootstrap CI ($2{,}000$ resamples). $^*$CI excludes 0.
+Negative counts mean fewer errors.}
+\label{tab:e6r0}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & $\Delta$macro-F1 & $\Delta\mathrm{Leak_R}$ & $\Delta$R$\to$G & $\Delta$U-blk \\
+\midrule
+A0 & $+0.003$ & $-45^*$ & $-7$ & $-6$ \\
+   & {\scriptsize[$-0.002$, $+0.008$]} & {\scriptsize[$-81$, $-8$]} & {\scriptsize[$-16$, $+1$]} & {\scriptsize[$-38$, $+23$]} \\
+A1 & $+0.012^*$ & $-105^*$ & $-25^*$ & $+29$ \\
+   & {\scriptsize[$+0.007$, $+0.017$]} & {\scriptsize[$-138$, $-72$]} & {\scriptsize[$-36$, $-14$]} & {\scriptsize[$-2$, $+59$]} \\
+A2 & $-0.003$ & $-39^*$ & $-30^*$ & $+27$ \\
+   & {\scriptsize[$-0.008$, $+0.002$]} & {\scriptsize[$-71$, $-5$]} & {\scriptsize[$-41$, $-19$]} & {\scriptsize[$-6$, $+58$]} \\
+A3 & $+0.007^*$ & $-95^*$ & $-21^*$ & $+41^*$ \\
+   & {\scriptsize[$+0.002$, $+0.012$]} & {\scriptsize[$-130$, $-58$]} & {\scriptsize[$-31$, $-11$]} & {\scriptsize[$+9$, $+73$]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Most of the gain comes from the backbone.} The RGB-only control R0
+already beats the gated FGR-Net on every safety count:
+$\mathrm{Leak_R}$ $-179$ [$-230$, $-127$], R$\to$Good $-42$ [$-55$, $-29$],
+and Usable blocked $-269$ [$-312$, $-228$].
+Its macro-F1 is $0.865$, against $0.818$ for the gated FGR-Net
+(Table~\ref{tab:e6}). Relative to A1 (the highest test macro-F1), R0 accounts for about
+$80\%$ of the macro-F1 gain and about $60\%$ of the leakage reduction.
+
+\textbf{The high-pass branch is the useful addition.} On top of the same
+backbone (Table~\ref{tab:e6r0}), the extra colour spaces alone (A0) remove a
+small but significant 45 leaked Reject images and do not change macro-F1.
+Adding the high-pass branch (A1) removes 105 leaked images and 25 R$\to$Good
+errors, and raises macro-F1 by $0.012$; all three changes are significant.
+The high-pass effect is consistent across both fusion types: going from A0 to
+A1 removes 60 leaked images, and going from A2 to A3 removes 56.
+The cost is a non-significant increase in Usable images blocked ($+29$).
+
+\textbf{Cross-attention is not supported.} A2 reduces R$\to$Good errors
+($-30^*$) but does not improve macro-F1. Combined with the high-pass branch
+(A3), it is no better than concatenation (A1). Its attention weights are close
+to uniform for every group of test images: each colour space receives
+$0.32$--$0.35$ in A2, and each view receives $0.23$--$0.27$ in A3, so we do not
+claim that the model selects a colour space.
+
+\textbf{Effect of the gate.} With the validation rule (Reject recall $\ge0.80$),
+the stronger models get a \emph{higher} $\tau$ ($0.57$--$0.72$), which trades
+Reject sensitivity for fewer blocked Usable images. After gating, leakage
+converges to $655$--$717$ for all E6 models, which is not significantly
+different from the gated FGR-Net. However, the gated E6 models still block
+357--431 fewer Usable images and let 29--70 fewer Reject images through as
+Good, and both differences are significant.
+The $0.80$ recall target was set for FGR-Net. For a stronger model it is a
+loose constraint, which is why argmax is the fairer comparison in
+Table~\ref{tab:e6}. Choosing the target again from these test results would
+leak test information, so we leave it as future work.
+
+\textbf{Limitations.} Each configuration was trained with a single seed, and
+validation macro-F1 fluctuated by about $\pm0.02$ between epochs (R0 and A2
+stopped at epoch 9). Table~\ref{tab:e6r0} tests 16 differences without
+correction for multiple comparisons. The A1 effects lie far from zero, but the
+borderline ones (A0 leakage, A3 Usable blocked) should be read with caution.
+We did not pick a best E6 model on the test set. Our reading of E6 is
+therefore limited to the following. The gain comes mainly from the backbone and
+the high-pass branch, while cross-attention is inconclusive. Confirming the
+gain needs more seeds and the validated gate before any E6 model could replace
+FGR-Net $+T+\tau$.

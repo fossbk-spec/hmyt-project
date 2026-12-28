@@ -1,0 +1,343 @@
+{
+  "dmp": {
+    "title": "Data Management Plan - ET4248 group nhom03 - Fundus image quality assessment on EyeQ (iqa_fundus)",
+    "description": "Short DMP for a course project: a calibrated quality gate (Good/Usable/Reject) on EyeQ with a patient-level split. Mirrors section D2 of kiem_tra_lan_3.md.",
+    "language": "vie",
+    "created": "2026-12-28T00:00:00+07:00",
+    "modified": "2026-12-28T00:00:00+07:00",
+    "dmp_id": {
+      "identifier": "https://github.com/kmyquachnguyen219-source/hmyt-project/tree/submit/iqa_eyeq-nhom03/submissions/iqa_eyeq_nhom03/report/bai_kiem_tra/dmp.json",
+      "type": "url"
+    },
+    "ethical_issues_exist": "no",
+    "ethical_issues_description": "Secondary analysis of public, de-identified data under CC BY-NC-SA 4.0 and Kaggle competition terms; no new data collected; non-commercial course use only.",
+    "contact": {
+      "name": "20233761 (team lead)",
+      "mbox": "nhom03.et4248@example.invalid",
+      "contact_id": {
+        "identifier": "20233761",
+        "type": "other"
+      }
+    },
+    "contributor": [
+      {
+        "name": "20233761",
+        "contributor_id": {
+          "identifier": "20233761",
+          "type": "other"
+        },
+        "role": [
+          "Project Lead / ML"
+        ]
+      },
+      {
+        "name": "20233768",
+        "contributor_id": {
+          "identifier": "20233768",
+          "type": "other"
+        },
+        "role": [
+          "Data & Preprocess",
+          "Data Steward",
+          "XAI (Grad-CAM)"
+        ]
+      },
+      {
+        "name": "20233774",
+        "contributor_id": {
+          "identifier": "20233774",
+          "type": "other"
+        },
+        "role": [
+          "Eval & XAI / Docs & MLOps"
+        ]
+      }
+    ],
+    "project": [
+      {
+        "title": "ET4248 Machine Learning in Healthcare - topic 2.7 iqa_fundus",
+        "description": "HUST course project, 15 weeks.",
+        "start": "2026-09-07",
+        "end": "2026-12-27"
+      }
+    ],
+    "dataset": [
+      {
+        "dataset_id": {
+          "identifier": "Label_EyeQ_train.csv + Label_EyeQ_test.csv @ fbe4618b4d797aa515438b5e7206109df93ded1e",
+          "type": "other"
+        },
+        "title": "EyeQ quality labels (raw)",
+        "description": "28,792 rows (12,543 train / 16,249 test); columns image, quality (0 Good, 1 Usable, 2 Reject), DR_grade (not used). sha256 train 34f39f8923f62a13fcaeccef7e5da7ec607b45805e7736042fa274b2731b9480, test 209135bb0dff2d6203c445ee010cbdcb925edb5338a040dc6ae62c06649047b3.",
+        "type": "tabular",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "is_reused": true,
+        "distribution": [
+          {
+            "title": "EyeQ label CSVs",
+            "access_url": "https://github.com/HzFu/EyeQ/tree/master/data",
+            "format": [
+              "text/csv"
+            ],
+            "data_access": "open",
+            "host": {
+              "title": "GitHub HzFu/EyeQ",
+              "url": "https://github.com/HzFu/EyeQ",
+              "support_versioning": "yes"
+            },
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+                "start_date": "2019-11-15"
+              }
+            ]
+          }
+        ],
+        "language": "eng",
+        "issued": "2019-11-15",
+        "keyword": [
+          "fundus",
+          "image quality",
+          "EyeQ"
+        ]
+      },
+      {
+        "dataset_id": {
+          "identifier": "Kaggle diabetic-retinopathy-detection train.zip.001-005",
+          "type": "other"
+        },
+        "title": "EyePACS fundus photographs (raw)",
+        "description": "JPEG colour fundus photographs; only the 28,792 images labelled by EyeQ are used. Not stored by the team after preprocessing.",
+        "type": "image",
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "is_reused": true,
+        "distribution": [
+          {
+            "title": "Kaggle Diabetic Retinopathy Detection",
+            "access_url": "https://www.kaggle.com/c/diabetic-retinopathy-detection/data",
+            "format": [
+              "image/jpeg"
+            ],
+            "data_access": "restricted",
+            "host": {
+              "title": "Kaggle",
+              "url": "https://www.kaggle.com/"
+            },
+            "description": "Download requires accepting the competition rules; redistribution not permitted."
+          }
+        ],
+        "language": "eng",
+        "security_and_privacy": [
+          {
+            "title": "De-identified source",
+            "description": "File names contain only a numeric ID and eye side; no demographic columns."
+          },
+          {
+            "title": "Biometric re-identification risk",
+            "description": "Retinal vasculature is a biometric. Images are not redistributed and are not uploaded to online AI tools."
+          },
+          {
+            "title": "EXIF removed",
+            "description": "Images re-encoded with PIL Image.save(quality=95), which does not copy EXIF (ChuanBi_Data_v2.ipynb cell 14). Burned-in text not yet checked."
+          }
+        ]
+      },
+      {
+        "dataset_id": {
+          "identifier": "eyeq_512.zip",
+          "type": "other"
+        },
+        "title": "EyeQ images cropped and resized to 512x512 (derived)",
+        "description": "28,792 RGB JPEG q95, black border cropped (sum RGB > 20), bilinear resize; 1,429,124,412 bytes; created 2026-10-04 by ChuanBi_Data_v2.ipynb cells 14 and 18. sha256 d9218edd9f03839b373205918d95481147175eb5f95dc0b818d028230d2304f9.",
+        "type": "image",
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "is_reused": false,
+        "distribution": [
+          {
+            "title": "eyeq_512.zip on team Drive",
+            "byte_size": 1429124412,
+            "format": [
+              "application/zip"
+            ],
+            "data_access": "closed",
+            "host": {
+              "title": "Google Drive (team account, MyDrive/eyeq_dataset)",
+              "url": "https://drive.google.com/",
+              "description": "Personal cloud drive of team member 20233761. No PID; Drive keeps file revisions for 30 days.",
+              "storage_type": "cloud",
+              "backup_type": "Provider-managed replication; no team backup",
+              "support_versioning": "yes",
+              "pid_system": [
+                "other"
+              ]
+            },
+            "description": "Not shared: image redistribution is restricted. Planned deletion within 30 days after course grades."
+          }
+        ],
+        "language": "eng",
+        "security_and_privacy": [
+          {
+            "title": "De-identified source",
+            "description": "File names contain only a numeric ID and eye side; no demographic columns."
+          },
+          {
+            "title": "Biometric re-identification risk",
+            "description": "Retinal vasculature is a biometric. Images are not redistributed and are not uploaded to online AI tools."
+          },
+          {
+            "title": "EXIF removed",
+            "description": "Images re-encoded with PIL Image.save(quality=95), which does not copy EXIF (ChuanBi_Data_v2.ipynb cell 14). Burned-in text not yet checked."
+          }
+        ],
+        "preservation_statement": "Delete after the course; can be regenerated from the raw sources with ChuanBi_Data_v2.ipynb."
+      },
+      {
+        "dataset_id": {
+          "identifier": "eyeq_labels.csv sha256 fd4add14c49a7ca3dd5ddfc0718cd209f0e3ee41da94ce9187020b17a1fd4eb9",
+          "type": "other"
+        },
+        "title": "EyeQ merged label table (derived)",
+        "description": "28,792 rows x 5 columns (image, quality, DR_grade, split, cls); 908,020 bytes; MD5 e62617ce61ffe407e74b09c141d36171. Byte-identical to a rebuild from the raw CSVs.",
+        "type": "tabular",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "is_reused": false,
+        "distribution": [
+          {
+            "title": "eyeq_labels.csv on team Drive",
+            "byte_size": 908020,
+            "format": [
+              "text/csv"
+            ],
+            "data_access": "closed",
+            "host": {
+              "title": "Google Drive (team account, MyDrive/eyeq_dataset)",
+              "url": "https://drive.google.com/",
+              "description": "Personal cloud drive of team member 20233761. No PID; Drive keeps file revisions for 30 days.",
+              "storage_type": "cloud",
+              "backup_type": "Provider-managed replication; no team backup",
+              "support_versioning": "yes",
+              "pid_system": [
+                "other"
+              ]
+            },
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+                "start_date": "2026-10-04"
+              }
+            ]
+          }
+        ],
+        "language": "eng",
+        "preservation_statement": "Keep after the course (no images, CC BY-NC-SA 4.0)."
+      },
+      {
+        "dataset_id": {
+          "identifier": "drimdb.zip",
+          "type": "other"
+        },
+        "title": "DRIMDB external test set (reused, derived)",
+        "description": "651 images (376 good / 275 bad) from Kaggle dataset subhajournal/drimdb-diabetic-retinopathy-images-database; outlier folder removed. Licence not yet recorded.",
+        "type": "image",
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "is_reused": true,
+        "distribution": [
+          {
+            "title": "DRIMDB on Kaggle",
+            "access_url": "https://www.kaggle.com/datasets/subhajournal/drimdb-diabetic-retinopathy-images-database",
+            "format": [
+              "application/zip"
+            ],
+            "data_access": "restricted",
+            "host": {
+              "title": "Kaggle",
+              "url": "https://www.kaggle.com/"
+            }
+          }
+        ],
+        "language": "eng"
+      },
+      {
+        "dataset_id": {
+          "identifier": "fgrnet_e1_best.pth and other checkpoints",
+          "type": "other"
+        },
+        "title": "Model weights (derived)",
+        "description": "FGR-Net E1 checkpoint 113,727,154 bytes plus E5b/E6 checkpoints; PyTorch state_dict.",
+        "type": "model",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "is_reused": false,
+        "distribution": [
+          {
+            "title": "Checkpoints on team Drive",
+            "byte_size": 113727154,
+            "format": [
+              "application/octet-stream"
+            ],
+            "data_access": "closed",
+            "host": {
+              "title": "Google Drive (team account, MyDrive/eyeq_dataset)",
+              "url": "https://drive.google.com/",
+              "description": "Personal cloud drive of team member 20233761. No PID; Drive keeps file revisions for 30 days.",
+              "storage_type": "cloud",
+              "backup_type": "Provider-managed replication; no team backup",
+              "support_versioning": "yes",
+              "pid_system": [
+                "other"
+              ]
+            }
+          }
+        ],
+        "language": "eng",
+        "preservation_statement": "Not committed (>10 MB rule). Planned: GitHub Release after final grading, or delete with the images."
+      },
+      {
+        "dataset_id": {
+          "identifier": "submissions/iqa_eyeq_nhom03/src/03_Code @ e75178728fef77d1acdceaa97d7c80b1eb4d921c",
+          "type": "other"
+        },
+        "title": "Code, notebooks and result files (derived)",
+        "description": "Colab notebooks E1-E7, JSON/CSV results behind every number in the report, requirements.txt with pinned versions.",
+        "type": "software",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "is_reused": false,
+        "distribution": [
+          {
+            "title": "GitHub fork",
+            "access_url": "https://github.com/kmyquachnguyen219-source/hmyt-project/tree/submit/iqa_eyeq-nhom03/submissions/iqa_eyeq_nhom03",
+            "format": [
+              "application/x-ipynb+json",
+              "application/json",
+              "text/csv"
+            ],
+            "data_access": "open",
+            "host": {
+              "title": "GitHub (fork kmyquachnguyen219-source/hmyt-project)",
+              "url": "https://github.com/kmyquachnguyen219-source/hmyt-project",
+              "description": "Public git repository; versions identified by commit SHA.",
+              "storage_type": "cloud",
+              "support_versioning": "yes",
+              "pid_system": [
+                "other"
+              ]
+            }
+          }
+        ],
+        "language": "eng",
+        "technical_resource": [
+          {
+            "name": "Google Colab GPU (NVIDIA L4 / A100)"
+          }
+        ],
+        "preservation_statement": "Public on GitHub indefinitely; planned Zenodo DOI after final grading."
+      }
+    ]
+  }
+}

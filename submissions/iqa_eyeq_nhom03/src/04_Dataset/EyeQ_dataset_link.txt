@@ -1,0 +1,5 @@
+EyeQ dataset (28,792 fundus images; Good/Usable/Reject) is >1GB and is NOT stored in the repo.
+- EyeQ labels & split: https://github.com/HzFu/EyeQ
+- Source images: EyePACS (Kaggle Diabetic Retinopathy Detection)
+- External test set DRIMDB: https://www.kaggle.com/datasets/subhajournal/drimdb-diabetic-retinopathy-images-database
+Put these links in README.md (GitHub rule: files >10MB must be linked, not committed).

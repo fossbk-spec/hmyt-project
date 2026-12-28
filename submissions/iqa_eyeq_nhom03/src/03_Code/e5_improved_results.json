@@ -1,0 +1,14 @@
+{
+  "method": "reject_aware_focal_loss",
+  "config": {"gamma": 2.0, "reject_boost": 2.0},
+  "macro_f1": 0.7533,
+  "confusion_matrix": [[7918, 551, 2], [1221, 2924, 413], [221, 951, 2048]],
+  "per_class": {
+    "Good": {"sensitivity": 0.935, "specificity": 0.815},
+    "Usable": {"sensitivity": 0.642, "specificity": 0.872},
+    "Reject": {"sensitivity": 0.636, "specificity": 0.968}
+  },
+  "reject_leak": 1172,
+  "usable_to_good": 1221,
+  "n_test": 16249
+}
