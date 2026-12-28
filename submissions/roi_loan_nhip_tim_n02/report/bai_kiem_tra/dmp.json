@@ -1,0 +1,322 @@
+{
+  "$schema": "https://raw.githubusercontent.com/RDA-DMP-Common/RDA-DMP-Common-Standard/master/examples/JSON/JSON-schema/1.2/maDMP-schema-1.2.json",
+  "dmp": {
+    "title": "Data Management Plan (maDMP) — ET4248 Group N02: Multi-Label 12-Lead ECG Arrhythmia Classification on PTB-XL",
+    "description": "Machine-actionable Data Management Plan (RDA DMP Common Standard v1.2) corresponding to Section D2 of kiem_tra_lan_3.md for ET4248 Machine Learning in Healthcare, Topic 1.2 (roi_loan_nhip_tim), Group N02 (members: MSSV 20233789, 20233778). Covers PTB-XL v1.0.1 raw WFDB signals, derived record-wise lead-wise z-score 500 Hz ECG arrays, clinical features (age_z, sex), PyTorch checkpoints, quantitative evaluation caches, and reproducible source code.",
+    "language": "vie",
+    "created": "2026-12-21T10:00:00+07:00",
+    "modified": "2026-12-23T21:05:00+07:00",
+    "dmp_id": {
+      "identifier": "https://github.com/jater522005-ops/hmyt-project/blob/submissions/roi_loan_nhip_tim-n02/submissions/roi_loan_nhip_tim_n02/report/bai_kiem_tra/dmp.json",
+      "type": "url"
+    },
+    "contact": {
+      "contact_id": {
+        "identifier": "20233778",
+        "type": "other"
+      },
+      "mbox": "n02-20233778@et4248.hmyt.example.org",
+      "name": "MSSV 20233778 (Data Steward & Project Manager, Group N02)"
+    },
+    "contributor": [
+      {
+        "contributor_id": {
+          "identifier": "20233778",
+          "type": "other"
+        },
+        "mbox": "n02-20233778@et4248.hmyt.example.org",
+        "name": "MSSV 20233778 (Group N02)",
+        "role": [
+          "DataManager",
+          "ProjectManager",
+          "DataCurator"
+        ]
+      },
+      {
+        "contributor_id": {
+          "identifier": "20233789",
+          "type": "other"
+        },
+        "mbox": "n02-20233789@et4248.hmyt.example.org",
+        "name": "MSSV 20233789 (Group N02)",
+        "role": [
+          "Researcher",
+          "DataCurator",
+          "Producer"
+        ]
+      }
+    ],
+    "ethical_issues_exist": "yes",
+    "ethical_issues_description": "The project reuses the publicly available, HIPAA de-identified PTB-XL v1.0.1 12-lead ECG dataset (CC BY 4.0, approved for open publication by PTB Ethics Committee PTB-2020-1 per Wagner et al., 2020). No new patient data are collected. Specific residual re-identification risks for ECG data include: (1) free-text German/English/Swedish clinical strings in the report column, (2) rare multi-recording date/age/sex/site combinations for patients with 2-10 ECGs, and (3) biometric uniqueness of 500 Hz 12-lead ECG waveforms. Mitigations applied: free-text report, nurse, site, recording_date, height, and weight are excluded from model inputs; raw/derived patient data are blocked from Git via .gitignore; no patient records are sent to online AI services; student identities are anonymized to MSSV only on public repositories; all outputs carry a research-only non-clinical disclaimer.",
+    "ethical_issues_report": "https://doi.org/10.1038/s41597-020-0495-6",
+    "project": [
+      {
+        "title": "ET4248 Topic 1.2 (roi_loan_nhip_tim) — Multi-Label 12-Lead ECG Arrhythmia Classification using InceptionTime-BiGRU-Attention and Clinical Late Fusion",
+        "description": "End-to-end Zero-Data-Leakage biomedical machine learning pipeline on PTB-XL v1.0.1 classifying 5 diagnostic superclasses (NORM, MI, STTC, CD, HYP) with Exact-Parent Ablation, 95% Bootstrap CI (record-level and patient-clustered), Calibration/CITL/Slope, Decision Curve Analysis, and quantitative XAI (1D Grad-CAM, Lead Occlusion, Deletion Test).",
+        "start": "2026-09-07",
+        "end": "2026-12-31",
+        "project_id": [
+          {
+            "identifier": "https://github.com/jater522005-ops/ecg-arrhythmia-multilabel",
+            "type": "url"
+          }
+        ]
+      }
+    ],
+    "dataset": [
+      {
+        "title": "PTB-XL v1.0.1 Raw 12-Lead ECG Waveforms and Metadata (PhysioNet)",
+        "description": "Public open-access clinical ECG dataset containing 21,837 10-second 12-lead resting ECG recordings (500 Hz and 100 Hz) from 18,885 patients in PhysioNet WFDB format (.dat/.hea), accompanied by ptbxl_database.csv (28 columns, 6.28 MB), scp_statements.csv (71 SCP-ECG codes, 9.72 KB), SHA256SUMS.txt (87,353 entries), and LICENSE.txt.",
+        "type": "dataset",
+        "dataset_id": {
+          "identifier": "10.13026/x4td-x982",
+          "type": "doi"
+        },
+        "is_reused": true,
+        "issued": "2020-04-29",
+        "language": "eng",
+        "keyword": [
+          "ECG",
+          "12-lead",
+          "PTB-XL",
+          "WFDB",
+          "SCP-ECG",
+          "arrhythmia",
+          "multi-label classification"
+        ],
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "data_quality_assurance": [
+          "Verify original PhysioNet SHA-256 checksums via data/SHA256SUMS.txt (scp_statements.csv matches ad05b0b1fcae83bb...; documented local Windows CRLF/latin1 encoding drift on ptbxl_database.csv in KT3 Section D5).",
+          "Enforce patient-level split strictly via official strat_fold (Folds 1-8 train, Fold 9 val, Fold 10 test) with assert_patient_disjoint in src/data.py:30-48 and pytest unit tests (8/8 passed).",
+          "Quarantine all 532 ECGs from 324 patients having form/rhythm-only recordings unmapped to the 5 diagnostic superclasses."
+        ],
+        "metadata": [
+          {
+            "description": "PhysioNet WFDB (WaveForm DataBase) header/signal format (16-bit binary, 1 uV/LSB, physical unit mV, 500 Hz, standard 12-lead order I, II, III, aVR, aVL, aVF, V1-V6).",
+            "language": "eng",
+            "metadata_standard_id": {
+              "identifier": "https://physionet.org/physiotools/wag/header-5.htm",
+              "type": "url"
+            }
+          },
+          {
+            "description": "SCP-ECG diagnostic coding standard (ISO 11073-91064:2009) mapping 71 statements in scp_statements.csv to 5 diagnostic superclasses (NORM, MI, STTC, CD, HYP). HL7 FHIR, DICOM-ECG, LOINC, ICD-10, and SNOMED CT are not applied directly; EHR interoperability requires an external SCP-ECG to ICD-10/SNOMED CT mapping layer.",
+            "language": "eng",
+            "metadata_standard_id": {
+              "identifier": "https://www.iso.org/standard/44343.html",
+              "type": "url"
+            }
+          }
+        ],
+        "preservation_statement": "Raw PTB-XL v1.0.1 is permanently preserved by PhysioNet under persistent DOI 10.13026/x4td-x982. The local working copy under data/ is excluded from Git via .gitignore:192-196 and must remain read-only without redistribution in course repositories.",
+        "security_and_privacy": [
+          {
+            "title": "HIPAA De-identification and Exclusion of High-Risk Metadata",
+            "description": "PTB-XL is de-identified at source (pseudonymous patient_id/ecg_id, ages >= 90 grouped, recording_date randomly shifted per patient). Free-text report, nurse, site, recording_date, height, and weight are never fed to the ML model or uploaded to public Git or online AI tools."
+          }
+        ],
+        "technical_resource": [
+          {
+            "name": "wfdb Python package (4.3.1) and Python 3.12.14",
+            "description": "Used to read PhysioNet WFDB .dat/.hea 500 Hz waveforms and verify integrity."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "PTB-XL v1.0.1 PhysioNet Official Distribution (WFDB + CSV)",
+            "description": "21,837 12-lead ECG recordings (500 Hz and 100 Hz) plus metadata CSVs (~3.1 GB total).",
+            "access_url": "https://physionet.org/content/ptb-xl/1.0.1/",
+            "data_access": "open",
+            "byte_size": 3328599654,
+            "format": [
+              "application/octet-stream",
+              "text/csv",
+              "text/plain"
+            ],
+            "issued": "2020-04-29",
+            "host": {
+              "title": "PhysioNet",
+              "url": "https://physionet.org",
+              "geo_location": "US",
+              "pid_system": [
+                "doi"
+              ],
+              "support_versioning": "yes"
+            },
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2020-04-29"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Derived Preprocessed 500 Hz ECG Tensors and Zero-Leakage Clinical Features",
+        "description": "Derived modeling artifacts generated by notebooks/2_preprocessing.ipynb from PTB-XL v1.0.1: unfiltered record-wise lead-wise z-score 500 Hz ECG tensor (21837 x 5000 x 12 float32, 5.24 GB), index CSV with 5 binary superclass labels (SHA-256 2b41266147d9f028...), clinical features [age_z, sex] fit strictly on Train Fold 1-8 (mean=59.5167, std=16.8712; SHA-256 5991354f906b4fc8...), and normalization statistics JSON (SHA-256 4cede34b02368013...).",
+        "type": "dataset",
+        "dataset_id": {
+          "identifier": "https://github.com/jater522005-ops/ecg-arrhythmia-multilabel/blob/main/notebooks/2_preprocessing.ipynb",
+          "type": "url"
+        },
+        "is_reused": false,
+        "issued": "2026-11-18",
+        "language": "vie",
+        "keyword": [
+          "preprocessed ECG",
+          "z-score normalization",
+          "zero data leakage",
+          "unfiltered 500 Hz",
+          "clinical late fusion"
+        ],
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "data_quality_assurance": [
+          "Non-finite values (NaN/Inf) or constant channels (std < 1e-8) replaced with 0.0 and verified via np.isfinite checks in src/data.py:170-175.",
+          "age_z mean and std fit strictly on Train Fold 1-8 (n=17,005); 89 missing age values (0.41%) imputed with Train mean.",
+          "Unfiltered 500 Hz signal preserved intentionally to retain low-frequency ST-segment morphology (< 0.5 Hz) for MI/STTC, consistent with instructor agreement and Strodthoff et al. (2021, p. 1522).",
+          "Materialization guard (FORCE_REMATERIALIZE=False) prevents overwriting completed arrays with truncated temporary files."
+        ],
+        "preservation_statement": "Large derived arrays (5.24 GB .npy) are stored locally on the developer workstation (gitignored) and regenerated deterministically from raw PTB-XL v1.0.1 using notebooks/2_preprocessing.ipynb. Temporary files (*.tmp.npy) will be securely deleted after course defense while checksums and regeneration code remain preserved on GitHub for at least 2 years.",
+        "security_and_privacy": [
+          {
+            "title": "Exclusion from Public Git Repository",
+            "description": "All files under data/processed/ are excluded by .gitignore:192-196 so derived patient-level ECG tensors and metadata rows are never committed to public repositories."
+          }
+        ],
+        "technical_resource": [
+          {
+            "name": "NumPy 2.5.3, Pandas 3.0.6, SciPy 1.18.1, scikit-learn 1.9.1",
+            "description": "Software stack used for preprocessing, split auditing, and tabular feature normalization."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "Local Derived Preprocessed Bundle (data/processed/)",
+            "description": "ptbxl_recordwise_leadwise_zscore_500hz.npy (5.24 GB), index CSV (1.21 MB), clinical CSV (464.9 KB), stats JSON (259 B). Regenerable from raw PTB-XL v1.0.1.",
+            "data_access": "closed",
+            "byte_size": 5627968000,
+            "format": [
+              "application/octet-stream",
+              "text/csv",
+              "application/json"
+            ],
+            "available_until": "2027-01-31"
+          }
+        ]
+      },
+      {
+        "title": "Trained PyTorch Model Checkpoints and Quantitative Evaluation Caches",
+        "description": "Trained weights for Proposed InceptionBiGRUClassifier (inception_bigru_best.pt, 10.94 MB, 905,158 params, Epoch 12, SHA-256 a690be1e7013bf23...), Baseline 2 ResNet1DClassifier (resnet1d_ecg_baseline_best.pt, 818 KB, SHA-256 8bac058dfe80e329...), 5 Exact-Parent Ablation checkpoints (0.98-3.65 MB), and evaluation caches (baselines_eval_cache.json, ablation_results_cache.json, notebook4_predictions_cache.npz SHA-256 ddb03f3d432a4641..., notebook4_m4_cache.json, TensorBoard runs/ptbxl_m3).",
+        "type": "model",
+        "dataset_id": {
+          "identifier": "https://github.com/jater522005-ops/ecg-arrhythmia-multilabel/blob/main/notebooks/3_model_training_and_evaluation.ipynb",
+          "type": "url"
+        },
+        "is_reused": false,
+        "issued": "2026-11-18",
+        "language": "eng",
+        "keyword": [
+          "PyTorch checkpoint",
+          "InceptionTime",
+          "BiGRU",
+          "ablation study",
+          "evaluation cache"
+        ],
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "data_quality_assurance": [
+          "Fixed random seeds (SEED=42 for training/deletion test, default_rng(20260722) for Bootstrap B=2,000).",
+          "Live inference reproducibility verified on 2026-12-21 directly from raw WFDB + inception_bigru_best.pt on RTX 3050 (61.36 s, Test Fold 10 Macro AUROC = 0.9011, max delta <= 0.0005 vs float16 cache)."
+        ],
+        "preservation_statement": "Checkpoints exceed the 10 MB per-file course submission limit (inception_bigru_best.pt = 10.94 MB) and are therefore stored locally in models/checkpoints/ with SHA-256 hashes documented in KT3 and N02_phu_luc_bo_sung.md. For long-term public archiving, checkpoints can be published as GitHub Release assets or a Zenodo record with DOI.",
+        "technical_resource": [
+          {
+            "name": "PyTorch 2.5.1+cu121 on NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM)",
+            "description": "Training and inference runtime (~8.6 min/epoch for full 500 Hz training; 61.36 s for full Test Fold 10 inference from raw WFDB)."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "Local Checkpoints and Evaluation Cache Bundle (models/checkpoints/)",
+            "description": "PyTorch .pt weights, JSON metric caches, NPZ validation/test probability cache, and TensorBoard logs.",
+            "data_access": "shared",
+            "byte_size": 24000000,
+            "format": [
+              "application/octet-stream",
+              "application/json"
+            ],
+            "available_until": "2028-12-31"
+          }
+        ]
+      },
+      {
+        "title": "Reproducible Source Code, Jupyter Notebooks, Unit Tests, and Project Reports",
+        "description": "Publicly archived software pipeline (src/data.py, src/models.py, src/engine.py, src/test_training_components.py), 4 sequentially executed Jupyter Notebooks (1_eda.ipynb to 4_xai_and_results_visualization.ipynb), pinned requirements*.txt, docs/ai_disclosure_log.md, IEEE Final Report PDF, BibTeX references (10 Crossref-verified DOIs + WHO factsheet), slides, and bai_kiem_tra/ archive (KT1, KT2, KT3, maDMP).",
+        "type": "software",
+        "dataset_id": {
+          "identifier": "https://github.com/jater522005-ops/ecg-arrhythmia-multilabel",
+          "type": "url"
+        },
+        "is_reused": false,
+        "issued": "2026-12-23",
+        "language": "vie",
+        "keyword": [
+          "reproducible research",
+          "Jupyter Notebook",
+          "pytest",
+          "MIT License",
+          "XAI",
+          "FAIR"
+        ],
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "data_quality_assurance": [
+          "Automated unit testing via python -m pytest src -q (8/8 passed).",
+          "Course submission validation via scripts/validate_submission.py ([PASSED]) and scripts/review_project.py --milestone final --online (37 passed, 0 critical errors, 0 PHI/PII issues, 10/10 journal DOIs Crossref-verified).",
+          "Periodic milestone audit supervised by Data Steward (MSSV 20233778)."
+        ],
+        "preservation_statement": "Version-controlled permanently on GitHub (development repo and course submission fork) with full commit SHA provenance and synchronized with Google Drive (02 Report/Bai kiem tra/) under Single Source of Truth (SSoT) principles for at least 2 years.",
+        "security_and_privacy": [
+          {
+            "title": "Anonymized Author Identifiers and Secret Prevention",
+            "description": "All public commits, reports, and submission manifests use student IDs (20233789, 20233778) rather than personal full names; validate_submission.py verifies absence of .env/secrets and files > 10 MB."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "GitHub Course Submission Fork (submissions/roi_loan_nhip_tim_n02)",
+            "description": "Public Git repository containing source code, notebooks, reports, slides, and bai_kiem_tra/ archive.",
+            "access_url": "https://github.com/jater522005-ops/hmyt-project/tree/submissions/roi_loan_nhip_tim-n02/submissions/roi_loan_nhip_tim_n02",
+            "data_access": "open",
+            "format": [
+              "text/x-python",
+              "application/x-ipynb+json",
+              "text/markdown",
+              "application/json",
+              "application/pdf"
+            ],
+            "issued": "2026-12-23",
+            "host": {
+              "title": "GitHub",
+              "url": "https://github.com",
+              "geo_location": "US",
+              "pid_system": [
+                "url"
+              ],
+              "support_versioning": "yes"
+            },
+            "license": [
+              {
+                "license_ref": "https://opensource.org/licenses/MIT",
+                "start_date": "2026-11-18"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
