@@ -1,0 +1,281 @@
+% references.bib - Nhóm 06 - Ứng dụng học sâu trong phân vùng và phân loại xơ gan bằng ảnh MRI
+% Mỗi mục có trường "note" ghi mức độ đã kiểm chứng. Mục "chưa đủ tác giả" dùng "and others".
+
+% ======================= 1. Dữ liệu =======================
+@article{jha2025cirrmri600,
+  author  = {Jha, Debesh and Susladkar, Onkar Kishor and Gorade, Vandan and Keles, Elif and Antalek, Matthew and Seyithanoglu, Deniz and Cebeci, Timurhan and Aktas, Halil Ertugrul and Kartal, Gulbiz Dagoglu and Kaymakoglu, Sabahattin and Erturk, Sukru Mehmet and Velichko, Yuri and Ladner, Daniela and Borhani, Amir A. and Medetalibeyoglu, Alpay and Durak, Gorkem and Bagci, Ulas},
+  title   = {Large Scale {MRI} Collection and Segmentation of Cirrhotic Liver},
+  journal = {Scientific Data},
+  volume  = {12},
+  pages   = {896},
+  year    = {2025},
+  doi     = {10.1038/s41597-025-05201-7},
+  note    = {Bài công bố bộ dữ liệu CirrMRI600+. Danh sách tác giả lấy từ bản arXiv:2410.16296.}
+}
+
+@misc{bagci2025cirrmri600osf,
+  author       = {Bagci, Ulas and Durak, Gorkem and Aktas, Halil Ertugrul},
+  title        = {{CirrMRI600+}},
+  year         = {2025},
+  howpublished = {Open Science Framework},
+  doi          = {10.17605/OSF.IO/CUK24},
+  url          = {https://osf.io/cuk24/},
+  note         = {Kho dữ liệu CirrMRI600+ (ảnh T1W, T2W, mặt nạ gan, tệp CSV nhãn). Giấy phép: đối chiếu với LICENSE.txt trong gói dữ liệu.}
+}
+
+% ======================= 2. Bài báo gần nhất với đề tài =======================
+@misc{raju2026cirrguide,
+  author        = {Raju, Muntaqim Ahmed and Ma, Ruizhe},
+  title         = {{CirrGuide}: A Deep Cascaded Framework for Liver Cirrhosis Segmentation and Severity Classification from {T2}-Weighted {MRI}},
+  year          = {2026},
+  eprint        = {2609.14010},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2609.14010},
+  note          = {Bài tham chiếu chính (cùng CirrMRI600+ T2W, khoanh vùng gan rồi phân loại). Nhóm không tái hiện đúng pipeline này: nhóm dùng 4 lớp F0-F3 và mô hình lai DenseNet-121 + ViT-B/16.}
+}
+
+@article{gupta2026twostage,
+  author  = {Gupta, Pankaj and others},
+  title   = {Advanced liver fibrosis detection using a two-stage deep learning approach on standard {T2}-weighted {MRI}},
+  journal = {Abdominal Radiology},
+  volume  = {51},
+  number  = {4},
+  pages   = {1770--1782},
+  year    = {2026},
+  doi     = {10.1007/s00261-025-05160-y},
+  note    = {Công bố online 2025. Chưa đủ danh sách tác giả.}
+}
+
+@article{nowak2021detection,
+  author  = {Nowak, S. and others},
+  title   = {Detection of liver cirrhosis in standard {T2}-weighted {MRI} using deep transfer learning},
+  journal = {European Radiology},
+  volume  = {31},
+  pages   = {8807--8815},
+  year    = {2021},
+  doi     = {10.1007/s00330-021-07858-1},
+  note    = {Độ chính xác trên tập kiểm tra: 0,96 (có phân vùng gan) và 0,95 (không phân vùng). Chưa đủ danh sách tác giả.}
+}
+
+@misc{zeng2025stage,
+  author        = {Zeng, Jun and Jha, Debesh and Aktas, Ertugrul and Keles, Elif and Medetalibeyoglu, Alpay and Antalek, Matthew and Salanitri, Federica Proietto and Borhani, Amir A. and Ladner, Daniela P. and Durak, Gorkem and Bagci, Ulas},
+  title         = {Liver Cirrhosis Stage Estimation from {MRI} with Deep Learning},
+  year          = {2025},
+  eprint        = {2502.18225},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  url           = {https://arxiv.org/abs/2502.18225},
+  note          = {Phân loại 3 giai đoạn trên CirrMRI600+: 72,8% (T1W) và 63,8% (T2W).}
+}
+
+% ======================= 3. Các nghiên cứu liên quan =======================
+@article{liu2025merit,
+  author  = {Liu, Yuanye and Gao, Zheyao and Shi, Nannan and Wu, Fuping and Shi, Yuxin and Chen, Qingchao and Zhuang, Xiahai},
+  title   = {{MERIT}: Multi-view evidential learning for reliable and interpretable liver fibrosis staging},
+  journal = {Medical Image Analysis},
+  year    = {2025},
+  doi     = {10.1016/j.media.2025.103507},
+  note    = {Bản arXiv: 2405.02918 (2024). Số trang chưa kiểm chứng.}
+}
+
+@article{lilhore2025advanced,
+  author  = {Lilhore, Umesh Kumar and others},
+  title   = {Advanced Liver Fibrosis Detection and Classification Through Deep Learning-Driven Image Analysis},
+  journal = {International Journal of Computational Intelligence Systems},
+  year    = {2025},
+  doi     = {10.1007/s44196-025-01065-2},
+  note    = {Chưa đủ tác giả, tập và số trang.}
+}
+
+@article{luetkens2022alcoholic,
+  author  = {Luetkens, Julian A. and others},
+  title   = {Deep learning supports the differentiation of alcoholic and other-than-alcoholic cirrhosis based on {MRI}},
+  journal = {Scientific Reports},
+  volume  = {12},
+  pages   = {8297},
+  year    = {2022},
+  doi     = {10.1038/s41598-022-12410-2},
+  note    = {ResNet50: AUC 0,82; Accuracy 0,75. Chưa đủ danh sách tác giả.}
+}
+
+@article{yu2018scoring,
+  author  = {Yu, Yang and others},
+  title   = {Deep learning enables automated scoring of liver fibrosis stages},
+  journal = {Scientific Reports},
+  volume  = {8},
+  year    = {2018},
+  doi     = {10.1038/s41598-018-34300-2},
+  note    = {Ảnh mô học (không phải MRI). Chưa đủ tác giả và số bài.}
+}
+
+@article{yasaka2018liver,
+  author  = {Yasaka, Koichiro and others},
+  title   = {Liver Fibrosis: Deep Convolutional Neural Network for Staging by Using Gadoxetic Acid-enhanced Hepatobiliary Phase {MR} Images},
+  journal = {Radiology},
+  volume  = {287},
+  year    = {2018},
+  doi     = {10.1148/radiol.2017171928},
+  note    = {Chưa đủ tác giả và số trang.}
+}
+
+@article{hectors2021fully,
+  author  = {Hectors, Stefanie J. and others},
+  title   = {Fully automated prediction of liver fibrosis using deep learning analysis of gadoxetic acid-enhanced {MRI}},
+  journal = {European Radiology},
+  volume  = {31},
+  year    = {2021},
+  doi     = {10.1007/s00330-020-07475-4},
+  note    = {Chưa đủ tác giả và số trang.}
+}
+
+@misc{jagarapu2025dualbranch,
+  author       = {Jagarapu, Siva Tanay Akash and Kaata, Sashi Kiran and Bajpai, Shaily and others},
+  title        = {{DualBranchNetwork3D}: A Hybrid {CNN}--Swin Transformer Model for Automated Cirrhotic Liver Segmentation on {MRI}},
+  year         = {2025},
+  howpublished = {IEEE Xplore, arnumber 11293825},
+  url          = {https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11293825},
+  note         = {Chưa rõ tên hội nghị/tạp chí. Cần kiểm tra lại danh sách tác giả.}
+}
+
+% ======================= 4. Kiến trúc và phương pháp trong code =======================
+@inproceedings{ronneberger2015unet,
+  author    = {Ronneberger, Olaf and Fischer, Philipp and Brox, Thomas},
+  title     = {{U-Net}: Convolutional Networks for Biomedical Image Segmentation},
+  booktitle = {Medical Image Computing and Computer-Assisted Intervention (MICCAI)},
+  series    = {LNCS},
+  volume    = {9351},
+  pages     = {234--241},
+  year      = {2015},
+  doi       = {10.1007/978-3-319-24574-4_28}
+}
+
+@inproceedings{he2016resnet,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {770--778},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.90},
+  note      = {Tài liệu kiến trúc ResNet (bộ mã hóa ResNet-34 của U-Net).}
+}
+
+@inproceedings{huang2017densenet,
+  author    = {Huang, Gao and Liu, Zhuang and van der Maaten, Laurens and Weinberger, Kilian Q.},
+  title     = {Densely Connected Convolutional Networks},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {2261--2269},
+  year      = {2017},
+  doi       = {10.1109/CVPR.2017.243}
+}
+
+@inproceedings{dosovitskiy2021vit,
+  author    = {Dosovitskiy, Alexey and others},
+  title     = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2010.11929}
+}
+
+@inproceedings{loshchilov2019adamw,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1711.05101}
+}
+
+@inproceedings{deng2009imagenet,
+  author    = {Deng, Jia and Dong, Wei and Socher, Richard and Li, Li-Jia and Li, Kai and Fei-Fei, Li},
+  title     = {{ImageNet}: A large-scale hierarchical image database},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {248--255},
+  year      = {2009},
+  doi       = {10.1109/CVPR.2009.5206848},
+  note      = {Nguồn trọng số tiền huấn luyện và thống kê chuẩn hóa mean/std.}
+}
+
+@incollection{zuiderveld1994clahe,
+  author    = {Zuiderveld, Karel},
+  title     = {Contrast Limited Adaptive Histogram Equalization},
+  booktitle = {Graphics Gems IV},
+  editor    = {Heckbert, Paul S.},
+  publisher = {Academic Press},
+  pages     = {474--485},
+  year      = {1994}
+}
+
+@article{jiang2021layercam,
+  author  = {Jiang, Peng-Tao and Zhang, Chang-Bin and Hou, Qibin and Cheng, Ming-Ming and Wei, Yunchao},
+  title   = {{LayerCAM}: Exploring Hierarchical Class Activation Maps for Localization},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {30},
+  pages   = {5875--5888},
+  year    = {2021},
+  doi     = {10.1109/TIP.2021.3089943}
+}
+
+@inproceedings{abnar2020rollout,
+  author    = {Abnar, Samira and Zuidema, Willem},
+  title     = {Quantifying Attention Flow in Transformers},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {4190--4197},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.385}
+}
+
+% ======================= 5. Chỉ số đánh giá =======================
+@article{dice1945measures,
+  author  = {Dice, Lee R.},
+  title   = {Measures of the Amount of Ecologic Association Between Species},
+  journal = {Ecology},
+  volume  = {26},
+  number  = {3},
+  pages   = {297--302},
+  year    = {1945},
+  doi     = {10.2307/1932409}
+}
+
+@article{cohen1968weighted,
+  author  = {Cohen, Jacob},
+  title   = {Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit},
+  journal = {Psychological Bulletin},
+  volume  = {70},
+  number  = {4},
+  pages   = {213--220},
+  year    = {1968},
+  doi     = {10.1037/h0026256},
+  note    = {Cơ sở của Quadratic Weighted Kappa (QWK).}
+}
+
+% ======================= 6. Hướng dẫn báo cáo và minh bạch =======================
+@article{collins2024tripodai,
+  author  = {Collins, Gary S. and others},
+  title   = {{TRIPOD+AI} statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods},
+  journal = {BMJ},
+  volume  = {385},
+  pages   = {e078378},
+  year    = {2024},
+  doi     = {10.1136/bmj-2023-078378}
+}
+
+@article{moons2025probastai,
+  author  = {Moons, Karel G. M. and others},
+  title   = {{PROBAST+AI}: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods},
+  journal = {BMJ},
+  volume  = {388},
+  pages   = {e082505},
+  year    = {2025},
+  doi     = {10.1136/bmj-2024-082505}
+}
+
+@article{gebru2021datasheets,
+  author  = {Gebru, Timnit and others},
+  title   = {Datasheets for datasets},
+  journal = {Communications of the ACM},
+  volume  = {64},
+  number  = {12},
+  pages   = {86--92},
+  year    = {2021},
+  doi     = {10.1145/3458723}
+}
