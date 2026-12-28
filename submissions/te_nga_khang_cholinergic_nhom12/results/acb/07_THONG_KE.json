@@ -1,0 +1,35 @@
+{
+  "source": "Aging Brain Care - ACB Scale 2012 Update",
+  "source_url": "https://www.hii.iu.edu/resources/anticholinergic-cognitive-burden-scale.pdf",
+  "snapshot_utc": "2026-12-20T23:47:56.376791+00:00",
+  "rxnorm_snapshot_sha256": "a19f40f2c5b7d14a242fb8dda02fa1795e15a475c38f85b5030d3d6597695597",
+  "pdf_sha256": "d31a6829cac49a792cac66a93fcbb7a57ac76a1df3ffdede43768dd4ef07de24",
+  "n_acb_table_ingredients": 99,
+  "n_catalog_drug_names": 27926,
+  "n_catalog_queried": 12705,
+  "catalog_status_count": {
+    "NOT_LISTED_IN_ACB_2012": 3870,
+    "ACB_LISTED": 211,
+    "PENDING_RXNORM_QC": 23845
+  },
+  "rxnorm_mapping_status_count": {
+    "RXNORM_MAPPED": 4081,
+    "NO_RXNORM_MATCH": 8161,
+    "REVIEW_AMBIGUOUS": 45,
+    "API_ERROR": 10,
+    "REVIEW_BRAND_OR_PRODUCT": 272,
+    "REVIEW_COMBINATION": 134,
+    "REVIEW_MULTIPLE_RXCUI": 2,
+    "NOT_QUERIED": 15221
+  },
+  "baseline_rows_by_acb_status": {
+    "FULLY_MAPPED_TO_ACB_SCALE": 304547,
+    "PARTIAL_UNRESOLVED": 38403
+  },
+  "baseline_rows": 342950,
+  "source_drug_rows": 1710030,
+  "medication_rows_missing_id": 0,
+  "components_missing_name": 0,
+  "components_not_in_catalog": 0,
+  "note": "Exact generic-name matching; synonyms, combination products and ambiguous mappings require QC. NOT_LISTED contributes no points in this scale, not proof of no anticholinergic activity. Unresolved names leave total blank. All reported drugs included, deduplicated by verified ingredient within primaryid+caseid. Baseline rows preserved without retraining. Snapshot may be incomplete; not a final clinical exposure measure."
+}
