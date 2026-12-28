@@ -15,7 +15,7 @@ submissions/roi_loan_nhip_tim_n02/
 │   ├── 2_preprocessing.ipynb                # Tạo nhãn, kiểm tra split, chuẩn hóa ECG/clinical
 │   ├── 3_model_training_and_evaluation.ipynb # Dataset, model, train/validation/test, ablation và tối ưu ngưỡng
 │   └── 4_xai_and_results_visualization.ipynb # Trực quan hóa kết quả (ROC/PR, Calibration, Fairness) và XAI (1D Grad-CAM, Lead Occlusion)
-├── references/                              # 10/10 bài báo tham khảo PDF ([2]–[11]) + README.md đối chiếu 10/[11]
+├── references/                              # 10 PDF bài báo y văn ([2]–[11]) + README.md đối chiếu đủ 11/11 (gồm [1] trang web tham khảo WHO)
 ├── report/
 │   ├── bai_kiem_tra/                        # Hồ sơ tổng hợp 3 bài kiểm tra (KT1, KT2 gốc, KT3, maDMP)
 │   │   ├── README.md
@@ -27,7 +27,7 @@ submissions/roi_loan_nhip_tim_n02/
 │   ├── 15.12_N02_Final_Report.pdf           # Bài báo IEEE bản final (đồng bộ .docx/.pdf)
 │   ├── N02_Bai_kiem_tra_gop_KT1_KT2_KT3.pdf # File gộp 3 bài kiểm tra KT1 + KT2 + KT3
 │   ├── N02_Phu_luc_FAIR_TRIPOD_PROBAST.pdf  # Phụ lục FAIR, TRIPOD+AI, PROBAST+AI & CITL/Slope/DCA
-│   └── references.bib                       # Danh mục 10 trích dẫn bài báo khoa học BibTeX (10/10 DOI Crossref)
+│   └── references.bib                       # Danh mục đủ 11/11 trích dẫn BibTeX (10 bài báo y văn có DOI Crossref + [1] trang web tham khảo WHO)
 ├── slides/
 │   ├── roi_loan_nhip_tim_n02_slides.pptx    # Slide bản final (.pptx)
 │   └── roi_loan_nhip_tim_n02_slides.pdf     # Slide bản final (.pdf, xuất trực tiếp từ .pptx)
