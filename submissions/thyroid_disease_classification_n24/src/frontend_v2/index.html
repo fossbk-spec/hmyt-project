@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thyroid-CDSS — Không gian Hỗ trợ Quyết định Lâm sàng</title>
+  <link rel="stylesheet" href="./styles.css?v=20261128_polish" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       FROSTED GLASS NAVIGATION HEADER
+       ==================================================================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-icon" title="Thyroid Clinical Decision Support">
+        <svg class="section-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>
+          Thyroid-CDSS
+          <span class="version-pill">Lâm sàng &amp; Nghiên cứu</span>
+        </h1>
+        <p class="subtitle">Hệ thống hỗ trợ phân loại suy giáp dựa trên C5.0, Machine Learning, Hybrid RAG và Gemini</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span id="healthBadge" class="badge badge-neutral">
+        <svg class="section-icon status-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3C7.03 3 2.62 5.06.01 8.41L12 23 23.99 8.41C21.38 5.06 16.97 3 12 3zm0 3.5c3.55 0 6.78 1.45 9.15 3.8L12 21.3 2.85 10.3C5.22 7.95 8.45 6.5 12 6.5z"/>
+        </svg>
+        <span class="status-dot offline"></span>
+        <span>Đang kiểm tra...</span>
+      </span>
+      <button id="checkHealthBtn" class="btn btn-secondary btn-sm" type="button">
+        Kiểm tra
+      </button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       CLINICAL DISCLAIMER BANNER
+       ==================================================================== -->
+  <aside class="disclaimer-strip">
+    <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+    </svg>
+    <span>Hệ thống phục vụ mục đích nghiên cứu và học tập lâm sàng, không thay thế chẩn đoán hoặc chỉ định điều trị của bác sĩ chuyên khoa.</span>
+  </aside>
+
+  <!-- ====================================================================
+       MAIN TWO-COLUMN WORKSPACE
+       ==================================================================== -->
+  <main class="layout">
+
+    <!-- CỘT TRÁI: KHẢO SÁT BỆNH NHÂN (PATIENT ASSESSMENT) -->
+    <aside class="intake-column">
+      <section class="glass-panel" id="intakePanel">
+        <div class="panel-header">
+          <h2>
+            <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.4c0-2 4-3.1 6-3.1s6 1.1 6 3.1V19z"/>
+            </svg>
+            Thông tin ca bệnh
+          </h2>
+        </div>
+
+        <!-- Quick Preset Selector -->
+        <div class="preset-box">
+          <label for="sampleCaseSelect">Ca bệnh mẫu đối chiếu:</label>
+          <select id="sampleCaseSelect">
+            <option value="">-- Chọn ca bệnh mẫu --</option>
+            <option value="primary">Ca 1: Suy giáp nguyên phát (Primary)</option>
+            <option value="compensated">Ca 2: Suy giáp bù (Compensated)</option>
+            <option value="negative">Ca 3: Bình giáp (Negative)</option>
+            <option value="secondary">Ca 4: Nghi ngờ suy giáp trung ương (DEC-004)</option>
+          </select>
+        </div>
+
+        <form id="patientForm" novalidate>
+          <!-- Nhóm Xét nghiệm huyết thanh -->
+          <div class="section-caption">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 2v2h1v7.17l-3.5 5.83C5.9 18.04 6.64 20 8.21 20h7.58c1.57 0 2.31-1.96 1.71-3l-3.5-5.83V4h1V2H9zm2 10.5V4h2v8.5l3 5H8l3-5z"/>
+            </svg>
+            Chỉ số xét nghiệm huyết thanh
+          </div>
+          <div class="grid-2">
+            <div class="input-field">
+              <div class="input-field-label">
+                <span>TSH</span>
+                <span class="input-field-unit">mU/L</span>
+              </div>
+              <div class="input-wrapper">
+                <input name="TSH" type="number" step="0.01" value="85.0" required />
+              </div>
+              <div class="ref-hint">Tham chiếu: 0.4 – 4.0 mU/L</div>
+            </div>
+
+            <div class="input-field">
+              <div class="input-field-label">
+                <span>TT4</span>
+                <span class="input-field-unit">nmol/L</span>
+              </div>
+              <div class="input-wrapper">
+                <input name="TT4" type="number" step="0.1" value="25.0" required />
+              </div>
+              <div class="ref-hint">Tham chiếu: 60 – 150 nmol/L</div>
+            </div>
+
+            <div class="input-field">
+              <div class="input-field-label">
+                <span>FTI</span>
+                <span class="input-field-unit">chỉ số</span>
+              </div>
+              <div class="input-wrapper">
+                <input name="FTI" type="number" step="0.1" value="26.3" />
+              </div>
+              <div class="ref-hint">Tham chiếu: 65 – 150</div>
+            </div>
+
+            <div class="input-field">
+              <div class="input-field-label">
+                <span>T3</span>
+                <span class="input-field-unit">nmol/L</span>
+              </div>
+              <div class="input-wrapper">
+                <input name="T3" type="number" step="0.01" value="0.7" />
+              </div>
+              <div class="ref-hint">Tham chiếu: 1.2 – 3.1 nmol/L</div>
+            </div>
+
+            <div class="input-field" style="grid-column: 1 / -1;">
+              <div class="input-field-label">
+                <span>T4U</span>
+                <span class="input-field-unit">hệ số hấp thu</span>
+              </div>
+              <div class="input-wrapper">
+                <input name="T4U" type="number" step="0.01" value="0.95" />
+              </div>
+              <div class="ref-hint">Tham chiếu: 0.8 – 1.3</div>
+            </div>
+          </div>
+
+          <!-- Nhóm Nhân khẩu học -->
+          <div class="section-caption">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            Thông tin nhân khẩu học
+          </div>
+          <div class="grid-2">
+            <div class="input-field">
+              <div class="input-field-label"><span>Tuổi</span></div>
+              <div class="input-wrapper">
+                <input name="age" type="number" min="1" max="120" value="60" required />
+              </div>
+            </div>
+
+            <div class="input-field">
+              <div class="input-field-label"><span>Giới tính</span></div>
+              <div class="input-wrapper">
+                <select name="sex" class="standard-select">
+                  <option value="F" selected>Nữ (F)</option>
+                  <option value="M">Nam (M)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nhóm Tiền sử & Cờ lâm sàng (Có thể thu gọn) -->
+          <details class="collapsible-history" open>
+            <summary class="collapsible-summary">
+              <span class="section-caption" style="margin: 0;">
+                <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 8c-.55 0-1-.45-1-1V5c0-1.66-1.34-3-3-3s-3 1.34-3 3v2c0 .55-.45 1-1 1s-1-.45-1-1V5c0-2.76 2.24-5 5-5s5 2.24 5 5v2c0 .55-.45 1-1 1zm-9 6c0 3.31 2.69 6 6 6s6-2.69 6-6v-3h-2v3c0 2.21-1.79 4-4 4s-4-1.79-4-4v-3H8v3zm10 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+                </svg>
+                Tiền sử &amp; Triệu chứng lâm sàng
+              </span>
+              <span class="toggle-icon">▼</span>
+            </summary>
+            <div class="checkbox-grid" style="margin-top: 10px;">
+              <label class="chk-tile"><input name="thyroid_surgery" type="checkbox" /> Phẫu thuật giáp</label>
+              <label class="chk-tile"><input name="on_thyroxine" type="checkbox" /> Đang dùng T4</label>
+              <label class="chk-tile"><input name="query_hypothyroid" type="checkbox" checked /> Nghi suy giáp</label>
+              <label class="chk-tile"><input name="sick" type="checkbox" /> Bệnh cấp tính</label>
+              <label class="chk-tile"><input name="pregnant" type="checkbox" /> Đang mang thai</label>
+              <label class="chk-tile"><input name="lithium" type="checkbox" /> Dùng Lithium</label>
+              <label class="chk-tile"><input name="goitre" type="checkbox" /> Bướu cổ</label>
+              <label class="chk-tile"><input name="hypopituitary" type="checkbox" /> Suy tuyến yên</label>
+            </div>
+          </details>
+
+          <!-- Chế độ giải thích (Ẩn khỏi giao diện chính theo thiết kế UX, mặc định auto) -->
+          <div class="hidden" style="display: none;" aria-hidden="true">
+            <select id="modeSelect" name="explanation_mode">
+              <option value="auto" selected>Tự động (Auto)</option>
+              <option value="cloud">Gemini Cloud (gemini-3.1-flash-lite)</option>
+              <option value="template">Template tất định (0 token, tức thì)</option>
+            </select>
+            <input type="hidden" id="explanationMode" name="explanationMode" value="auto" />
+          </div>
+
+          <!-- Nút hành động chính -->
+          <div class="form-actions">
+            <button id="runAnalysisBtn" class="btn btn-primary" type="submit">
+              <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              Phân tích ca bệnh
+            </button>
+            <button id="cancelAnalysisBtn" class="btn btn-danger" type="button" disabled>Hủy</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+
+    <!-- CỘT PHẢI: KHÔNG GIAN LÂM SÀNG & TABS (CLINICAL WORKSPACE) -->
+    <section class="workspace-column">
+
+      <!-- BANNER CẢNH BÁO AN TOÀN LÂM SÀNG DEC-004 (XUYÊN SUỐT) -->
+      <article id="overrideBanner" class="override-banner hidden">
+        <div class="override-header">
+          <span class="override-badge">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v6h-2V7zm1 10.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/>
+            </svg>
+            Cảnh báo An toàn Lâm sàng (DEC-004)
+          </span>
+          <h3 class="override-title" id="overrideTitle">Nghi ngờ suy giáp trung ương — Cần đánh giá thêm</h3>
+        </div>
+        <div class="override-content" id="overrideContent">
+          Phát hiện bất thường sinh hóa: TSH trong giới hạn bình thường (TSH &le; 6.0 mU/L) nhưng TT4 hoặc FTI giảm thấp. Bệnh cảnh này không phù hợp với suy giáp nguyên phát mà gợi ý suy giáp trung ương (tổn thương tuyến yên hoặc vùng dưới đồi) theo Hướng dẫn ETA 2018 (PMC6198777).
+        </div>
+        <div class="override-audit-box">
+          <div class="override-audit-title">
+            <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+            Chi tiết mô hình &amp; Giới hạn ngoài phạm vi
+          </div>
+          <div id="overrideAuditText" style="color: var(--text-muted);">
+            Bộ quy tắc C5.0 phân loại nhãn <strong>negative (bình giáp)</strong> theo Luật #5 (TSH &le; 6.0 mU/L). Lưu ý: Suy giáp trung ương nằm ngoài phạm vi phân loại của mô hình 3 lớp. Nhãn negative chỉ thể hiện không có suy giáp nguyên phát, KHÔNG đồng nghĩa với tình trạng bình giáp hoàn toàn.
+          </div>
+        </div>
+      </article>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="tabs-nav" aria-label="Thanh điều hướng kết quả">
+        <button class="tab-btn active" data-tab="tab-overview" type="button">
+          <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+          </svg>
+          Kết quả phân tích
+        </button>
+        <button class="tab-btn" data-tab="tab-explanation" type="button">
+          <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          Hiểu về kết quả
+        </button>
+        <button class="tab-btn" data-tab="tab-model" type="button">
+          <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/><path d="M4 19h16v2H4z"/>
+          </svg>
+          Chi tiết mô hình &amp; SHAP
+        </button>
+        <button class="tab-btn" data-tab="tab-evidence" type="button">
+          <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+          </svg>
+          Y văn tham khảo
+          <span id="evidenceCountBadge" class="tab-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: TỔNG QUAN (OVERVIEW / RESULTS) -->
+      <div id="tab-overview" class="tab-pane active">
+        <!-- Khung kết luận lâm sàng tiêu chuẩn -->
+        <div id="standardAssessmentBanner" class="final-assessment-banner negative hidden">
+          <div>
+            <div class="banner-caption">
+              <svg class="section-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              Kết quả phân tích &amp; Đánh giá lâm sàng
+            </div>
+            <div id="finalAssessmentText" class="final-assessment-title">Chưa phân tích ca bệnh</div>
+          </div>
+          <span id="assessmentBadge" class="badge badge-neutral">—</span>
+        </div>
+
+        <!-- Thẻ tóm tắt các thông số quan trọng -->
+        <div class="glass-panel" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <h3>
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 2v2h1v7.17l-3.5 5.83C5.9 18.04 6.64 20 8.21 20h7.58c1.57 0 2.31-1.96 1.71-3l-3.5-5.83V4h1V2H9zm2 10.5V4h2v8.5l3 5H8l3-5z"/>
+              </svg>
+              Tóm tắt chỉ số xét nghiệm chính
+            </h3>
+            <span id="analysisIdBadge" class="badge badge-neutral" style="font-family: monospace;">Chưa phân tích</span>
+          </div>
+          <div id="keyLabsSummary" class="key-labs-grid">
+            <div class="key-lab-card">
+              <span class="key-lab-name">TSH</span>
+              <span id="overviewTshVal" class="key-lab-val">—</span>
+              <span class="key-lab-ref">0.4 – 4.0 mU/L</span>
+            </div>
+            <div class="key-lab-card">
+              <span class="key-lab-name">TT4</span>
+              <span id="overviewTt4Val" class="key-lab-val">—</span>
+              <span class="key-lab-ref">60 – 150 nmol/L</span>
+            </div>
+            <div class="key-lab-card">
+              <span class="key-lab-name">FTI</span>
+              <span id="overviewFtiVal" class="key-lab-val">—</span>
+              <span class="key-lab-ref">65 – 150</span>
+            </div>
+            <div class="key-lab-card">
+              <span class="key-lab-name">T3</span>
+              <span id="overviewT3Val" class="key-lab-val">—</span>
+              <span class="key-lab-ref">1.2 – 3.1 nmol/L</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nhận định sơ bộ -->
+        <div class="glass-panel">
+          <div class="card-header">
+            <h3>
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              Nhận định sơ bộ
+            </h3>
+            <span id="overviewStatusBadge" class="badge badge-neutral">Sẵn sàng</span>
+          </div>
+          <div id="overviewBriefText" class="overview-brief">
+            Nhấn <strong>"Phân tích ca bệnh"</strong> ở cột bên trái để hệ thống tiến hành kiểm tra quy tắc lâm sàng C5.0, mô hình Machine Learning và truy xuất y văn hỗ trợ.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: GIẢI THÍCH (EXPLANATION - ORIGINAL GEMINI REPORT) -->
+      <div id="tab-explanation" class="tab-pane">
+        <div class="glass-panel">
+          <div class="card-header">
+            <h3>
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+              </svg>
+              Hiểu về kết quả (Báo cáo diễn giải lâm sàng)
+            </h3>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span id="genModeBadge" class="badge badge-neutral">—</span>
+              <span id="draftIndicator" class="badge badge-neutral">Sẵn sàng</span>
+              <button id="toggleExpandReportBtn" class="btn btn-secondary btn-sm" type="button" style="display: none;">
+                Thu gọn
+              </button>
+            </div>
+          </div>
+          <div id="explanationOutput" class="explanation-body natural-expand">
+            <div class="empty-placeholder">Chưa có báo cáo giải thích. Nhấn "Phân tích ca bệnh" để bắt đầu.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CHI TIẾT MÔ HÌNH (MODEL DETAILS) -->
+      <div id="tab-model" class="tab-pane">
+        <div class="glass-panel" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <h3>
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+              </svg>
+              Đối chiếu thuật toán (C5.0 &amp; Machine Learning)
+            </h3>
+            <span id="consistencyBadge" class="badge badge-neutral">UNVERIFIED</span>
+          </div>
+          <div class="dual-engine-split">
+            <div class="engine-box">
+              <div class="engine-name">Rule Engine (C5.0)</div>
+              <div id="c5ClassValue" class="engine-class">—</div>
+              <div id="c5MetaValue" class="engine-meta">Chưa kích hoạt</div>
+            </div>
+            <div class="engine-box">
+              <div class="engine-name">Machine Learning</div>
+              <div id="mlClassValue" class="engine-class">—</div>
+              <div id="mlMetaValue" class="engine-meta">Chưa dự đoán</div>
+            </div>
+          </div>
+          
+          <div class="section-caption">
+            <svg class="section-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/><path d="M4 19h16v2H4z"/>
+            </svg>
+            Xác suất phân lớp Machine Learning
+          </div>
+          <div id="mlProbsContainer" class="probs-bars">
+            <div class="empty-placeholder">Chưa có xác suất phân lớp.</div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="card-header">
+            <h3>
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/><path d="M4 19h16v2H4z"/>
+              </svg>
+              Yếu tố ảnh hưởng đến dự đoán (SHAP)
+            </h3>
+            <span class="badge badge-neutral">Top Contributors</span>
+          </div>
+          <div id="featuresContainer" class="features-list">
+            <div class="empty-placeholder">Chưa có dữ liệu đóng góp đặc trưng.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Y VĂN THAM KHẢO (EVIDENCE & CITATIONS) -->
+      <div id="tab-evidence" class="tab-pane">
+        <div class="glass-panel">
+          <div class="card-header">
+            <h3>
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+              </svg>
+              Tài liệu y văn trích dẫn từ kho tri thức RAG
+            </h3>
+            <span id="citationsCountBadge" class="badge badge-neutral">0 nguồn</span>
+          </div>
+          <div id="citationsList" class="citations-list">
+            <div class="empty-placeholder">Chưa có trích đoạn y văn từ kho tri thức RAG.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           CARD ĐỘC LẬP: CÙNG TÌM HIỂU THÊM (INDEPENDENT FOLLOW-UP CHATBOX)
+           ================================================================ -->
+      <section class="glass-panel chat-section" id="chatSection">
+        <div class="chat-header">
+          <div>
+            <h3 class="chat-title">
+              <svg class="section-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+              </svg>
+              Cùng tìm hiểu thêm
+            </h3>
+            <p class="chat-subtitle">Trao đổi về ca bệnh bạn vừa phân tích.</p>
+          </div>
+          <div class="chat-actions">
+            <button id="stopChatBtn" class="btn btn-secondary btn-sm" type="button" style="display: none;">
+              ⏹ Dừng trả lời
+            </button>
+            <button id="clearChatBtn" class="btn btn-secondary btn-sm" type="button" title="Xóa lịch sử trao đổi">
+              Xóa hội thoại
+            </button>
+          </div>
+        </div>
+
+        <!-- Gợi ý câu hỏi nhanh -->
+        <div class="quick-questions-wrapper">
+          <span class="quick-questions-label">Gợi ý câu hỏi:</span>
+          <div class="quick-questions-list">
+            <button class="quick-q-pill" type="button">Vì sao các chỉ số này bất thường?</button>
+            <button class="quick-q-pill" type="button">Cần xét nghiệm thêm gì?</button>
+            <button class="quick-q-pill" type="button">Hướng điều trị thường gặp là gì?</button>
+            <button class="quick-q-pill" type="button">Nguồn y văn nào hỗ trợ kết quả?</button>
+          </div>
+        </div>
+
+        <!-- Ô nhập câu hỏi -->
+        <form id="chatForm" class="chat-input-form">
+          <div class="chat-input-wrapper">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Nhập câu hỏi của bạn..."
+              disabled
+              autocomplete="off"
+            />
+            <button id="sendChatBtn" class="btn btn-primary chat-send-btn" type="submit" disabled title="Gửi câu hỏi">
+              <svg class="section-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Container lịch sử trao đổi (hiển thị trực tiếp bên dưới ô nhập) -->
+        <div id="chatMessagesContainer" class="chat-messages-container">
+          <div id="chatEmptyPlaceholder" class="chat-empty-state">
+            Phân tích ca bệnh để bắt đầu trao đổi chi tiết cùng trợ lý lâm sàng.
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Backward-compatible alert box (ẩn) -->
+  <div id="clinicalAlertBox" class="hidden"></div>
+
+  <script src="./app.js?v=20261128_polish"></script>
+</body>
+</html>

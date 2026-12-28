@@ -1,0 +1,1351 @@
+/* ==========================================================================
+   THYROID-CDSS v2 — HUMAN-CENTERED CLINICAL WORKSPACE DESIGN SYSTEM
+   Soft Glassmorphism · Apple-inspired Minimalism · Sage Green Palette
+   ========================================================================== */
+
+:root {
+  /* Bảng màu Sage Green Clinical */
+  --bg-base: #F0F5F1;
+  --soft-mint: #DCECE2;
+  --sage-green: #A8C9B6;
+  --sage-border: rgba(168, 201, 182, 0.45);
+  --primary: #286653;
+  --primary-hover: #1E4E3F;
+  --primary-light: rgba(40, 102, 83, 0.08);
+  --foreground: #18352D;
+  --text-muted: #4A635A;
+  --text-dim: #607D6E;
+
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-hover: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 30px rgba(31, 61, 45, 0.05), 0 1px 3px rgba(31, 61, 45, 0.03);
+  --glass-shadow-hover: 0 12px 36px rgba(31, 61, 45, 0.08), 0 2px 6px rgba(31, 61, 45, 0.05);
+
+  /* Trạng thái phân loại lâm sàng */
+  --status-primary-bg: rgba(239, 68, 68, 0.10);
+  --status-primary-text: #991B1B;
+  --status-primary-border: rgba(239, 68, 68, 0.25);
+
+  --status-compensated-bg: rgba(245, 158, 11, 0.10);
+  --status-compensated-text: #B45309;
+  --status-compensated-border: rgba(245, 158, 11, 0.25);
+
+  --status-negative-bg: rgba(40, 102, 83, 0.10);
+  --status-negative-text: #1E4E3F;
+  --status-negative-border: rgba(40, 102, 83, 0.25);
+
+  /* Cảnh báo Clinical Safety Override DEC-004 */
+  --override-bg: rgba(255, 247, 237, 0.94);
+  --override-border: #F97316;
+  --override-title: #C2410C;
+  --override-text: #7C2D12;
+  --override-shadow: 0 10px 32px rgba(234, 88, 12, 0.10);
+
+  /* Chat Variables */
+  --chat-user-bg: #DCECE2;
+  --chat-user-text: #18352D;
+  --chat-assistant-bg: rgba(255, 255, 255, 0.90);
+  --chat-assistant-border: rgba(40, 102, 83, 0.12);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(168, 201, 182, 0.55), transparent 45%),
+    radial-gradient(ellipse at 10% 90%, rgba(220, 236, 226, 0.8), transparent 50%),
+    var(--bg-base);
+  min-height: 100vh;
+  color: var(--foreground);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   SUBTLE HEALTHCARE BACKGROUND PATTERN
+   Lightweight, delicate ECG heartbeat rhythm & faint medical cross motif (3.5% opacity)
+   Evoking a calm clinical atmosphere while preserving contrast and Sage Green aesthetics
+   ========================================================================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60h45l4-15 6 30 5-22 4 7h56' fill='none' stroke='%23286653' stroke-width='1.2' stroke-opacity='0.038' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M90 20v14m-7-7h14' stroke='%23286653' stroke-width='1.5' stroke-opacity='0.035' stroke-linecap='round'/%3E%3Cpath d='M30 80v14m-7-7h14' stroke='%23286653' stroke-width='1.5' stroke-opacity='0.035' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+}
+
+/* ==========================================================================
+   FROSTED GLASS NAVIGATION HEADER
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 2px 16px rgba(31, 61, 45, 0.03);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--primary), #1B4538);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(40, 102, 83, 0.2);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.version-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--soft-mint);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.subtitle {
+  margin: 1px 0 0;
+  font-size: 0.80rem;
+  color: var(--text-dim);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.api-control-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(240, 245, 241, 0.85);
+  border: 1px solid var(--sage-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.80rem;
+}
+
+.api-label {
+  color: var(--text-dim);
+  font-size: 0.76rem;
+}
+
+.api-control-box input {
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  font-family: monospace;
+  font-size: 0.82rem;
+  width: 170px;
+  outline: none;
+}
+
+/* ==========================================================================
+   DISCLAIMER BANNER
+   ========================================================================== */
+.disclaimer-strip {
+  background: rgba(220, 236, 226, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sage-border);
+  padding: 8px 32px;
+  font-size: 0.80rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   MAIN DUAL-COLUMN WORKSPACE
+   ========================================================================== */
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  padding: 24px 32px 48px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}
+
+/* ==========================================================================
+   GLASSMOPHISM CARDS & PANELS
+   ========================================================================== */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  padding: 20px;
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.panel-header, .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(40, 102, 83, 0.08);
+}
+
+.panel-header h2, .card-header h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  color: currentColor;
+  transition: var(--transition-smooth);
+}
+
+.panel-header h2 .section-icon,
+.card-header h3 .section-icon {
+  color: var(--primary);
+}
+
+.section-caption {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  margin: 14px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-caption .section-icon {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   PRESET CASE SELECTOR
+   ========================================================================== */
+.preset-box {
+  background: rgba(220, 236, 226, 0.4);
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.preset-box label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.preset-box select {
+  background: #fff;
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  color: var(--foreground);
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   FORM INPUTS & LAB MEASUREMENTS
+   ========================================================================== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.input-field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--foreground);
+  display: flex;
+  justify-content: space-between;
+}
+
+.input-field-unit {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.input-wrapper input, .input-wrapper select, select.standard-select {
+  width: 100%;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(40, 102, 83, 0.16);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--foreground);
+  transition: var(--transition-smooth);
+  outline: none;
+}
+
+.input-wrapper input:focus, select.standard-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(40, 102, 83, 0.12);
+  background: #fff;
+}
+
+.ref-hint {
+  font-size: 0.70rem;
+  color: var(--text-dim);
+}
+
+/* Collapsible Clinical History */
+.collapsible-history {
+  margin-top: 10px;
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.collapsible-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+.toggle-icon {
+  font-size: 0.7rem;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+}
+
+.collapsible-history[open] .toggle-icon {
+  transform: rotate(180deg);
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.chk-tile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(40, 102, 83, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.chk-tile:hover {
+  background: var(--soft-mint);
+}
+
+.chk-tile input[type="checkbox"] {
+  accent-color: var(--primary);
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Buttons */
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: none;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #1B4538);
+  color: #fff;
+  flex: 1;
+  box-shadow: 0 3px 12px rgba(40, 102, 83, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1E4E3F, #14352B);
+  box-shadow: 0 4px 16px rgba(40, 102, 83, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(220, 236, 226, 0.7);
+  color: var(--primary);
+  border: 1px solid var(--sage-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--soft-mint);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #991B1B;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   WORKSPACE TABS (Apple-inspired Pill/Underline Tabs)
+   ========================================================================== */
+.workspace-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 10px rgba(31, 61, 45, 0.03);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.tab-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.tab-btn:hover {
+  color: var(--foreground);
+  background: rgba(220, 236, 226, 0.4);
+}
+
+.tab-btn.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(31, 61, 45, 0.08);
+}
+
+.tab-badge {
+  font-size: 0.72rem;
+  background: var(--soft-mint);
+  color: var(--primary);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+/* ==========================================================================
+   CLINICAL SAFETY OVERRIDE BANNER (DEC-004)
+   ========================================================================== */
+.override-banner {
+  background: var(--override-bg);
+  border: 1.5px solid var(--override-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--override-shadow);
+  padding: 20px;
+  margin-bottom: 2px;
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.override-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.override-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--override-border);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.override-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--override-title);
+  letter-spacing: -0.01em;
+}
+
+.override-content {
+  font-size: 0.88rem;
+  color: var(--override-text);
+  line-height: 1.6;
+}
+
+.override-audit-box {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed rgba(234, 88, 12, 0.35);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 0.84rem;
+}
+
+.override-audit-title {
+  font-weight: 700;
+  color: var(--override-title);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   TAB 1: TỔNG QUAN (OVERVIEW)
+   ========================================================================== */
+.final-assessment-banner {
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid transparent;
+}
+
+.final-assessment-banner.negative {
+  background: var(--status-negative-bg);
+  border-color: var(--status-negative-border);
+  color: var(--status-negative-text);
+}
+
+.final-assessment-banner.primary {
+  background: var(--status-primary-bg);
+  border-color: var(--status-primary-border);
+  color: var(--status-primary-text);
+}
+
+.final-assessment-banner.compensated {
+  background: var(--status-compensated-bg);
+  border-color: var(--status-compensated-border);
+  color: var(--status-compensated-text);
+}
+
+.banner-caption {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.final-assessment-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.key-labs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .key-labs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.key-lab-card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(40, 102, 83, 0.12);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.key-lab-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.key-lab-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.key-lab-ref {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.overview-brief {
+  font-size: 0.90rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+/* ==========================================================================
+   TAB 2: GIẢI THÍCH (EXPLANATION REPORT)
+   ========================================================================== */
+.explanation-body {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--foreground);
+  transition: max-height 0.3s ease;
+}
+
+.explanation-body.natural-expand {
+  max-height: none;
+  overflow: visible;
+}
+
+.explanation-body.collapsed-report {
+  max-height: 380px;
+  overflow: hidden;
+  position: relative;
+}
+
+.explanation-body.collapsed-report::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.95));
+  pointer-events: none;
+}
+
+.explanation-body h2, .explanation-body h3 {
+  color: var(--primary);
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.explanation-body p {
+  margin: 8px 0;
+}
+
+.explanation-body ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.explanation-body blockquote {
+  background: rgba(254, 243, 199, 0.55);
+  border-left: 4px solid #F59E0B;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin: 12px 0;
+  color: #92400E;
+}
+
+/* ==========================================================================
+   TAB 3: CHI TIẾT MÔ HÌNH (MODEL DETAILS)
+   ========================================================================== */
+.dual-engine-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.engine-box {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(40, 102, 83, 0.1);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.engine-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.engine-class {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.engine-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 50px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.80rem;
+}
+
+.bar-label {
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  height: 8px;
+  background: rgba(168, 201, 182, 0.25);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage-green), var(--primary));
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease-out;
+}
+
+/* TreeSHAP Bipolar Attribution Visualizer */
+.shap-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shap-meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  border-bottom: 1px dashed rgba(168, 201, 182, 0.5);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+}
+
+.shap-meta-class {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.shap-axis-guide {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  padding: 0 100px 0 130px;
+  margin-bottom: 2px;
+}
+
+.shap-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 105px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.80rem;
+  padding: 3px 0;
+}
+
+.shap-feature-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shap-feature-name {
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shap-feature-raw {
+  font-size: 0.70rem;
+  color: var(--text-muted);
+}
+
+.shap-bipolar-track {
+  position: relative;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+}
+
+.shap-zero-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(40, 102, 83, 0.35);
+  z-index: 2;
+}
+
+.shap-bar-left-container {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.shap-bar-right-container {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.shap-bar-pos {
+  height: 100%;
+  background: linear-gradient(90deg, #4d8f78, #286653);
+  border-radius: 0 3px 3px 0;
+  transition: width 0.4s ease-out;
+}
+
+.shap-bar-neg {
+  height: 100%;
+  background: linear-gradient(90deg, #c05621, #dd6b20);
+  border-radius: 3px 0 0 3px;
+  transition: width 0.4s ease-out;
+}
+
+.shap-val-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.shap-val-num {
+  font-weight: 600;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.shap-val-num.pos { color: #286653; }
+.shap-val-num.neg { color: #c05621; }
+
+.shap-pct {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.shap-disclaimer {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.bar-val {
+  font-weight: 700;
+  color: var(--foreground);
+  text-align: right;
+  font-family: monospace;
+}
+
+/* ==========================================================================
+   TAB 4: Y VĂN (EVIDENCE CITATIONS)
+   ========================================================================== */
+.citations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.citation-item {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--sage-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  font-size: 0.86rem;
+}
+
+.citation-title {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.citation-doi {
+  display: inline-block;
+  background: var(--soft-mint);
+  color: var(--primary);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.76rem;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   CARD ĐỘC LẬP: CÙNG TÌM HIỂU THÊM (FOLLOW-UP CHATBOX)
+   ========================================================================== */
+.chat-section {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(40, 102, 83, 0.08);
+}
+
+.chat-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.chat-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Gợi ý câu hỏi nhanh */
+.quick-questions-wrapper {
+  margin-bottom: 12px;
+}
+
+.quick-questions-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quick-questions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quick-q-pill {
+  background: rgba(220, 236, 226, 0.55);
+  border: 1px solid var(--sage-border);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.quick-q-pill:hover {
+  background: var(--soft-mint);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+/* Chat Input Form */
+.chat-input-form {
+  margin-bottom: 16px;
+}
+
+.chat-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(40, 102, 83, 0.22);
+  border-radius: var(--radius-md);
+  padding: 4px 6px 4px 14px;
+  box-shadow: 0 2px 8px rgba(31, 61, 45, 0.04);
+  transition: var(--transition-smooth);
+}
+
+.chat-input-wrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(40, 102, 83, 0.12);
+}
+
+.chat-input-wrapper input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 0.90rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.chat-send-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.chat-send-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Chat Messages Container */
+.chat-messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.chat-empty-state {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* Message Bubbles */
+.chat-bubble {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  max-width: 92%;
+}
+
+.chat-bubble-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-bubble.user .chat-bubble-header {
+  justify-content: flex-end;
+}
+
+.chat-bubble-content {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.90rem;
+  line-height: 1.65;
+}
+
+.chat-bubble.user .chat-bubble-content {
+  background: var(--chat-user-bg);
+  color: var(--chat-user-text);
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 6px rgba(31, 61, 45, 0.04);
+}
+
+.chat-bubble.assistant .chat-bubble-content {
+  background: var(--chat-assistant-bg);
+  border: 1px solid var(--chat-assistant-border);
+  color: var(--foreground);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 8px rgba(31, 61, 45, 0.04);
+}
+
+.chat-bubble-content p {
+  margin: 6px 0;
+}
+
+.chat-bubble-content ul {
+  padding-left: 20px;
+  margin: 6px 0;
+}
+
+.chat-bubble-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chat-action-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.chat-action-btn:hover {
+  background: rgba(220, 236, 226, 0.6);
+  color: var(--primary);
+}
+
+/* Typing cursor */
+.typing-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background: var(--primary);
+  margin-left: 3px;
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   BADGES & UTILITIES
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.badge-neutral { background: rgba(220, 236, 226, 0.7); color: var(--text-muted); }
+.badge-success { background: rgba(34, 197, 94, 0.15); color: #15803D; }
+.badge-warn    { background: rgba(245, 158, 11, 0.18); color: #B45309; }
+.badge-danger  { background: rgba(239, 68, 68, 0.18); color: #B91C1C; }
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.online {
+  background: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  animation: pulse-green 2.5s infinite;
+}
+
+.status-dot.offline {
+  background: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.empty-placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.84rem;
+  padding: 16px 0;
+  text-align: center;
+}
+
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

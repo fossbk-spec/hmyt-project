@@ -1,0 +1,12 @@
+# Dữ liệu thô tải bằng src/download_data.py
+src/data/allhypo.data
+src/data/allhypo.test
+src/data/allhypo.names
+
+# File trọng số mô hình tái tạo bằng python -m machine_learning.train
+src/machine_learning/artifacts/*.joblib
+
+# Cache Python / pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "purpose": "Supplementary post-hoc calibration analysis on OOF train predictions (does not alter deployed model)",
+    "oof_cv": "5-fold StratifiedKFold (shuffle=True, random_state=42) on train N=2,751",
+    "test_rows": 972,
+    "epsilon": 1e-15
+  },
+  "uncalibrated_deployed": {
+    "multiclass_brier_score": 0.008256631555060125,
+    "multiclass_brier_null_train_prevalence": 0.13837698087376435,
+    "roc_auc_macro": 99.98078574215806,
+    "pr_auc_macro": 99.77738807744076,
+    "per_class": {
+      "negative": {
+        "brier_score": 0.004127531675862266,
+        "brier_null_train_prevalence": 0.06774807957221693,
+        "mean_predicted_prob": 0.9228119122220777,
+        "observed_rate": 0.926954732510288,
+        "citl": {
+          "intercept": 5.162227817848218,
+          "converged": true,
+          "nll": 18.415170709343887
+        },
+        "calibration_slope": {
+          "intercept_free": 1.9072660407311275,
+          "slope": 0.4573117477639629,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": -9.336307928369994,
+          "neg_max_logit": -2.5052546522520642,
+          "nll": 12.629111960889457
+        }
+      },
+      "compensated": {
+        "brier_score": 0.0030976882285764554,
+        "brier_null_train_prevalence": 0.03967860580291438,
+        "mean_predicted_prob": 0.04433014718939875,
+        "observed_rate": 0.0411522633744856,
+        "citl": {
+          "intercept": -7.346197476580737,
+          "converged": true,
+          "nll": 11.239426247053046
+        },
+        "calibration_slope": {
+          "intercept_free": -2.701520090598833,
+          "slope": 0.4834489282072929,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": 3.379081232696223,
+          "neg_max_logit": 9.335831148537466,
+          "nll": 8.428802046286147
+        }
+      },
+      "primary": {
+        "brier_score": 0.0010314116506214034,
+        "brier_null_train_prevalence": 0.030950295498633082,
+        "mean_predicted_prob": 0.03285794058852356,
+        "observed_rate": 0.03189300411522634,
+        "citl": {
+          "intercept": -2.795385858936328,
+          "converged": true,
+          "nll": 4.625623878872225
+        },
+        "calibration_slope": {
+          "intercept_free": -1.1301024787587146,
+          "slope": 0.5441988260683926,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": 2.5032816708567394,
+          "neg_max_logit": 6.093822727287308,
+          "nll": 3.6858163865648805
+        }
+      }
+    }
+  },
+  "platt_scaling_oof": {
+    "multiclass_brier_score": 0.008182592121911891,
+    "multiclass_brier_null_train_prevalence": 0.13837698087376435,
+    "roc_auc_macro": 99.98078574215806,
+    "pr_auc_macro": 99.77738807744076,
+    "per_class": {
+      "negative": {
+        "brier_score": 0.004045253489251247,
+        "brier_null_train_prevalence": 0.06774807957221693,
+        "mean_predicted_prob": 0.9241379916500374,
+        "observed_rate": 0.926954732510288,
+        "citl": {
+          "intercept": 0.8125533778308661,
+          "converged": true,
+          "nll": 12.875889652518314
+        },
+        "calibration_slope": {
+          "intercept_free": 0.8999799778745945,
+          "slope": 1.0672925900034334,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": -3.0686214693637845,
+          "neg_max_logit": -0.08663761530528546,
+          "nll": 12.803233525400811
+        }
+      },
+      "compensated": {
+        "brier_score": 0.002946196903133336,
+        "brier_null_train_prevalence": 0.03967860580291438,
+        "mean_predicted_prob": 0.04353818220485379,
+        "observed_rate": 0.0411522633744856,
+        "citl": {
+          "intercept": -1.2864819495155313,
+          "converged": true,
+          "nll": 8.342084842494481
+        },
+        "calibration_slope": {
+          "intercept_free": -1.451237230088339,
+          "slope": 1.0610672652304536,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": 0.39043052145175927,
+          "neg_max_logit": 3.049923714138388,
+          "nll": 8.315853879230367
+        }
+      },
+      "primary": {
+        "brier_score": 0.0011911417295273092,
+        "brier_null_train_prevalence": 0.030950295498633082,
+        "mean_predicted_prob": 0.03232382614510883,
+        "observed_rate": 0.03189300411522634,
+        "citl": {
+          "intercept": -0.2008759445389019,
+          "converged": true,
+          "nll": 4.498073784574231
+        },
+        "calibration_slope": {
+          "intercept_free": -0.02344969220496779,
+          "slope": 1.3735762250723598,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": 0.06797267094479995,
+          "neg_max_logit": 1.5818341786610504,
+          "nll": 3.800635012913706
+        }
+      }
+    }
+  },
+  "isotonic_regression_oof": {
+    "multiclass_brier_score": 0.008680304441144213,
+    "multiclass_brier_null_train_prevalence": 0.13837698087376435,
+    "roc_auc_macro": 99.97241010296183,
+    "pr_auc_macro": 99.71696355617087,
+    "per_class": {
+      "negative": {
+        "brier_score": 0.004298449010556814,
+        "brier_null_train_prevalence": 0.06774807957221693,
+        "mean_predicted_prob": 0.9247240462649102,
+        "observed_rate": 0.926954732510288,
+        "citl": {
+          "intercept": 0.8024498609892708,
+          "converged": true,
+          "nll": 12.58240192444059
+        },
+        "calibration_slope": {
+          "intercept_free": 0.5766056126168823,
+          "slope": 0.7105438339070521,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": -2.4333553241772403,
+          "neg_max_logit": 0.11778303565638346,
+          "nll": 12.022598575857574
+        }
+      },
+      "compensated": {
+        "brier_score": 0.0029952545575918717,
+        "brier_null_train_prevalence": 0.03967860580291438,
+        "mean_predicted_prob": 0.04317134615278609,
+        "observed_rate": 0.0411522633744856,
+        "citl": {
+          "intercept": -1.496114003922755,
+          "converged": true,
+          "nll": 7.46563162655104
+        },
+        "calibration_slope": {
+          "intercept_free": -0.5525463578037427,
+          "slope": 0.5202686515424314,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": 0.20763936477824455,
+          "neg_max_logit": 2.4333553241772408,
+          "nll": 6.793398543247813
+        }
+      },
+      "primary": {
+        "brier_score": 0.0013866008729955285,
+        "brier_null_train_prevalence": 0.030950295498633082,
+        "mean_predicted_prob": 0.03210460758230383,
+        "observed_rate": 0.03189300411522634,
+        "citl": {
+          "intercept": -0.11214836886175764,
+          "converged": true,
+          "nll": 4.915245087892485
+        },
+        "calibration_slope": {
+          "intercept_free": -0.0495044457564531,
+          "slope": 1.2443311605557827,
+          "converged": true,
+          "complete_separation": false,
+          "pos_min_logit": -0.11778303565638314,
+          "neg_max_logit": 2.1307348360673872,
+          "nll": 4.731278689561517
+        }
+      }
+    }
+  }
+}

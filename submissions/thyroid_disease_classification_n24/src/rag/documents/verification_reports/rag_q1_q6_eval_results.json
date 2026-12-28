@@ -1,0 +1,499 @@
+{
+  "collection_name": "thyroid_rag",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunk_size": 800,
+  "chunk_overlap": 120,
+  "ingestion_summary": {
+    "project_docs_chunks": 33,
+    "fact_sheets_chunks": 150,
+    "total_chunks_in_store": 183
+  },
+  "scenarios": [
+    {
+      "scenario_id": "Q1",
+      "description": "Giải thích rule prediction (primary)",
+      "query": "Why are TSH > 6.0 and FTI <= 65.0 classified as primary hypothyroid?",
+      "filters": {
+        "rule_ids": [
+          1,
+          2
+        ],
+        "predicted_class": "primary",
+        "category": null,
+        "top_k": 5
+      },
+      "num_results": 5,
+      "results": [
+        {
+          "chunk_id": "fact_sheet__primary_hypothyroidism.md__chunk_0015",
+          "score": 0.984127,
+          "source_document": "primary_hypothyroidism.md",
+          "section": "Primary Hypothyroidism (Overt Primary Hypothyroidism) > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            2
+          ],
+          "citations": [
+            "10.1089/105072503321086962"
+          ],
+          "snippet": "- **Rule 2 (`primary`, confidence = 0.892, support = 63, errors = 6, lift = 39.3):** `TSH > 6.0 AND FTI <= 65.0` Captures overt primary hypothyroidism using binding-protein-corrected FTI (`<= 65.0`) regardless of surgical history or TT4 lev..."
+        },
+        {
+          "chunk_id": "fact_sheet__fti_calculation_and_meaning.md__chunk_0010",
+          "score": 0.976062,
+          "source_document": "fti_calculation_and_meaning.md",
+          "section": "Free Thyroxine Index (FTI): Calculation, Clinical Meaning, and Allhypo Implementation > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            2,
+            3,
+            6
+          ],
+          "citations": [],
+          "snippet": "## Relationship to C5.0 Rules   The threshold **`FTI = 65.0`** is one of the most consequential boundaries in `rule_based/c5_original_rules.json`: - **Rule 2 (`primary`, confidence = 0.892):** `TSH > 6.0 AND FTI <= 65.0` - **Rule 3 (`compen..."
+        },
+        {
+          "chunk_id": "fact_sheet__tsh_interpretation.md__chunk_0013",
+          "score": 0.923611,
+          "source_document": "tsh_interpretation.md",
+          "section": "TSH (Thyrotropin) Interpretation in Hypothyroidism > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            1,
+            2,
+            3,
+            4,
+            8
+          ],
+          "citations": [],
+          "snippet": "- `TSH > 6.0` is required by **Rule 1** (`primary`), **Rule 2** (`primary`), **Rule 3** (`compensated`), and **Rule 4** (`compensated`). - **Threshold `TSH = 22.0`:** - `TSH <= 22.0` bounds **Rule 4** (`compensated`, paired with `TSH > 6.0`..."
+        },
+        {
+          "chunk_id": "fact_sheet__primary_hypothyroidism.md__chunk_0014",
+          "score": 0.918591,
+          "source_document": "primary_hypothyroidism.md",
+          "section": "Primary Hypothyroidism (Overt Primary Hypothyroidism) > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            1,
+            2,
+            9
+          ],
+          "citations": [
+            "10.24432/C5D010"
+          ],
+          "snippet": "## Relationship to C5.0 Rules   In `rule_based/c5_original_rules.json` and `rule_based/feature_mapping.json`, the diagnosis `primary hypothyroid` is mapped to target class `primary` (Quinlan, See5/C5.0 Tutorial; UCI `10.24432/C5D010`). Two..."
+        },
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0007",
+          "score": 0.918591,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Reference Ranges",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            1,
+            2,
+            3
+          ],
+          "citations": [],
+          "snippet": "## Reference Ranges   Complete specification of the 9 C5.0 rules and thresholds from `rule_based/c5_original_rules.json` (Quinlan, See5/C5.0 Tutorial):   | Rule ID | Target Class | Conjunctive Conditions (Allhypo Thresholds) | Confidence |..."
+        }
+      ]
+    },
+    {
+      "scenario_id": "Q2",
+      "description": "Giải thích disagreement ML vs Rule (compensated)",
+      "query": "How to interpret disagreement between compensated hypothyroidism and negative classification near TSH and FTI thresholds?",
+      "filters": {
+        "rule_ids": [
+          3,
+          4
+        ],
+        "predicted_class": null,
+        "category": null,
+        "top_k": 5
+      },
+      "num_results": 5,
+      "results": [
+        {
+          "chunk_id": "fact_sheet__thyroid_lab_reference_ranges.md__chunk_0016",
+          "score": 0.960689,
+          "source_document": "thyroid_lab_reference_ranges.md",
+          "section": "Thyroid Laboratory Reference Ranges and Unit Standardization > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "citations": [],
+          "snippet": "- **`T3` (`2.3`):** On an SI `nmol/L` scale (~150 ng/dL), `T3 <= 2.3` vs `T3 > 2.3` distinguishes Rule 4 (`compensated`) from Rule 8 (`negative`). - **`FTI` (`65.0`):** Separates Rule 2 (`primary`, `<= 65.0`) from Rule 3 (`compensated`, `>..."
+        },
+        {
+          "chunk_id": "fact_sheet__compensated_hypothyroidism.md__chunk_0012",
+          "score": 0.946248,
+          "source_document": "compensated_hypothyroidism.md",
+          "section": "Compensated Hypothyroidism (Subclinical Hypothyroidism) > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            3,
+            4
+          ],
+          "citations": [],
+          "snippet": "## Relationship to C5.0 Rules   In `rule_based/c5_original_rules.json` and `rule_based/feature_mapping.json`, `compensated hypothyroid` maps to class `compensated`. Two C5.0 rules predict `compensated`:   - **Rule 3 (`compensated`, confiden..."
+        },
+        {
+          "chunk_id": "fact_sheet__fti_calculation_and_meaning.md__chunk_0010",
+          "score": 0.938684,
+          "source_document": "fti_calculation_and_meaning.md",
+          "section": "Free Thyroxine Index (FTI): Calculation, Clinical Meaning, and Allhypo Implementation > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            2,
+            3,
+            6
+          ],
+          "citations": [],
+          "snippet": "## Relationship to C5.0 Rules   The threshold **`FTI = 65.0`** is one of the most consequential boundaries in `rule_based/c5_original_rules.json`: - **Rule 2 (`primary`, confidence = 0.892):** `TSH > 6.0 AND FTI <= 65.0` - **Rule 3 (`compen..."
+        },
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0007",
+          "score": 0.898602,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Reference Ranges",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            1,
+            2,
+            3
+          ],
+          "citations": [],
+          "snippet": "## Reference Ranges   Complete specification of the 9 C5.0 rules and thresholds from `rule_based/c5_original_rules.json` (Quinlan, See5/C5.0 Tutorial):   | Rule ID | Target Class | Conjunctive Conditions (Allhypo Thresholds) | Confidence |..."
+        },
+        {
+          "chunk_id": "fact_sheet__differential_diagnosis_hypothyroidism.md__chunk_0015",
+          "score": 0.897253,
+          "source_document": "differential_diagnosis_hypothyroidism.md",
+          "section": "Differential Diagnosis of Hypothyroidism and Hypothyroid-Mimicking States > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            4,
+            6,
+            9
+          ],
+          "citations": [],
+          "snippet": "- **L-T4 treatment and surgery separation:** Rule 6 (`on thyroxine == \"t\" AND FTI > 65.0 -> negative`) and Rule 9 (`thyroid surgery == \"t\" -> negative`) distinguish euthyroid treated or post-surgical patients from untreated disease, though..."
+        }
+      ]
+    },
+    {
+      "scenario_id": "Q3",
+      "description": "Tra cứu giá trị tham chiếu xét nghiệm",
+      "query": "What are the normal reference ranges and SI unit conversions for TSH, TT4, T3, T4U, and FTI?",
+      "filters": {
+        "rule_ids": null,
+        "predicted_class": null,
+        "category": "clinical_guideline",
+        "top_k": 5
+      },
+      "num_results": 5,
+      "results": [
+        {
+          "chunk_id": "fact_sheet__thyroid_lab_reference_ranges.md__chunk_0014",
+          "score": 0.984127,
+          "source_document": "thyroid_lab_reference_ranges.md",
+          "section": "Thyroid Laboratory Reference Ranges and Unit Standardization > Reference Ranges",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1210/jcem-25-1-39"
+          ],
+          "snippet": "| **T4U / T3RU** | T3RU: 24–39% (0.24–0.39) | Normalized ratio ~0.75–1.25 | Assay-specific normalization | `[0.25, 2.32]` (normalized binding ratio) | ~1.0 (auxiliary feature) | Used in `FTI = TT4 / T4U` | Clark & Horn, 1965 (`10.1210/jcem-..."
+        },
+        {
+          "chunk_id": "fact_sheet__thyroid_lab_reference_ranges.md__chunk_0010",
+          "score": 0.976563,
+          "source_document": "thyroid_lab_reference_ranges.md",
+          "section": "Thyroid Laboratory Reference Ranges and Unit Standardization > Interpretation > Reconciliation with 1987 Garvan Institute (Allhypo) Raw Scales",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [],
+          "snippet": "The UCI `allhypo.names` metadata does not explicitly declare physical units for continuous variables (`data/allhypo.names`). Independent statistical verification across N=3,772 Allhypo records (`data_audit_verification.md`, Section 2.3) dem..."
+        },
+        {
+          "chunk_id": "fact_sheet__compensated_hypothyroidism.md__chunk_0011",
+          "score": 0.921513,
+          "source_document": "compensated_hypothyroidism.md",
+          "section": "Compensated Hypothyroidism (Subclinical Hypothyroidism) > Reference Ranges",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            3,
+            4,
+            8
+          ],
+          "citations": [
+            "10.1089/105072503321086962"
+          ],
+          "snippet": "| **FTI** | Normal assay-specific FTI | `FTI > 65.0` (Rule 3); `compensated` median: 93.0* | Separates `compensated` (`> 65.0`) from `primary` (`<= 65.0`) | `c5_original_rules.json`; `data_audit_verification.md` | | **Total T3** | ~1.2–3.1..."
+        },
+        {
+          "chunk_id": "fact_sheet__secondary_hypothyroidism.md__chunk_0010",
+          "score": 0.887039,
+          "source_document": "secondary_hypothyroidism.md",
+          "section": "Secondary Hypothyroidism (Central Hypothyroidism — Out-of-Scope Safety Warning) > Reference Ranges",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1016/s0889-8529(05)70281-4",
+            "10.1159/000491388"
+          ],
+          "snippet": "| **Serum TT4** | Low (< ~58 nmol/L or < 4.5 µg/dL) | **Low** (unless elevated TBG masks total hormone) | `TT4 <= 61.0` (inferred nmol/L)* | Klee & Hay, 1997 (`10.1016/s0889-8529(05)70281-4`); `rule_engine.py` | | **FTI** | Low | **Low** |..."
+        },
+        {
+          "chunk_id": "fact_sheet__differential_diagnosis_hypothyroidism.md__chunk_0011",
+          "score": 0.873032,
+          "source_document": "differential_diagnosis_hypothyroidism.md",
+          "section": "Differential Diagnosis of Hypothyroidism and Hypothyroid-Mimicking States > Reference Ranges",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.4158/EP12280.GL",
+            "10.1016/S0140-6736(17)30703-1",
+            "10.1159/000356507",
+            "10.1001/jama.2019.9052"
+          ],
+          "snippet": "## Reference Ranges   | Clinical Condition | Serum TSH | Serum FT4 / FTI | Serum TT4 | Serum Total T3 | Key Distinguishing Feature | Source | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | | **Overt Primary Hypothyroidism (`primary`)**..."
+        }
+      ]
+    },
+    {
+      "scenario_id": "Q4",
+      "description": "Tra cứu bệnh lý tuyến giáp (compensated)",
+      "query": "Definition, pathophysiology, and diagnostic criteria of compensated subclinical hypothyroidism",
+      "filters": {
+        "rule_ids": null,
+        "predicted_class": "compensated",
+        "category": null,
+        "top_k": 5
+      },
+      "num_results": 5,
+      "results": [
+        {
+          "chunk_id": "fact_sheet__compensated_hypothyroidism.md__chunk_0000",
+          "score": 1.0,
+          "source_document": "compensated_hypothyroidism.md",
+          "section": "Compensated Hypothyroidism (Subclinical Hypothyroidism) > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1001/jama.291.2.228",
+            "10.1159/000356507",
+            "10.1001/jama.2019.9052"
+          ],
+          "snippet": "# Compensated Hypothyroidism (Subclinical Hypothyroidism)   ## Definition   In contemporary clinical endocrinology, **compensated hypothyroidism** corresponds to **subclinical hypothyroidism (SCH)**, a purely biochemical diagnosis defined b..."
+        },
+        {
+          "chunk_id": "fact_sheet__differential_diagnosis_hypothyroidism.md__chunk_0000",
+          "score": 0.961166,
+          "source_document": "differential_diagnosis_hypothyroidism.md",
+          "section": "Differential Diagnosis of Hypothyroidism and Hypothyroid-Mimicking States > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.4158/EP12280.GL",
+            "10.1016/S0140-6736(17)30703-1"
+          ],
+          "snippet": "Differential diagnosis in suspected hypothyroidism involves distinguishing **overt primary hypothyroidism** (`primary`), **compensated/subclinical hypothyroidism** (`compensated`), and **central/secondary hypothyroidism** (`secondary` — out..."
+        },
+        {
+          "chunk_id": "fact_sheet__differential_diagnosis_hypothyroidism.md__chunk_0002",
+          "score": 0.960689,
+          "source_document": "differential_diagnosis_hypothyroidism.md",
+          "section": "Differential Diagnosis of Hypothyroidism and Hypothyroid-Mimicking States > Pathophysiology > Distinguishing True Hypothyroid Entities",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1016/S0140-6736(17)30703-1",
+            "10.1001/jama.2019.9052"
+          ],
+          "snippet": "## Pathophysiology   ### Distinguishing True Hypothyroid Entities   - **Overt Primary vs. Compensated (Subclinical) Hypothyroidism:** Both stem from intrinsic thyroid gland impairment and exhibit elevated TSH, but overt primary disease show..."
+        },
+        {
+          "chunk_id": "fact_sheet__primary_hypothyroidism.md__chunk_0002",
+          "score": 0.939351,
+          "source_document": "primary_hypothyroidism.md",
+          "section": "Primary Hypothyroidism (Overt Primary Hypothyroidism) > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1016/S0140-6736(17)30703-1",
+            "10.1159/000491388"
+          ],
+          "snippet": "Primary hypothyroidism accounts for more than 99% of hypothyroidism cases in clinical practice and is distinct from **compensated (subclinical) hypothyroidism**, in which TSH is elevated while FT4 remains within the reference range, and fro..."
+        },
+        {
+          "chunk_id": "fact_sheet__compensated_hypothyroidism.md__chunk_0012",
+          "score": 0.921513,
+          "source_document": "compensated_hypothyroidism.md",
+          "section": "Compensated Hypothyroidism (Subclinical Hypothyroidism) > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            3,
+            4
+          ],
+          "citations": [],
+          "snippet": "## Relationship to C5.0 Rules   In `rule_based/c5_original_rules.json` and `rule_based/feature_mapping.json`, `compensated hypothyroid` maps to class `compensated`. Two C5.0 rules predict `compensated`:   - **Rule 3 (`compensated`, confiden..."
+        }
+      ]
+    },
+    {
+      "scenario_id": "Q5",
+      "description": "Giải thích cảnh báo lâm sàng secondary",
+      "query": "What is SUSPECT_SECONDARY_HYPOTHYROID and how does secondary hypothyroidism differ from primary?",
+      "filters": {
+        "rule_ids": null,
+        "predicted_class": null,
+        "category": null,
+        "top_k": 5
+      },
+      "num_results": 5,
+      "results": [
+        {
+          "chunk_id": "fact_sheet__secondary_hypothyroidism.md__chunk_0001",
+          "score": 0.939351,
+          "source_document": "secondary_hypothyroidism.md",
+          "section": "Secondary Hypothyroidism (Central Hypothyroidism — Out-of-Scope Safety Warning) > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [],
+          "snippet": "**System Scope Statement:** In the Thyroid-CDSS project, `secondary hypothyroid` is explicitly defined as **out of scope** for the 3-class classifier (`primary`, `compensated`, `negative`) per `AGENTS.md` Section 1 and `rule_based/feature_m..."
+        },
+        {
+          "chunk_id": "fact_sheet__differential_diagnosis_hypothyroidism.md__chunk_0000",
+          "score": 0.938684,
+          "source_document": "differential_diagnosis_hypothyroidism.md",
+          "section": "Differential Diagnosis of Hypothyroidism and Hypothyroid-Mimicking States > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.4158/EP12280.GL",
+            "10.1016/S0140-6736(17)30703-1"
+          ],
+          "snippet": "Differential diagnosis in suspected hypothyroidism involves distinguishing **overt primary hypothyroidism** (`primary`), **compensated/subclinical hypothyroidism** (`compensated`), and **central/secondary hypothyroidism** (`secondary` — out..."
+        },
+        {
+          "chunk_id": "fact_sheet__primary_hypothyroidism.md__chunk_0002",
+          "score": 0.938684,
+          "source_document": "primary_hypothyroidism.md",
+          "section": "Primary Hypothyroidism (Overt Primary Hypothyroidism) > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1016/S0140-6736(17)30703-1",
+            "10.1159/000491388"
+          ],
+          "snippet": "Primary hypothyroidism accounts for more than 99% of hypothyroidism cases in clinical practice and is distinct from **compensated (subclinical) hypothyroidism**, in which TSH is elevated while FT4 remains within the reference range, and fro..."
+        },
+        {
+          "chunk_id": "fact_sheet__secondary_hypothyroidism.md__chunk_0012",
+          "score": 0.935714,
+          "source_document": "secondary_hypothyroidism.md",
+          "section": "Secondary Hypothyroidism (Central Hypothyroidism — Out-of-Scope Safety Warning) > Relationship to C5.0 Rules > The Rule 5 Blind Spot",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            5
+          ],
+          "citations": [],
+          "snippet": ". In the `allhypo.data` dataset (2,800 records, which differs slightly from the 2,772-record tutorial subset), both recorded `secondary hypothyroid` cases exhibit `TSH <= 6.0` and low `TT4` and therefore trigger Rule 5 (`negative`); this em..."
+        },
+        {
+          "chunk_id": "fact_sheet__secondary_hypothyroidism.md__chunk_0000",
+          "score": 0.917808,
+          "source_document": "secondary_hypothyroidism.md",
+          "section": "Secondary Hypothyroidism (Central Hypothyroidism — Out-of-Scope Safety Warning) > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [
+            "10.1159/000491388",
+            "10.1016/S0140-6736(17)30703-1"
+          ],
+          "snippet": "# Secondary Hypothyroidism (Central Hypothyroidism — Out-of-Scope Safety Warning)   ## Definition   **Secondary hypothyroidism**—classified together with tertiary (hypothalamic) disease under **central hypothyroidism (CeH)**—is thyroid horm..."
+        }
+      ]
+    },
+    {
+      "scenario_id": "Q6",
+      "description": "Giải thích thuật toán C5.0",
+      "query": "How does C5.0 unordered ruleset weighted voting, Laplace confidence, and default class fallback work?",
+      "filters": {
+        "rule_ids": null,
+        "predicted_class": null,
+        "category": null,
+        "top_k": 5
+      },
+      "num_results": 5,
+      "results": [
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0003",
+          "score": 1.0,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Mechanism / Algorithm > Unordered Evaluation, Weighted Voting, and 3-Tier Tie-Breaking",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [],
+          "snippet": "### Unordered Evaluation, Weighted Voting, and 3-Tier Tie-Breaking   In `rule_based/rule_engine.py` (`RuleEngine.predict`), inference proceeds deterministically: 1. **Condition evaluation:** Every rule's conjunctive conditions are evaluated..."
+        },
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0009",
+          "score": 0.960689,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Relationship to C5.0 Rules",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            1,
+            3,
+            6,
+            9
+          ],
+          "citations": [],
+          "snippet": "## Relationship to C5.0 Rules   This fact sheet documents the complete 9-rule architecture (`Rule 1`–`Rule 9`) and highlights three operational edge cases for clinical explanation: 1. **Default fallback risk with missing labs:** If `TSH > 2..."
+        },
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0002",
+          "score": 0.940465,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Mechanism / Algorithm > Laplace Confidence Scoring",
+          "category": "clinical_guideline",
+          "related_rule_ids": [
+            1,
+            2
+          ],
+          "citations": [],
+          "snippet": "### Laplace Confidence Scoring   Each extracted rule carries a Laplace-corrected confidence value computed from training `support` ($n$) and `errors` ($m$) as $\\text{Confidence} = \\frac{n - m + 1}{n + 2}$ (Quinlan, See5/C5.0 Tutorial; verif..."
+        },
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0000",
+          "score": 0.938684,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Definition",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [],
+          "snippet": "# C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS   ## Definition   The C5.0 ruleset in Thyroid-CDSS is a 9-rule, unordered production-rule classifier extracted verbatim from J. Ross Quinlan's *See5 / C5.0: An Informal Tut..."
+        },
+        {
+          "chunk_id": "fact_sheet__c5_algorithm_explanation.md__chunk_0004",
+          "score": 0.938462,
+          "source_document": "c5_algorithm_explanation.md",
+          "section": "C5.0 Rule-Based Algorithm and Inference Semantics in Thyroid-CDSS > Mechanism / Algorithm > Unordered Evaluation, Weighted Voting, and 3-Tier Tie-Breaking",
+          "category": "clinical_guideline",
+          "related_rule_ids": [],
+          "citations": [],
+          "snippet": "3. **3-tier deterministic tie-breaking:** Classes are ranked by `(round(class_scores[c], 12), round(max_rule_confidence[c], 12), CLASS_PRIORITY[c])`, where `CLASS_PRIORITY` prioritizes `negative` (3) > `compensated` (2) > `primary` (1) (`ru..."
+        }
+      ]
+    }
+  ]
+}

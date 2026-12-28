@@ -1,0 +1,46 @@
+{
+  "cold_start_ms": {
+    "rule_engine_import": 540.61,
+    "rule_engine_init": 0.37,
+    "ml_predictor_import": 1762.43,
+    "ml_predictor_init": 71.64,
+    "rag_import": 9253.94,
+    "rag_init": 90.58,
+    "explainer_init": 20.52
+  },
+  "rule_engine_latency_ms": {
+    "mean": 0.021,
+    "std": 0.014,
+    "min": 0.017,
+    "max": 0.143,
+    "p95": 0.021
+  },
+  "ml_inference_latency_ms": {
+    "mean": 40.587,
+    "std": 11.42,
+    "min": 30.077,
+    "max": 109.354,
+    "p95": 49.094
+  },
+  "rag_hybrid_latency_ms": {
+    "mean": 44.75,
+    "std": 94.88,
+    "min": 21.63,
+    "max": 447.83,
+    "p95": 47.05
+  },
+  "template_explainer_latency_ms": {
+    "mean": 24.7,
+    "std": 1.74,
+    "min": 20.69,
+    "max": 29.82,
+    "p95": 27.27
+  },
+  "ollama_benchmark": {
+    "status": "ONLINE",
+    "ttft_seconds": 7.7,
+    "total_time_seconds": 13.33,
+    "tokens_generated": 102,
+    "tokens_per_second": 18.1
+  }
+}

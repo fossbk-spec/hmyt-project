@@ -1,0 +1,55 @@
+{
+  "hardware_specs": {
+    "os": "Windows 11 (10.0.26300)",
+    "architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_version": "3.13.9",
+    "total_ram_gb": 15.73,
+    "available_ram_gb": 3.32,
+    "cpu_physical_cores": 12,
+    "cpu_logical_cores": 16
+  },
+  "consistency_checker": {
+    "n_runs": 1000,
+    "mean_ms": 0.004,
+    "median_ms": 0.0036,
+    "std_ms": 0.0027,
+    "min_ms": 0.0032,
+    "max_ms": 0.068,
+    "p95_ms": 0.0045
+  },
+  "feature_importance_shap": {
+    "n_runs": 500,
+    "mean_ms": 0.0079,
+    "median_ms": 0.0076,
+    "std_ms": 0.0021,
+    "min_ms": 0.007,
+    "max_ms": 0.0405,
+    "p95_ms": 0.0088
+  },
+  "response_validator": {
+    "n_runs": 200,
+    "mean_ms": 0.0724,
+    "median_ms": 0.0678,
+    "std_ms": 0.0292,
+    "min_ms": 0.0625,
+    "max_ms": 0.4517,
+    "p95_ms": 0.0859
+  },
+  "pydantic_api_overhead": {
+    "n_runs": 1000,
+    "mean_ms": 0.0266,
+    "median_ms": 0.0253,
+    "std_ms": 0.0079,
+    "min_ms": 0.023,
+    "max_ms": 0.1701,
+    "p95_ms": 0.0319
+  },
+  "ollama_keep_alive_trial": {
+    "status": "ONLINE",
+    "keep_alive_param": "-1 (keep permanently in memory)",
+    "warmup_ttft_seconds": 7.467,
+    "subsequent_warm_ttft_seconds": 2.5,
+    "finding": "TTFT thực nghiệm sau khi model đã resident trong RAM là 2.50s (thay vì 7.7s lúc cold start)."
+  }
+}

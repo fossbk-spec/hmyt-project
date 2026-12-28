@@ -1,0 +1,53 @@
+{
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_version": "3.13.9",
+    "cpu_logical_cores": 16
+  },
+  "benchmark_runs": 200,
+  "timing_unit": "milliseconds (ms)",
+  "explainer_initialization_ms": 135.034,
+  "components": {
+    "preprocessing": {
+      "mean_ms": 33.013,
+      "median_ms": 36.8386,
+      "std_ms": 10.3468,
+      "min_ms": 13.5482,
+      "max_ms": 52.5343,
+      "p95_ms": 46.3597
+    },
+    "model_predict_proba": {
+      "mean_ms": 23.5217,
+      "median_ms": 23.5535,
+      "std_ms": 4.4643,
+      "min_ms": 18.0914,
+      "max_ms": 74.7462,
+      "p95_ms": 25.4388
+    },
+    "actual_treeshap_computation": {
+      "mean_ms": 2.305,
+      "median_ms": 2.2549,
+      "std_ms": 0.2424,
+      "min_ms": 1.9607,
+      "max_ms": 3.5696,
+      "p95_ms": 2.7461
+    },
+    "top5_extraction": {
+      "mean_ms": 0.0111,
+      "median_ms": 0.0108,
+      "std_ms": 0.0024,
+      "min_ms": 0.0096,
+      "max_ms": 0.0387,
+      "p95_ms": 0.0121
+    },
+    "end_to_end_local_xai": {
+      "mean_ms": 65.7454,
+      "median_ms": 65.5892,
+      "std_ms": 4.4812,
+      "min_ms": 56.8336,
+      "max_ms": 118.1241,
+      "p95_ms": 68.9895
+    }
+  }
+}

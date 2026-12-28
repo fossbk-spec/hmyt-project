@@ -1,0 +1,7 @@
+﻿dataset,fti_mode,total_samples,accuracy,balanced_accuracy,macro_f1,rule_coverage,default_class_rate,conflict_rate,precision_negative,recall_negative,f1_negative,precision_primary,recall_primary,f1_primary,precision_compensated,recall_compensated,f1_compensated
+allhypo_train,recorded_FTI,2798,0.9957,0.9629,0.974,0.9035,0.0965,0.0168,0.9965,0.9992,0.9979,0.9672,0.9219,0.944,0.9933,0.9675,0.9803
+allhypo_train,calculated_FTI,2798,0.9961,0.965,0.9777,0.9035,0.0965,0.0164,0.9965,0.9992,0.9979,0.9833,0.9219,0.9516,0.9934,0.974,0.9836
+allhypo_test,recorded_FTI,972,0.9949,0.9743,0.9679,0.9208,0.0792,0.0195,0.9989,0.9978,0.9983,0.9394,1.0,0.9688,0.9487,0.925,0.9367
+allhypo_test,calculated_FTI,972,0.9969,0.9909,0.9871,0.9208,0.0792,0.0185,0.9989,0.9978,0.9983,1.0,1.0,1.0,0.9512,0.975,0.963
+allhypo_full,recorded_FTI,3770,0.9955,0.9683,0.9739,0.908,0.092,0.0175,0.9971,0.9989,0.998,0.9574,0.9474,0.9524,0.9841,0.9588,0.9713
+allhypo_full,calculated_FTI,3770,0.9963,0.9735,0.9817,0.908,0.092,0.017,0.9971,0.9989,0.998,0.989,0.9474,0.9677,0.9844,0.9742,0.9793

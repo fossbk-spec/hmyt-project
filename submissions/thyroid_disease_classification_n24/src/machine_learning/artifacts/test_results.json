@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "random_state": 42,
+    "train_rows": 2751,
+    "test_rows": 972,
+    "classes": [
+      "negative",
+      "compensated hypothyroid",
+      "primary hypothyroid"
+    ]
+  },
+  "cv_results_15fold": {
+    "TH1": {
+      "hist_gradient_boosting": {
+        "feature_set": "TH1",
+        "n_folds": 15,
+        "metrics": {
+          "macro_recall": {
+            "mean": 97.05,
+            "std": 2.16,
+            "summary": "97.1 ± 2.2"
+          },
+          "macro_f1": {
+            "mean": 96.19,
+            "std": 1.93,
+            "summary": "96.2 ± 1.9"
+          },
+          "ovr_pr_auc": {
+            "mean": 98.96,
+            "std": 0.91,
+            "summary": "99.0 ± 0.9"
+          },
+          "recall_primary": {
+            "mean": 93.76,
+            "std": 6.43,
+            "summary": "93.8 ± 6.4"
+          },
+          "precision_primary": {
+            "mean": 92.14,
+            "std": 5.4,
+            "summary": "92.1 ± 5.4"
+          },
+          "recall_compensated": {
+            "mean": 97.84,
+            "std": 1.93,
+            "summary": "97.8 ± 1.9"
+          },
+          "recall_negative": {
+            "mean": 99.57,
+            "std": 0.28,
+            "summary": "99.6 ± 0.3"
+          }
+        }
+      },
+      "random_forest": {
+        "feature_set": "TH1",
+        "n_folds": 15,
+        "metrics": {
+          "macro_recall": {
+            "mean": 98.13,
+            "std": 2.28,
+            "summary": "98.1 ± 2.3"
+          },
+          "macro_f1": {
+            "mean": 95.64,
+            "std": 2.87,
+            "summary": "95.6 ± 2.9"
+          },
+          "ovr_pr_auc": {
+            "mean": 98.93,
+            "std": 1.51,
+            "summary": "98.9 ± 1.5"
+          },
+          "recall_primary": {
+            "mean": 95.85,
+            "std": 6.22,
+            "summary": "95.9 ± 6.2"
+          },
+          "precision_primary": {
+            "mean": 90.94,
+            "std": 8.61,
+            "summary": "90.9 ± 8.6"
+          },
+          "recall_compensated": {
+            "mean": 99.35,
+            "std": 1.29,
+            "summary": "99.4 ± 1.3"
+          },
+          "recall_negative": {
+            "mean": 99.17,
+            "std": 0.42,
+            "summary": "99.2 ± 0.4"
+          }
+        }
+      }
+    },
+    "TH2": {
+      "hist_gradient_boosting": {
+        "feature_set": "TH2",
+        "n_folds": 15,
+        "metrics": {
+          "macro_recall": {
+            "mean": 96.84,
+            "std": 2.42,
+            "summary": "96.8 ± 2.4"
+          },
+          "macro_f1": {
+            "mean": 95.56,
+            "std": 2.25,
+            "summary": "95.6 ± 2.2"
+          },
+          "ovr_pr_auc": {
+            "mean": 97.79,
+            "std": 1.71,
+            "summary": "97.8 ± 1.7"
+          },
+          "recall_primary": {
+            "mean": 93.8,
+            "std": 7.01,
+            "summary": "93.8 ± 7.0"
+          },
+          "precision_primary": {
+            "mean": 92.63,
+            "std": 5.81,
+            "summary": "92.6 ± 5.8"
+          },
+          "recall_compensated": {
+            "mean": 97.4,
+            "std": 2.95,
+            "summary": "97.4 ± 3.0"
+          },
+          "recall_negative": {
+            "mean": 99.33,
+            "std": 0.41,
+            "summary": "99.3 ± 0.4"
+          }
+        }
+      },
+      "random_forest": {
+        "feature_set": "TH2",
+        "n_folds": 15,
+        "metrics": {
+          "macro_recall": {
+            "mean": 97.51,
+            "std": 2.36,
+            "summary": "97.5 ± 2.4"
+          },
+          "macro_f1": {
+            "mean": 94.98,
+            "std": 3.22,
+            "summary": "95.0 ± 3.2"
+          },
+          "ovr_pr_auc": {
+            "mean": 97.66,
+            "std": 2.02,
+            "summary": "97.7 ± 2.0"
+          },
+          "recall_primary": {
+            "mean": 94.32,
+            "std": 6.58,
+            "summary": "94.3 ± 6.6"
+          },
+          "precision_primary": {
+            "mean": 90.96,
+            "std": 9.22,
+            "summary": "91.0 ± 9.2"
+          },
+          "recall_compensated": {
+            "mean": 99.14,
+            "std": 1.85,
+            "summary": "99.1 ± 1.8"
+          },
+          "recall_negative": {
+            "mean": 99.08,
+            "std": 0.45,
+            "summary": "99.1 ± 0.5"
+          }
+        }
+      }
+    }
+  },
+  "held_out_test_results": {
+    "TH1": {
+      "hist_gradient_boosting": {
+        "macro_recall": 99.926,
+        "macro_f1": 99.0223,
+        "ovr_pr_auc": 99.6176,
+        "accuracy": 99.7942,
+        "balanced_accuracy": 99.926,
+        "recall_negative": 99.778,
+        "recall_compensated": 100.0,
+        "recall_primary": 100.0,
+        "precision_negative": 100.0,
+        "precision_compensated": 97.561,
+        "precision_primary": 96.875,
+        "confusion_matrix": [
+          [
+            899,
+            1,
+            1
+          ],
+          [
+            0,
+            40,
+            0
+          ],
+          [
+            0,
+            0,
+            31
+          ]
+        ]
+      },
+      "random_forest": {
+        "macro_recall": 99.778,
+        "macro_f1": 97.2597,
+        "ovr_pr_auc": 99.9197,
+        "accuracy": 99.3827,
+        "balanced_accuracy": 99.778,
+        "recall_negative": 99.3341,
+        "recall_compensated": 100.0,
+        "recall_primary": 100.0,
+        "precision_negative": 100.0,
+        "precision_compensated": 90.9091,
+        "precision_primary": 93.9394,
+        "confusion_matrix": [
+          [
+            895,
+            4,
+            2
+          ],
+          [
+            0,
+            40,
+            0
+          ],
+          [
+            0,
+            0,
+            31
+          ]
+        ]
+      }
+    },
+    "TH2": {
+      "hist_gradient_boosting": {
+        "macro_recall": 99.852,
+        "macro_f1": 98.1919,
+        "ovr_pr_auc": 99.7774,
+        "accuracy": 99.5885,
+        "balanced_accuracy": 99.852,
+        "recall_negative": 99.556,
+        "recall_compensated": 100.0,
+        "recall_primary": 100.0,
+        "precision_negative": 100.0,
+        "precision_compensated": 93.0233,
+        "precision_primary": 96.875,
+        "confusion_matrix": [
+          [
+            897,
+            3,
+            1
+          ],
+          [
+            0,
+            40,
+            0
+          ],
+          [
+            0,
+            0,
+            31
+          ]
+        ]
+      },
+      "random_forest": {
+        "macro_recall": 99.741,
+        "macro_f1": 96.8676,
+        "ovr_pr_auc": 99.1277,
+        "accuracy": 99.2798,
+        "balanced_accuracy": 99.741,
+        "recall_negative": 99.2231,
+        "recall_compensated": 100.0,
+        "recall_primary": 100.0,
+        "precision_negative": 100.0,
+        "precision_compensated": 88.8889,
+        "precision_primary": 93.9394,
+        "confusion_matrix": [
+          [
+            894,
+            5,
+            2
+          ],
+          [
+            0,
+            40,
+            0
+          ],
+          [
+            0,
+            0,
+            31
+          ]
+        ]
+      }
+    }
+  }
+}

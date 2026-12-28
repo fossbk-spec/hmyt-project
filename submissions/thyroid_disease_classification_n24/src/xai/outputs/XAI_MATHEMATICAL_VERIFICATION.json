@@ -1,0 +1,22 @@
+{
+  "dataset": "UCI Allhypo Development Set",
+  "sample_count": 2751,
+  "feature_count": 21,
+  "total_evaluations": 8253,
+  "expected_values": {
+    "negative": 8.204118213900482,
+    "compensated": -5.223446144157151,
+    "primary": -8.242203590430387
+  },
+  "model_output_space": "raw_log_odds (decision_function margin)",
+  "probability_link_function": "multiclass_softmax",
+  "additivity_equation": "Margin_c(x) = Expected_Value_c + Sum_{i=1}^M phi_{c, i}(x)",
+  "numerical_tolerance_threshold": 1e-07,
+  "max_absolute_residual": 4.618527782440651e-14,
+  "mean_absolute_residual": 3.0087407180981206e-15,
+  "median_absolute_residual": 1.7763568394002505e-15,
+  "p99_absolute_residual": 1.808331262509426e-14,
+  "samples_satisfying_tolerance": 8253,
+  "compliance_percentage": 100.0,
+  "status": "PASS (Exact Numerical Additivity Verified)"
+}
