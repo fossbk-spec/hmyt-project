@@ -1,10 +1,10 @@
-# Tự rà soát kỹ thuật khi hoàn thiện N17
+# Rà soát kỹ thuật khi hoàn thiện N17
 
-Ngày 28/12/2026. Người đảm nhiệm phần hoàn thiện: đại diện nhóm 202414821, có Codex hỗ trợ phân tích code và thực thi kiểm tra. Đây không phải review độc lập của 202414865 hoặc 202414845.
+Ngày 28/12/2026. Codex hỗ trợ rà soát code và thực thi kiểm tra theo yêu cầu đại diện nhóm N17. Đây là rà soát kỹ thuật có AI hỗ trợ, không phải peer review độc lập.
 
-## Thay đổi người phụ trách
+## Phân bổ đóng góp nhóm xác nhận
 
-Đại diện nhóm thông báo trong phiên hỗ trợ rằng hai thành viên còn lại đã rút và yêu cầu tự đảm nhiệm phần việc còn lại. Đây là thông tin do đại diện cung cấp, chưa phải xác nhận điều chỉnh nhóm của giảng viên. Không xóa hoặc sửa nội dung KT1/KT2, không quy lại phần trăm đóng góp cả kỳ từ thông tin này. Snapshot 60/20/20 ngày 27/12 vẫn là thông tin tự khai trước đó, không phải đo lường Git hay xác nhận hoàn thành của từng người.
+202414821: 60% — phương pháp, code, mô hình, đánh giá, Data Steward và điều phối. 202414865: 20% — tổng hợp y văn, báo cáo. 202414845: 20% — slides, trình bày và đối chiếu đầu ra. Đây là khai báo do đại diện nhóm xác nhận, không suy từ Git authorship. Phân bổ này không thay thế bằng chứng reviewer khác tác giả tại KT3 B3.
 
 ## Phạm vi rà soát
 
@@ -38,6 +38,6 @@ Receipt có run_id để phân biệt lần chạy; vẫn phải kiểm exit cod
 
 ## Yêu cầu review độc lập của KT3
 
-Yêu cầu reviewer khác tác giả và comment của reviewer dẫn tới commit sửa **chưa được đáp ứng**. Bản tự rà soát này không thay đổi sự thật đó. Nhóm đề nghị giảng viên xem xét cách đánh giá phù hợp cho tình trạng người thực hiện hiện tại; chưa có chấp thuận ngoại lệ. Các phiếu review chưa có chữ xác nhận không dùng làm bằng chứng đã review.
+Yêu cầu reviewer khác tác giả và comment của reviewer dẫn tới commit sửa **chưa được đáp ứng**. Bản tự rà soát này không thay đổi sự thật đó. Các phiếu review chưa có chữ xác nhận không dùng làm bằng chứng đã review.
 
 Khai báo AI: Codex thực hiện rà soát kỹ thuật, gợi ý và viết sửa, tests, tổng hợp kết quả trong phiên hỗ trợ theo yêu cầu đại diện. Không ghi nhận hai thành viên còn lại đã đọc/chạy/approve.

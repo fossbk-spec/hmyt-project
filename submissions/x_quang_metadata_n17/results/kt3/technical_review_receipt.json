@@ -24,8 +24,11 @@
     }
   ],
   "prepared_on": "2026-12-28",
-  "completion_owner": "202414821 with Codex assistance",
-  "member_withdrawal_source": "User statement in support session; instructor confirmation not supplied",
+  "completion_owner": "N17; technical checks assisted by Codex at representative request",
   "independent_human_review_complete": false,
-  "exception_approved_by_instructor": false
+  "contribution_self_report": {
+    "202414821": 60,
+    "202414865": 20,
+    "202414845": 20
+  }
 }
