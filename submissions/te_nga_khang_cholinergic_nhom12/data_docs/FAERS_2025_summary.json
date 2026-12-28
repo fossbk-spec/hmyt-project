@@ -1,0 +1,81 @@
+{
+  "total_reports": 342950,
+  "fall_reported_1": 10499,
+  "fall_reported_0": 332451,
+  "fall_reported_rate_pct": 3.0614,
+  "by_quarter": {
+    "Q1": {
+      "cases": 77494,
+      "fall_1": 2293,
+      "fall_0": 75201,
+      "rate_pct": 2.959
+    },
+    "Q2": {
+      "cases": 78014,
+      "fall_0": 75726,
+      "fall_1": 2288,
+      "rate_pct": 2.933
+    },
+    "Q3": {
+      "cases": 95360,
+      "fall_0": 92510,
+      "fall_1": 2850,
+      "rate_pct": 2.989
+    },
+    "Q4": {
+      "cases": 92082,
+      "fall_1": 3068,
+      "fall_0": 89014,
+      "rate_pct": 3.332
+    }
+  },
+  "quality_flags": {
+    "no_therapy": 147184,
+    "sex_missing_or_unknown": 14841,
+    "no_indications": 18154
+  },
+  "drug_rows_matched_with_current_cohort": 1710030,
+  "unique_case_drug_pairs": 1267683,
+  "rows_in_Drug_initial_during_pipeline": 1710138,
+  "removed_age_outliers_over_120": 30,
+  "original_unique_cases_from_four_quarters_before_age_filter": 1465808,
+  "cases_latest_version_missing_or_invalid_age": 582146,
+  "excluded_deleted_case_ids_in_2025_files": 21483,
+  "ml_header": [
+    "primaryid",
+    "caseid",
+    "report_quarter",
+    "caseversion",
+    "fda_dt_AUDIT_ONLY",
+    "age_years",
+    "sex",
+    "n_drug_rows",
+    "n_unique_meds",
+    "n_suspect_drug_rows",
+    "n_concomitant_drug_rows",
+    "n_interacting_drug_rows",
+    "n_therapy_rows",
+    "n_indication_rows",
+    "ACB_total_TO_COMPUTE",
+    "DDI_pair_count_TO_COMPUTE",
+    "fall_reported",
+    "n_reactions_AUDIT_ONLY",
+    "fall_related_PT_AUDIT_ONLY",
+    "age_raw",
+    "age_unit",
+    "age_grp",
+    "reporter_country",
+    "occr_country",
+    "event_dt_AUDIT_ONLY",
+    "first_therapy_start_AUDIT_ONLY",
+    "last_therapy_end_AUDIT_ONLY"
+  ],
+  "methods": {
+    "dedup": "caseid latest caseversion across all 2025 quarters, tie FDA_DT newer, then quarter newer",
+    "age": "explicit AGE/AGE_COD converted to years, 65 <= age <= 120; AGE_GRP E alone insufficient",
+    "fall_reported": "REAC MedDRA PT exactly Fall in current primaryid; 0 only means absent in reported reactions",
+    "medication": "prod_ai preferred, drugname fallback; uppercase and trim whitespace; not pharmacologic ingredient standardization",
+    "ACB_DDI": "missing until externally verified references are mapped; blank not zero",
+    "data_leakage": "REAC and after-event report fields audit only; not ML predictors"
+  }
+}
