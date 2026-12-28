@@ -1,6 +1,6 @@
 # Bài kiểm tra lần 3 — nhom03 — iqa_fundus
 
-- Fork: https://github.com/kmyquachnguyen219-source/hmyt-project · Nhánh: `submit/iqa_eyeq-nhom03`. Nhánh này không phải `gd6-evaluation-xai` hay `gd7-ieee-paper` như đề yêu cầu. Xem C2 và B3.
+- Fork: https://github.com/kmyquachnguyen219-source/hmyt-project · Nhánh: `submit/iqa_eyeq-nhom03`. Hai nhánh `gd6-evaluation-xai` và `gd7-ieee-paper` được tạo sáng 28/12. Xem C2 và B3.
 - Thư mục nộp: `submissions/iqa_eyeq_nhom03/report/bai_kiem_tra/`. Tên thư mục chưa khớp quy ước `iqa_fundus_nhom03`. Xem B2, check `S.MANIFEST`.
 - Thành viên (MSSV) và vai trò theo KT2: 20233761 (Project Lead / ML), 20233768 (Data & Preprocess), 20233774 (Eval & XAI / Docs & MLOps). Vai trò thực tế ghi ở C3.
 - SHA nộp KT2: `1302f3ca7cefcf7f886bf1dd7798a007e076d831` (fork `huyismyname/hmyt-project`, nhánh `gd5-proposed-model`, file `submissions/N03_iqa_eyeq/report/kiem_tra_lan_2.md`) · Link KT1 trên Drive: xem dòng KT1 trong `README.md` cùng thư mục
@@ -27,7 +27,7 @@
 | Cách chia tập / leakage | KT1 Phần IV; KT2 B1 | Theo bệnh nhân. Test là tập test chính thức của EyeQ. Val là 10% số bệnh nhân của train, seed 42 | **Giữ nguyên**, dùng chung cho E1–E7 | E1 [cell 2, dòng 19] `VAL_FRAC`; E1 [cell 4, dòng 35] `GroupShuffleSplit`; E6/E7 [cell 2, dòng 12] `VAL_FRAC = 0.10  # MUST equal E1` |
 | Giảm nguy cơ PROBAST+AI: Participants | KT2 C3 | "Giảm thiểu bằng external DRIMDB" | **Đã làm, nhưng không giảm được nguy cơ.** External cho thấy mô hình không chuyển giao sang máy chụp khác (ECE 0.266) | `e4_results.json` |
 | Giảm nguy cơ: Predictors | KT2 C3 | "Augment an toàn (không blur/noise)" | **Làm một phần.** E1 vẫn dùng `ColorJitter(brightness=0.1, contrast=0.1)`. Phép này thay đổi đúng các thuộc tính quyết định chất lượng ảnh (độ sáng, độ tương phản). E6 chỉ dùng phép biến đổi hình học | E1 [cell 5, dòng 8]; E6 [cell 5, dòng 8–9] |
-| Giảm nguy cơ: Outcome | KT2 C3 | "Phân tích riêng ranh giới Usable" | **Đã làm.** Lỗi Usable↔Good và Reject→Usable được phân tích qua Grad-CAM | `report/…tex:439–452`. Kết quả Grad-CAM nằm trên Drive `N03_E6_gradcam/`, chưa có trong repo |
+| Giảm nguy cơ: Outcome | KT2 C3 | "Phân tích riêng ranh giới Usable" | **Đã làm.** Lỗi Usable↔Good và Reject→Usable được phân tích qua Grad-CAM | `report/…tex:439–452`. Notebook và kết quả: `src/03_Code/Milestone3_E6_GradCAM.ipynb`, `GradCAM_README.md` (nhánh `gd7-ieee-paper`, `31746c70`) |
 | Giảm nguy cơ: Analysis | KT2 C3 | Chia chống rò rỉ, calibration, bootstrap CI, external | **Đã làm.** Có thêm paired bootstrap và quy tắc chọn τ trên tập val | `e6_vs_R0_bootstrap.csv`; `e7_paired_bootstrap.csv`; `report/…tex:269–274` |
 | Cam kết FAIR trong Phụ lục (25/10) | Phụ lục nộp kèm KT2 | File `eyeq_patient_level_split_v1.csv` kèm MD5 | **Chưa làm.** File không tồn tại. Phép chia được sinh lại trong code mỗi lần chạy. Checksum của dữ liệu đến 28/12 mới được ghi lại (D4) | `git ls-tree -r e7517872` không có file này |
 
@@ -76,7 +76,7 @@ flowchart LR
 
 | Bước | Script / notebook | Đầu vào | Đầu ra (file, checksum) | Nhánh | Phụ trách |
 |---|---|---|---|---|---|
-| 0. Tải + tiền xử lý | `ChuanBi_Data_v2.ipynb` (**chưa có trong repo**, chỉ có trên Drive/Colab) | CSV nhãn HzFu/EyeQ commit fbe4618b; ảnh Kaggle DR | `eyeq_labels.csv` sha256 `fd4add14c49a7ca3dd5ddfc0718cd209f0e3ee41da94ce9187020b17a1fd4eb9`; `eyeq_512.zip` 1,429,124,412 B, sha256 chưa tính (D4); `drimdb.zip` | Không áp dụng — chạy trên Colab, chưa commit | 20233761 (Drive owner) |
+| 0. Tải + tiền xử lý | `ChuanBi_Data_v2.ipynb` (**chưa có trong repo**, chỉ có trên Drive/Colab) | CSV nhãn HzFu/EyeQ commit fbe4618b; ảnh Kaggle DR | `eyeq_labels.csv` sha256 `fd4add14c49a7ca3dd5ddfc0718cd209f0e3ee41da94ce9187020b17a1fd4eb9`; `eyeq_512.zip` 1,429,124,412 B, sha256 `d9218edd9f03839b373205918d95481147175eb5f95dc0b818d028230d2304f9`; `drimdb.zip` | Không áp dụng — chạy trên Colab, chưa commit | 20233761 (Drive owner) |
 | 1. Chia tập | E1 [cell 3–4] (chép nguyên sang E6, E7) | `eyeq_labels.csv` | Không ghi ra file (sinh lại khi chạy). Output: 11,281/1,262/16,249 ảnh | `submit/…` (commit `39d97af5`) | 20233761 |
 | 2. Baseline E1 | `src/03_Code/Milestone3_E1_FGRNet_Reproduce.ipynb` | Bước 1 | `e1_results.json` sha256 `1d39a05c…892189`; `fgrnet_e1_best.pth` (Drive, 113,727,154 B) | `submit/…` | 20233761 |
 | 3. Calibration E2 | `Milestone3_E2_Calibration.ipynb` | Checkpoint E1 | `e2_results.json` sha256 `f807ba90…6dbe`; logit val/test (Drive) | `submit/…` | 20233761 |
@@ -86,7 +86,7 @@ flowchart LR
 | 7. Focal E5b | `Milestone3_E5b_FocalReject.ipynb` | Bước 1 | `e5_improved_results.json` sha256 `90901c02…3c292d` | `submit/…` | 20233761 |
 | 8. E6 | `Milestone3_E6_MultiColorSpace_XAttn.ipynb`, `E6_cell12c_vs_R0.py` | Bước 1 + logit E2 | `e6_summary.csv`, `e6_paired_bootstrap.csv`, `e6_vs_R0_bootstrap.csv` | `submit/…` (`ba0a7d60`) | 20233761 |
 | 9. E7 | `Milestone3_E7_LogReg_Baseline.ipynb` | Bước 1 + logit E2 | `e7_summary.csv`, `e7_paired_bootstrap.csv`, `e7_lr_coefficients.csv` | `submit/…` (`ba0a7d60`) | 20233761 |
-| 10. Grad-CAM | Notebook Grad-CAM trên Colab (**chưa có trong repo**) | Checkpoint E1 | Drive `N03_E6_gradcam/`: `e6_gradcam_results.json`, `gradcam_selected.csv`, `gradcam_grid.png` (10/12) | Không áp dụng — chưa commit | 20233768 (Drive owner) |
+| 10. Grad-CAM | `src/03_Code/Milestone3_E6_GradCAM.ipynb` | Checkpoint E1 | `e6_gradcam_results.json`, `gradcam_selected.csv` (139 ảnh), `GradCAM_README.md`. Bản đồ có chứa ảnh nên chỉ để trên Drive `N03_E6_gradcam/` | `gd6-evaluation-xai` → `gd7-ieee-paper` (PR #1, #2) | 20233768 (chạy, 10/12); 20233774 (đưa vào repo, 28/12) |
 | 11. Bài báo | `report/N03_Fundus_IQA_IEEE.tex` (+ `E6_section_v2.tex`, `e7_numbers.tex`) | Các file kết quả trên | `N03_Fundus_IQA_IEEE.pdf` | `submit/…` (`e4c2f66f`) | 20233761 |
 
 ### A2. Điểm kiểm soát
@@ -193,7 +193,7 @@ flowchart LR
 | `M3.ABLATION` | ⚠️ | Công cụ chỉ thấy `report/…tex:334` | **Dương tính giả một phần.** Bảng ablation có tồn tại: E6 A0–A3 so với R0 (`E6_section_v2.tex:22–51`, `tab:e6`, `tab:e6r0`), chuỗi E1→E2→E5a (`tex:323–333`), E5b. Nhưng file này được nạp bằng `\input`, nên regex của công cụ không đọc tới. **Phần lỗi thật:** chưa có ablation "bỏ augmentation" hay "bỏ decoder FGR-Net" | Giải trình. Không train thêm trước Final | 20233761 | Không áp dụng — không sửa |
 | `M3.TRACKING` | ⚠️ | E1 [cell 8, dòng 35] `to_csv(… 'train_history.csv')` | **Lỗi thật** (không có W&B/TensorBoard) | Giải trình: chỉ log ra CSV. Hơn nữa file `train_history` cũng chưa được commit. Kế hoạch: commit các CSV log từ Drive | 20233761 | Vẫn ⚠️ (28/12) |
 | `M4.METRICS` | ⚠️ | Thiếu PR-AUC; E1 [cell 1, dòng 10] chỉ import `f1_score, confusion_matrix` | **Lỗi thật** | **Đã sửa ở commit KT3:** thêm `src/03_Code/E8_reject_ci_prauc.py` và `e8_results.json`. PR-AUC (Reject so với phần còn lại) = 0.884 [0.874–0.893], ROC-AUC = 0.956. Chưa tính cho E7 | 20233761 | ✅ (28/12) |
-| `M4.XAI` | ⚠️ | Công cụ chỉ thấy attention weights ở E6 [cell 7, dòng 34] | **Lỗi thật về bằng chứng.** Grad-CAM đã làm (139 bản đồ, `tex:439–452`) nhưng notebook và kết quả chỉ nằm trên Drive `N03_E6_gradcam/` | Kế hoạch: commit notebook Grad-CAM, `e6_gradcam_results.json` (285 B) và `gradcam_selected.csv` (10,696 B) vào `src/03_Code/`. Ảnh `gradcam_grid.png` (2.8 MB) dưới 10 MB nên được phép commit. Chưa làm tại thời điểm nộp KT3 | 20233768 | Vẫn ⚠️ (28/12) |
+| `M4.XAI` | ⚠️ | Công cụ chỉ thấy attention weights ở E6 [cell 7, dòng 34] | **Lỗi thật về bằng chứng.** Grad-CAM đã làm (139 bản đồ, `tex:439–452`) nhưng tại `e7517872` notebook và kết quả chỉ nằm trên Drive | **Đã sửa sáng 28/12:** thêm `Milestone3_E6_GradCAM.ipynb`, `e6_gradcam_results.json`, `gradcam_selected.csv`, `GradCAM_README.md` qua PR #1 và #2 (`31746c70d7d2e51075e09f15d7da9f8d7755d085`) | 20233774 | Đã có đủ file ở `gd7-ieee-paper` |
 | `F.PAPER_STRUCTURE` | ⚠️ | Báo thiếu "References" | **Dương tính giả.** Bài báo dùng `\begin{thebibliography}` (`tex:615–685`). IEEEtran tự in tiêu đề "References" nên trong `.tex` không có dòng `\section{References}` để công cụ tìm thấy | Giải trình | 20233761 | Không áp dụng |
 | `F.CREDIT` | ⚠️ | Không có mục CRediT | **Lỗi thật** | Thêm bảng CRediT ở C3 vào `README.md` và một đoạn "Author contributions" trước `\begin{thebibliography}`. Bài báo chưa sửa | 20233761 | Công cụ báo ✅ vì gặp từ "CRediT" trong file KT3 này; bài báo vẫn thiếu mục |
 | `F.README_RUN` | ⚠️ | `README.md:54` | **Lỗi thật** (không có một lệnh duy nhất) | Giải trình: pipeline phụ thuộc Colab + Drive (`README.md:87–89`). Kế hoạch có thể làm: `jupyter nbconvert --execute` theo thứ tự E1…E7 trong một `run_all.sh`, đọc biến môi trường `DATA_ROOT` | 20233761 | Chưa sửa, vẫn ⚠️ (28/12) |
@@ -203,13 +203,14 @@ flowchart LR
 
 ### B3. Review nội bộ qua PR
 
-**Hiện trạng tại SHA `e7517872`: chưa đạt.** Fork nộp bài chỉ có hai nhánh `main` và `submit/iqa_eyeq-nhom03`. Toàn bộ 40 commit là upload qua giao diện web ("Add files via upload"), không có merge commit nào, tức là chưa có PR nội bộ nào được merge (`git log --merges origin/main..submit/iqa_eyeq-nhom03` trả về rỗng). PR duy nhất là PR #42 lên `fossbk-spec/hmyt-project`. Đó là PR cuối, không phải review nội bộ.
+**Tại SHA `e7517872` (20/12): chưa có PR nội bộ nào.** Toàn bộ 40 commit là upload web, không có merge commit. Sáng 28/12 nhóm mở và merge hai PR nội bộ trên fork, từ `gd6-evaluation-xai` vào `gd7-ieee-paper`:
 
 | PR (link) | Tác giả | Reviewer | Nội dung review chính | Commit sửa | Bài học |
 |---|---|---|---|---|---|
-| Không có | Không áp dụng — chưa có PR nội bộ | Không có | Không có | Không có | Làm việc trên Colab/Drive rồi upload web một lần thì không có chỗ để review. Lỗi chọn τ trên test (D5) là loại lỗi mà một PR có người đọc lại đáng lẽ phát hiện được |
+| [#1](https://github.com/kmyquachnguyen219-source/hmyt-project/pull/1) `feat(xai): add Grad-CAM results`, merge `53172531` | 20233774 | Chưa xác nhận được người review; 20233774 tự merge | Không trích ở đây vì chưa xác nhận được nhận xét nào | `fdf3642c` "docs(xai): describe Grad-CAM result files": giải thích cách chọn 139 ảnh (seed 42) và ý nghĩa từng cột | File kết quả phải kèm mô tả cách tạo thì người khác mới đọc được |
+| [#2](https://github.com/kmyquachnguyen219-source/hmyt-project/pull/2) `feat(xai): add Grad-CAM notebook`, merge `31746c70` | 20233774 | Như trên | Như trên | `58260e23` "docs(xai): add rerun steps and check result": thêm cách chạy lại và ma trận đối chiếu với E1 (mỗi ô lệch tối đa 2 ảnh) | Kiểm lại checkpoint trước khi giải thích mô hình |
 
-Hai PR nhóm cần làm sau KT3: (1) đưa notebook Grad-CAM và output E1–E4 vào repo; (2) thêm mục CRediT vào bài báo.
+**Tự đánh giá: đạt một phần.** Có 2 PR và mỗi PR có commit bổ sung trước khi merge, nhưng chưa có bằng chứng về vòng review của một thành viên khác. Lỗi chọn τ trên test (D5) là loại lỗi mà một PR có người đọc lại đáng lẽ phát hiện được. Việc còn lại: đưa output E1–E4 vào repo, thêm mục CRediT vào bài báo.
 
 ### B4. Biomedical Reproducibility Checklist
 
@@ -221,7 +222,7 @@ Hai PR nhóm cần làm sau KT3: (1) đưa notebook Grad-CAM và output E1–E4 
 | Cố định random seed | Đạt (trừ GPU) | E1 [cell 1, dòng 12–14]; E7 [cell 1, dòng 14–15]. Không đặt `cudnn.deterministic` | Nêu trong phần hạn chế |
 | requirements.txt cố định phiên bản; README có lệnh tái lập | **Chưa** | Đã ghim 11 gói (`requirements.txt`). Không có một lệnh duy nhất; Python không ghi phiên bản (A3) | Xem B2 `F.README_RUN` |
 | Sens, Spec, F1, ROC-AUC, PR-AUC + 95% CI | **Đạt cho mô hình chính, một phần cho các mô hình khác** | Có sens/spec theo lớp (`e1_results.json`), macro-F1 kèm CI, AUC DRIMDB kèm CI (`e4_results.json`). Bổ sung ở KT3 (`e8_results.json`, bootstrap 2,000 lần theo bệnh nhân): độ nhạy Reject E1 0.673 [0.656–0.690], E5a 0.783 [0.768–0.799]; PR-AUC Reject 0.884 [0.874–0.893]. **Thiếu:** PR-AUC cho E6, E7 | Tính tương tự từ logit E6, E7 |
-| XAI + phân tích lỗi | **Đạt một phần** | `tex:439–452`: 139 bản đồ; cả 79 ca Reject→Good có P(Reject) < 0.05; 353/973 ca Reject→Usable vượt τ. Code không có trong repo | B2 `M4.XAI` |
+| XAI + phân tích lỗi | **Đạt một phần** | `tex:439–452`: 139 bản đồ; cả 79 ca Reject→Good có P(Reject) < 0.05; 353/973 ca Reject→Usable vượt τ. Notebook: `Milestone3_E6_GradCAM.ipynb` (`31746c70`) | Chưa có nhận xét của bác sĩ về bản đồ |
 | Số liệu truy vết được tới output | **Đạt một phần** | `I.RESULT_TRACE` 74/81. Riêng `e5a_tau037_val_selected.json` là file dựng lại, không phải output gốc (A3) | `E8_reject_ci_prauc.py` tính lại được 698 so với 699 |
 | Trích dẫn có trong .bib, DOI đã xác minh | Đạt một phần | 15/16 mục có DOI. `--online` chưa chạy | Chạy `--online` |
 | AI Disclosure + docs/ai_disclosure_log.md | Đạt | `tex:600`; `docs/ai_disclosure_log.md` (commit `643eaec8`) | — |
@@ -261,7 +262,7 @@ Ngày dự kiến được quy đổi từ "Tuần N" của KT2 B4, **giả đ�
 | Calibration + reject option | 20233761 | M3 | Tuần 7–10 (15/11) | 18/10 | `e2_results.json`, `e3_results.json` (18/10) | −28 cho phần chạy. Việc đổi độ đo E3 sang leak (KT2 B2) **chưa làm** |
 | External DRIMDB | 20233761 | M3 | Tuần 10 (15/11) | 18/10 | `e4_results.json` (18/10 17:12) | −28. Việc "kiểm tra thành phần DRIMDB" **chưa làm** |
 | Chi phí bất đối xứng / 2 giai đoạn | 20233761 | M3 | Tuần 11–12 (29/11) | 21/11 (quét trên test); 20/12 (τ chọn trên val) | `e5_threshold_results.json` (21/11); `e5a_tau037_val_selected.json` (`ba0a7d60`) | −8 cho bản đầu; **+21** cho bản đúng (D5). Mô hình 2 giai đoạn bị bỏ |
-| XAI (Grad-CAM) + phân tích lỗi Reject | 20233768 | M4 | Tuần 11–12 (29/11) | 10/12 | Drive `N03_E6_gradcam/` (10/12, 20233768); `tex:439` | +11. Nhóm không ghi lại lý do |
+| XAI (Grad-CAM) + phân tích lỗi Reject | 20233768 | M4 | Tuần 11–12 (29/11) | 10/12 | Drive `N03_E6_gradcam/` (10/12, 20233768); `tex:439`; vào repo 28/12 (`31746c70`, 20233774) | +11. Nhóm không ghi lại lý do |
 | Paper IEEE + dọn repo tái lập | 20233761, 20233768 | Final | Tuần 13–15 (20/12) | 20/12 (repo); 27/12 (Assignment) | `e4c2f66f`, `643eaec8`, `e7517872`; PR #42 | 0 |
 | *Phát sinh:* E6 đa không gian màu + R0 | 20233761 | M3 bổ sung | — | 17/12 | `e6_R0_results.json` trên Drive (17/12 03:03); repo `ba0a7d60` | Không áp dụng — GV gợi ý sau KT2 |
 | *Phát sinh:* E7 hồi quy logistic, datasheet, TRIPOD+AI | 20233761 | Final | — | 20/12 | `e7_results.json` trên Drive (20/12 03:43); `2954511e` | Không áp dụng — góp ý của GV ngày 20/12 |
@@ -276,22 +277,22 @@ Ngày dự kiến được quy đổi từ "Tuần N" của KT2 B4, **giả đ�
 | gd3-… | Không | — |
 | gd4-… | Không | — |
 | gd5-proposed-model | **Có, trên fork khác** (`huyismyname/hmyt-project`) | `1302f3ca7cefcf7f886bf1dd7798a007e076d831` (09/11) |
-| gd6-evaluation-xai | Không | — |
-| gd7-ieee-paper | Không | — |
-| submit/iqa_eyeq-nhom03 (nhánh nộp) | Có | `e75178728fef77d1acdceaa97d7c80b1eb4d921c` (20/12) |
+| gd6-evaluation-xai | **Có** (28/12) | `58260e234608dda805f171b69287bb9d1d470889` |
+| gd7-ieee-paper | **Có** (28/12) | `31746c70d7d2e51075e09f15d7da9f8d7755d085` |
+| submit/iqa_eyeq-nhom03 (nhánh nộp) | Có | `36802f12219cb6933465431b1555294d03a9a69f` (28/12), trước lần cập nhật cuối của file này |
 
 - **Issue báo cáo tuần:** nhóm không dùng Issue để báo cáo tuần. Báo cáo tuần được nộp dạng file trên Drive cho các tuần W2, W3, W4, W5, W6, W7, W12: **7/15 tuần có bằng chứng, 0/15 dưới dạng Issue**.
-- **Commit đúng quy ước:** **5/48 = 10.4%**. Nhánh nộp: 0/40; nhánh gd5: 5/8. Lệnh đếm:
+- **Commit đúng quy ước:** **10/53 = 18.9%** (không tính merge commit, đến `36802f12`). Nhánh nộp: 1/41; gd5: 5/8; gd6: 4/4. Đến hết 20/12 chỉ là 5/48 = 10.4%. Lệnh đếm:
 
   ```bash
   RX='^(feat|fix|docs|chore|refactor|test|perf|style|ci|build|exp|data)(\([^)]+\))?: .+'
-  git log --format=%s origin/main..submit/iqa_eyeq-nhom03 | grep -cE "$RX"                    # 0 / 40
+  git log --format=%s origin/main..submit/iqa_eyeq-nhom03 | grep -cE "$RX"                    # 1 / 41
   git -C ../hfork log --format=%s origin/main..origin/gd5-proposed-model | grep -cE "$RX"     # 5 / 8
   ```
 
-- **Commit theo thành viên** (`git shortlog -sn origin/main..<nhánh>`, tên thay bằng alias): M-A (20233761) 16 commit trên nhánh nộp, tất cả ngày 20/12, cộng 8 commit trên gd5 ngày 09/11, tổng 24. M-B (20233768) 24 commit, ngày 13–14/12. M-C (20233774) 0 commit.
+- **Commit theo thành viên** (`git shortlog -sn origin/main..<nhánh>`, tên thay bằng alias): M-A (20233761) 16 commit trên nhánh nộp, tất cả ngày 20/12, cộng 8 commit trên gd5 ngày 09/11, và 1 commit ngày 28/12, tổng 25. M-B (20233768) 24 commit, ngày 13–14/12. M-C (20233774) 4 commit và 2 merge trên gd6/gd7, ngày 28/12.
 
-**Tự đánh giá:** Git chỉ được dùng làm nơi nộp cuối kỳ, không phải nơi làm việc hằng ngày. Có 40/40 commit là upload qua web, và toàn bộ commit dồn vào ba ngày 09/11, 13/12, 20/12. Công việc thật diễn ra trên Colab và Drive (xem các mốc ở C1).
+**Tự đánh giá:** Git chỉ được dùng làm nơi nộp cuối kỳ, không phải nơi làm việc hằng ngày. Đến 20/12, 40/40 commit trên nhánh nộp là upload qua web. Commit dồn vào vài ngày: 09/11, 13–14/12, 20/12 và 28/12. Nhánh gd6, gd7 và PR nội bộ chỉ có từ sáng 28/12. Công việc thật diễn ra trên Colab và Drive (xem các mốc ở C1).
 
 ### C3. Vai trò và đóng góp
 
@@ -301,16 +302,16 @@ KT2 khai 4 vai trò: Project Lead / ML, Data & Preprocess, Eval & XAI, Docs & ML
 |---|---|---|---|---|
 | Project Lead / ML: Conceptualization, Methodology, Software, Formal analysis, Writing – original draft | 20233761 | E1–E7, bài báo, slide | Chủ sở hữu trên Drive của toàn bộ file kết quả E1–E7; 16 + 8 commit; `e4c2f66f` | KT1 không có bảng đóng góp để so |
 | Data & Preprocess: Data curation, Investigation | KT2 ghi 20233768 | Chuẩn bị dữ liệu | `eyeq_512.zip` trên Drive thuộc tài khoản của 20233761 (04/10). Không có bằng chứng trên Drive cho phần của 20233768 ở việc này | Có, so với KT2 |
-| Eval & XAI: Validation, Visualization | KT2 ghi 20233774. **Thực tế:** Grad-CAM do 20233768 làm | Grad-CAM, phân tích lỗi | Drive `N03_E6_gradcam/` thuộc tài khoản 20233768 (10–13/12) | **Có thay đổi** so với KT2: Grad-CAM chuyển sang 20233768. Nhóm không ghi quyết định này lúc đổi |
-| Docs & MLOps: Data curation (repo), Writing – review & editing, Project administration | 20233768 (repo), 20233774 (theo KT2) | Dựng repo nộp, README, `submission.json` | 24 commit của 20233768 (13–14/12): `a56649b7` "Create submission.json", `d2e7b390` "Create README.md". 20233774: đồng tác giả các báo cáo tuần W2–W7, W12 (tên trên file Drive); chưa có bằng chứng riêng trong repo | KT1 không có bảng đóng góp để so |
+| Eval & XAI: Validation, Visualization | KT2 ghi 20233774. **Thực tế:** Grad-CAM do 20233768 làm | Grad-CAM, phân tích lỗi | Drive `N03_E6_gradcam/` thuộc tài khoản 20233768 (10–13/12) | **Có thay đổi** so với KT2: 20233768 chạy Grad-CAM; 20233774 đưa notebook, kết quả và tài liệu vào repo (PR #1, #2) |
+| Docs & MLOps: Data curation (repo), Writing – review & editing, Project administration | 20233768 (repo), 20233774 (theo KT2) | Dựng repo nộp, README, `submission.json` | 24 commit của 20233768 (13–14/12): `a56649b7` "Create submission.json", `d2e7b390` "Create README.md". 20233774: đồng tác giả các báo cáo tuần W2–W7, W12 (tên trên file Drive); 4 commit và 2 PR ngày 28/12 (`94750d0e`, `fdf3642c`, `96f3d752`, `58260e23`) | KT1 không có bảng đóng góp để so |
 
-> Repo **không có commit nào của 20233774**. Nếu không bổ sung được bằng chứng khác (Drive, báo cáo tuần), check `I.CONTRIBUTION` (Zero Freerider) có thể ảnh hưởng tới hệ số đóng góp cá nhân. Nhóm ghi nhận điểm này ở đây cho trung thực.
+> Đóng góp trên repo của 20233774 chỉ bắt đầu từ ngày 28/12; trước đó phần việc của thành viên này không có dấu vết commit. Nhóm ghi nhận điểm này để thầy đối chiếu.
 
 ### C4. Rủi ro và nhật ký quyết định
 
 | Rủi ro (KT2 B5) | Điều đã xảy ra | Cách xử lý | Bằng chứng |
 |---|---|---|---|
-| (i) Kết quả nằm trên Colab/Drive, cần commit để truy vết | **Đã xảy ra một phần.** JSON/CSV được commit ngày 13/12 và 20/12. Vẫn còn ngoài repo: output của E1–E4, notebook chọn τ trên val của E5a, Grad-CAM, `ChuanBi_Data_v2`, log huấn luyện | Commit JSON kết quả; ghi rõ trong README | `README.md:87–89`; B2 |
+| (i) Kết quả nằm trên Colab/Drive, cần commit để truy vết | **Đã xảy ra một phần.** JSON/CSV được commit ngày 13/12 và 20/12. Vẫn còn ngoài repo: output của E1–E4, notebook chọn τ trên val của E5a, `ChuanBi_Data_v2`, log huấn luyện | Commit JSON kết quả; ghi rõ trong README | `README.md:87–89`; B2 |
 | (ii) Gói DRIMDB trên Kaggle có 651 ảnh so với khoảng 216 của bản gốc, nghi có ảnh tăng cường | Không kiểm tra thêm. Kết quả external được nêu là kết quả tham khảo | Đưa vào phần hạn chế | `tex:513–527`; `e4_results.json` `n` = 651 |
 | (iii) Nhãn Usable chủ quan | **Đã xảy ra.** Lỗi tập trung ở ranh giới: 781 ảnh Usable→Good, 973 ảnh Reject→Usable | Phân tích Grad-CAM; dùng leak làm metric thay cho accuracy | `e1_results.json` |
 | Câu hỏi cho GV: giữ test chính thức hay tự chia 70/15/15 | Giữ test chính thức | — | E1 [cell 4, dòng 16–20] |
@@ -326,7 +327,7 @@ KT2 khai 4 vai trò: Project Lead / ML, Data & Preprocess, Eval & XAI, Docs & ML
 - **Rủi ro còn lại đến Final:**
   1. Vấn đáp về Git và PR: điểm yếu C2, B3.
   2. Notebook gốc chọn τ của E5a không có trong repo; chỉ có đường kiểm chứng lại (`E8`: 698, E7: 707).
-  3. 20233774 chưa có bằng chứng đóng góp trên repo.
+  3. Đóng góp của 20233774 trên repo chỉ có từ 28/12.
   4. Đổi tên thư mục (`S.MANIFEST`) có thể ảnh hưởng PR #42.
   5. Chưa có kết quả `--online`.
 
@@ -437,7 +438,7 @@ KT2 khai 4 vai trò: Project Lead / ML, Data & Preprocess, Eval & XAI, Docs & ML
   - `Label_EyeQ_train.csv`: sha256 `34f39f8923f62a13fcaeccef7e5da7ec607b45805e7736042fa274b2731b9480`
   - `Label_EyeQ_test.csv`: sha256 `209135bb0dff2d6203c445ee010cbdcb925edb5338a040dc6ae62c06649047b3`. Cả hai lấy từ commit fbe4618b, đây là lần sửa cuối của thư mục `data/` (15/11/2019), nên nguồn không đổi trong suốt học kỳ.
   - `eyeq_labels.csv` trên Drive (04/10/2026): sha256 `fd4add14c49a7ca3dd5ddfc0718cd209f0e3ee41da94ce9187020b17a1fd4eb9`, MD5 `e62617ce61ffe407e74b09c141d36171`. File này **trùng từng byte** với bản dựng lại từ hai CSV nguồn bằng đúng code của `ChuanBi_Data_v2.ipynb [cell 12, cell 18]` (kiểm ngày 28/12 bằng `cmp`).
-  - `eyeq_512.zip`: 1,429,124,412 B, sha256 **chưa tính** tại thời điểm nộp. Hiện chỉ định danh bằng kích thước và ngày tạo (04/10/2026). Lệnh sẽ chạy: `sha256sum eyeq_512.zip`.
+  - `eyeq_512.zip`: 1,429,124,412 B, sha256 `d9218edd9f03839b373205918d95481147175eb5f95dc0b818d028230d2304f9`, MD5 `40e8cac742aa5bc846a7f5a4e9a7b1ea` (lấy từ metadata Google Drive ngày 28/12/2026).
   - `drimdb.zip`: chưa tính checksum.
 
 | Quyết định làm sạch | Số mẫu bị ảnh hưởng | file:dòng | Lý do |
@@ -503,7 +504,7 @@ KT2 khai 4 vai trò: Project Lead / ML, Data & Preprocess, Eval & XAI, Docs & ML
 |---|---|---|---|---|
 | 1 | Không chuyển giao sang máy chụp khác | DRIMDB AUC 0.663, ECE 0.266 (`e4_results.json`) | Mọi kết luận chỉ đúng trong phân phối EyePACS; không thể khẳng định cổng an toàn khi triển khai | **Không** — cần dữ liệu mới. Đã nêu trong phần hạn chế |
 | 2 | Bước chọn τ của kết quả chính không có code gốc trong repo; E1–E4 không có output | `e5a_tau037_val_selected.json` (trường `source`: dựng lại từ slide); check `F.NOTEBOOK_EXEC` | Con số cuối kiểm lại được (E8: 698 so với 699), nhưng người ngoài phải tin nhóm về việc τ = 0.37 được chọn trên val. E7 [cell 8] chọn lại trên val cũng ra 0.37, nên rủi ro thấp | **Có** — commit bản E1–E5a có output từ Drive |
-| 3 | Quản lý dự án và review yếu: 0 PR nội bộ, 0 nhánh gd trên fork nộp, 10.4% commit đúng quy ước, 1 thành viên không có commit, một phần pipeline (tiền xử lý, Grad-CAM) nằm ngoài repo | C2, B3, A1 | Không ảnh hưởng tới số liệu, nhưng làm giảm khả năng truy vết và kiểm chứng độc lập | **Một phần** — commit các notebook còn thiếu, mở 2 PR nội bộ (B3). Lịch sử commit không thể sửa lại |
+| 3 | Quản lý dự án và review yếu: PR nội bộ và nhánh gd6, gd7 chỉ có từ 28/12, chưa có bằng chứng review chéo; 18.9% commit đúng quy ước; notebook tiền xử lý nằm ngoài repo | C2, B3, A1 | Không ảnh hưởng tới số liệu, nhưng làm giảm khả năng truy vết và kiểm chứng độc lập | **Một phần** — đã đưa Grad-CAM vào repo qua 2 PR (B3); còn notebook tiền xử lý. Lịch sử commit không thể sửa lại |
 
 ---
 

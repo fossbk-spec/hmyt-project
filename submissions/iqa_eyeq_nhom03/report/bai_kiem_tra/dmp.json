@@ -150,7 +150,7 @@
           "type": "other"
         },
         "title": "EyeQ images cropped and resized to 512x512 (derived)",
-        "description": "28,792 RGB JPEG q95, black border cropped (sum RGB > 20), bilinear resize; 1,429,124,412 bytes; created 2026-10-04 by ChuanBi_Data_v2.ipynb cells 14 and 18. sha256: to be recorded by the team.",
+        "description": "28,792 RGB JPEG q95, black border cropped (sum RGB > 20), bilinear resize; 1,429,124,412 bytes; created 2026-10-04 by ChuanBi_Data_v2.ipynb cells 14 and 18. sha256 d9218edd9f03839b373205918d95481147175eb5f95dc0b818d028230d2304f9.",
         "type": "image",
         "personal_data": "no",
         "sensitive_data": "yes",
