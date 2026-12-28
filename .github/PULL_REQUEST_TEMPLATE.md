@@ -28,6 +28,20 @@ CI "Review Submission (rubric)" đọc checklist bên dưới — đánh dấu [
 - [ ] Mọi trích dẫn có trong `.bib` với DOI đã xác minh — không dùng trích dẫn do AI tự sinh
 - [ ] Có mục AI Disclosure trong báo cáo + `docs/ai_disclosure_log.md`
 
+## Hồ sơ chung kết (chỉ điền nếu milestone = final)
+
+- [ ] Reference papers (danh mục, DOI/link hợp lệ và BibTeX)
+- [ ] Slide bảo vệ cuối kỳ
+- [ ] Report theo rubric
+- [ ] Dataset hoặc metadata/link truy cập chính thức theo điều kiện cấp phép
+- [ ] Code, môi trường và lệnh tái lập
+- [ ] POSTER
+- [ ] Exam Sheet 1, Exam Sheet 2 và Exam Sheet 3 (theo mẫu đã giao; không đăng phiếu có định danh/điểm công khai)
+- [ ] Final Assignment và Google Drive đã cập nhật cùng phiên bản; giảng viên và các thành viên nhóm có quyền phù hợp
+- [ ] Đã gửi email thông báo cho giảng viên và các thành viên nhóm; không đưa email, phiếu thi có dữ liệu cá nhân hoặc liên kết riêng tư vào PR công khai
+
+Checklist này để giảng viên/TA đối soát thủ công, không phải kết quả CI hay điểm tự động. Xem [CONTRIBUTING.md](https://github.com/fossbk-spec/hmyt-project/blob/main/CONTRIBUTING.md) về hướng dẫn và mẫu email.
+
 ## Giải trình (nếu có)
 
 Các mục ❌/⚠️ trong báo cáo review mà nhóm cho là dương tính giả, hoặc hạn chế đã biết của bài làm.

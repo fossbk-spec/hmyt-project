@@ -75,7 +75,7 @@ Trường bắt buộc: `topic_slug`, `topic_id`, `group_code`, `members`.
 `milestone` (tùy chọn: `m1`, `m2`, `m3`, `m4`, `final` — mặc định `final`) cho
 công cụ review biết chỉ đánh giá các tiêu chí đến mốc đó.
 
-## 3. Quy tắc bắt buộc về quyền riêng tư (CI sẽ chặn nếu vi phạm)
+## 3. Quy tắc bắt buộc về quyền riêng tư (CI kiểm một phần; giảng viên kiểm phần còn lại)
 
 1. **Không đưa dữ liệu bệnh nhân thật** vào bất kỳ đâu trong PR — dùng dữ
    liệu công khai (MIMIC/PTB-XL/PhysioNet...) hoặc dữ liệu tự mô phỏng
@@ -91,10 +91,31 @@ công cụ review biết chỉ đánh giá các tiêu chí đến mốc đó.
    `submission.json` không phải placeholder) — đây là **lưới an toàn cuối**,
    không thay thế trách nhiệm tự rà soát của nhóm trước khi nộp.
 
-## 4. Câu hỏi thường gặp
+## 4. Hồ sơ nộp bài chung kết (Final Grading)
+
+Nhóm cập nhật đầy đủ các tài liệu sau:
+
+1. Reference papers — tài liệu tham khảo, DOI hoặc link nguồn.
+2. Slide — slide báo cáo cuối kỳ.
+3. Report — báo cáo cuối kỳ.
+4. Dataset — dữ liệu hoặc link nguồn hợp lệ theo giấy phép.
+5. Code — mã nguồn và README hướng dẫn chạy lại.
+6. POSTER — poster đồ án.
+7. Three exam sheets — Exam Sheet 1, Exam Sheet 2, Exam Sheet 3 theo mẫu đã giao.
+
+**Nộp bài:** Upload cùng phiên bản lên **Final Assignment** và **Google Drive**.
+Sau khi upload xong, gửi email thông báo cho **giảng viên và các thành viên
+nhóm**, ghi mã nhóm, đề tài và link Google Drive (cấp quyền phù hợp).
+Duy trì PR/commit như hướng dẫn ở trên.
+
+Không đưa thông tin cá nhân, điểm, phiếu kiểm tra có định danh, dữ liệu bệnh
+nhân hoặc dữ liệu hạn chế chia sẻ lên GitHub công khai. Checklist do giảng viên
+đối soát; không thay đổi rubric hay điểm.
+
+## 5. Câu hỏi thường gặp
 
 **Check "Review Submission (rubric)" báo nhiều ❌/⚠️, có bị trừ điểm không?**
-Không trực tiếp — đó là kiểm tra tự động mang tính tư vấn (xem Mục 5). Điểm
+Không trực tiếp — đó là kiểm tra tự động mang tính tư vấn (xem Mục 6). Điểm
 do giảng viên chấm theo rubric. Nhưng các mục ❌ thường trùng đúng chỗ bị
 trừ điểm, nên sửa trước khi nghiệm thu; nếu cho là dương tính giả, giải
 trình trong mô tả PR.
@@ -112,7 +133,7 @@ Có — mỗi nhóm vẫn có thư mục riêng (`ma_nhom` khác nhau), không x
 Vì `main` được bảo vệ (branch protection) — chỉ nhận thay đổi qua PR đã
 qua CI xanh, tránh 1 nhóm vô tình (hoặc cố ý) ghi đè bài của nhóm khác.
 
-## 5. Tự kiểm tra theo rubric và nâng cao chất lượng
+## 6. Tự kiểm tra theo rubric và nâng cao chất lượng
 
 `scripts/review_project.py` đối chiếu bài nộp với
 [Khung Quản Lý & Rubric](https://fossbk-spec.github.io/hmyt-book/du_an_mon_hoc)
