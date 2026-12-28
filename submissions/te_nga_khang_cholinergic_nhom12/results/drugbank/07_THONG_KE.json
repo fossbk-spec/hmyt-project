@@ -1,0 +1,39 @@
+{
+  "source": "DrugBank 5.1 extract, Hui Yu (2020), DDI_data.csv",
+  "source_url": "https://data.mendeley.com/datasets/md5czfsfnd/1",
+  "snapshot_utc": "2026-12-13T21:28:51.325183+00:00",
+  "rxnorm_snapshot_sha256": "a19f40f2c5b7d14a242fb8dda02fa1795e15a475c38f85b5030d3d6597695597",
+  "drugbank_file_sha256": {
+    "DDI_data.csv": "816c0dbbc434b31c02baa1186cb010bd330c09f98150150e25aadbd6717a0e59"
+  },
+  "drugbank_source_statistics": {
+    "source_rows": 222696,
+    "unique_pairs": 222271,
+    "unique_names": 1868,
+    "unique_ids": 1868,
+    "ambiguous_names": 0,
+    "pairs_with_multiple_interaction_types": 375
+  },
+  "n_catalog_drug_names": 27926,
+  "n_catalog_queried": 12705,
+  "catalog_status_count": {
+    "NOT_LISTED_IN_DRUGBANK_DOWNLOAD": 2033,
+    "DRUGBANK_MATCHED": 2048,
+    "PENDING_RXNORM_QC": 23845
+  },
+  "unique_verified_names": 2715,
+  "matched_unique_names": 1226,
+  "matched_catalog_occurrences": 1191896,
+  "total_catalog_occurrences": 1854074,
+  "baseline_rows": 342950,
+  "baseline_rows_by_ddi_status": {
+    "PARTIAL_COVERAGE": 229651,
+    "ALL_COMPONENTS_MATCHED_TO_DOWNLOAD": 113299
+  },
+  "baseline_rows_with_at_least_one_documented_pair": 100429,
+  "source_drug_rows": 1710030,
+  "medication_rows_missing_id": 0,
+  "components_missing_name": 0,
+  "components_not_in_catalog": 0,
+  "note": "Exact names only. All reported ingredients, distinct DrugBank IDs within primaryid+caseid. Counts are documented potential pairs in downloaded files, not observed interactions or proof of coadministration. Unlisted pairs are not confirmed absent. Full mapping is not full database coverage. Interaction types are retained as text; no severity inferred.  No target used in feature extraction. Raw ML rows preserved; apply original baseline filters before training. Partial counts depend on snapshot coverage."
+}
