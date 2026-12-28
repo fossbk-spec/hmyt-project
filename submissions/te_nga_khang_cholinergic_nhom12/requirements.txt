@@ -1,0 +1,6 @@
+# Danh sach PHIEN BAN ghi trong frozen_config.json, chua phai lock day du.
+# Xac nhan tu moi truong chay goc va bo sung cac dependency con lai (SHAP, matplotlib, ...).
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+xgboost==3.4.1
