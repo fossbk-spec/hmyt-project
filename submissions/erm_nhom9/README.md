@@ -10,8 +10,6 @@ Thành viên thực hiện: Nguyễn Thị Thùy Dương – 20233741 (Phụ tr�
 
 GVHD: TS. Hoàng Quang Huy
 
-Fork: <URL fork hmyt-project của nhóm> · Nhánh: gd6-evaluation-xai
-
 1. Dữ liệu, cohort và nhãn
 
 Nguồn dữ liệu là bộ dữ liệu công khai OCTDL (2024) chụp trên máy Optovue, gồm ảnh cắt lớp quang học võng mạc (OCT B-scan) và tệp nhãn OCTDL_labels.csv.
