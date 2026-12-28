@@ -1,0 +1,34 @@
+{
+  "n_images": 16249,
+  "n_patients": 12048,
+  "T": 0.831,
+  "tau": 0.37,
+  "bootstrap": "2000 patient-level resamples, seed 42",
+  "argmax": {
+    "reject_sensitivity": 0.673,
+    "ci95": [
+      0.6556,
+      0.6898
+    ],
+    "reject_leak": 1053,
+    "usable_blocked": 268
+  },
+  "gated": {
+    "reject_sensitivity": 0.7832,
+    "ci95": [
+      0.7681,
+      0.7987
+    ],
+    "reject_leak": 698,
+    "usable_blocked": 572
+  },
+  "reject_vs_rest": {
+    "pr_auc": 0.8836,
+    "pr_auc_ci95": [
+      0.8744,
+      0.8928
+    ],
+    "roc_auc": 0.9565,
+    "prevalence": 0.1982
+  }
+}
