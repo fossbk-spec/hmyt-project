@@ -1,0 +1,185 @@
+{
+  "dmp": {
+    "title": "DMP — Xử lý dữ liệu khuyết trong phân loại tiến trình bệnh Alzheimer (Đề tài 3.2, nhom04)",
+    "description": "Kế hoạch quản lý dữ liệu nghiên cứu (maDMP theo RDA DMP Common Standard v1.1) cho đồ án ET4248: tích hợp 8/10 bảng gốc ADNIMERGE2 tại lần khám cơ sở (N=3.485 bệnh nhân CN/MCI/AD), quy trình chống rò rỉ dữ liệu Zero-Leakage, kiểm soát DUA ADNI và xuất kết quả tổng hợp công khai.",
+    "language": "vie",
+    "created": "2026-12-26T12:00:00Z",
+    "modified": "2026-12-26T12:00:00Z",
+    "dmp_id": {
+      "identifier": "https://github.com/wolfbundau/hmyt-project/blob/gd6-evaluation-xai/submissions/sa_sut_tri_tue_nhom04/report/bai_kiem_tra/dmp.json",
+      "type": "url"
+    },
+    "contact": {
+      "name": "Data Steward — MSSV 20233800 (nhom04)",
+      "mbox": "20233800@sis.hust.edu.vn",
+      "contact_id": {
+        "identifier": "MSSV:20233800",
+        "type": "other"
+      }
+    },
+    "contributor": [
+      {
+        "name": "Thành viên 1 — MSSV 20233800",
+        "mbox": "20233800@sis.hust.edu.vn",
+        "contributor_id": {
+          "identifier": "MSSV:20233800",
+          "type": "other"
+        },
+        "role": [
+          "Data Steward",
+          "Evaluation & XAI Lead",
+          "Literature Review"
+        ]
+      },
+      {
+        "name": "Thành viên 2 — MSSV 20233740",
+        "mbox": "20233740@sis.hust.edu.vn",
+        "contributor_id": {
+          "identifier": "MSSV:20233740",
+          "type": "other"
+        },
+        "role": [
+          "Data Curation & Pipeline Lead",
+          "Model & Ablation Engineering"
+        ]
+      }
+    ],
+    "ethical_issues_exist": "yes",
+    "ethical_issues_description": "Nghiên cứu thứ cấp trên dữ liệu ADNI (đã có IRB approval và informed consent tại các điểm thu thập gốc Bắc Mỹ). Nhóm truy cập dữ liệu theo ADNI Data Use Agreement (DUA), tuyệt đối không công khai dòng dữ liệu cá thể trên GitHub và không dán dòng dữ liệu ADNI vào công cụ AI trực tuyến.",
+    "project": [
+      {
+        "title": "Học máy trong Y tế (ET4248) — Đề tài 3.2: Xử lý dữ liệu khuyết trong phân loại tiến trình bệnh Alzheimer (nhom04)",
+        "description": "Phân loại đa lớp tiến trình CN -> MCI -> AD trên dữ liệu bảng đa phương thức bị khuyết (ADNI baseline, N=3.485), tuân thủ Zero Data Leakage, Calibration và TreeSHAP.",
+        "start": "2026-09-13",
+        "end": "2026-12-31"
+      }
+    ],
+    "dataset": [
+      {
+        "title": "ADNIMERGE2 Raw Clinical/Cognitive/Genetics/MRI Tables (11 bảng gốc sử dụng)",
+        "description": "Các bảng gốc trích xuất từ gói R ADNIMERGE2 (ADSP_PHC_DEMODX, APOERES, MMSE, CDR, ADAS, FAQ, ADSP_PHC_COGN, ADSP_PHC_T1_FS, PTDEMOG, MOCA, NEUROBAT) tải từ cổng LONI IDA (https://adni.loni.usc.edu/). Lưu cục bộ (gitignored), không chia sẻ công khai.",
+        "type": "tabular_raw",
+        "dataset_id": {
+          "identifier": "https://adni.loni.usc.edu/",
+          "type": "url"
+        },
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "data_quality_assurance": [
+          "Kiểm tra mã định danh RID duy nhất và lọc PHC_Visit == 1, PHC_Diagnosis in {1,2,3}.",
+          "Chuyển mã khuyết quy ước ADNI (-1, -4) sang NaN trước mọi tính toán thống kê.",
+          "Đối chiếu từ điển biến gốc ADSP_PHC_MERGED_DATADIC_20260521.csv."
+        ],
+        "security_and_privacy": [
+          {
+            "title": "ADNI DUA & Local-Only Storage",
+            "description": "Chỉ lưu trên máy cục bộ và thư mục hạn chế quyền 04 Datasets/ của nhóm; nằm trong .gitignore; cấm tải lên GitHub hoặc gửi vào AI trực tuyến. Sau khi kết thúc học phần, dữ liệu cục bộ được giữ kín hoặc xóa an toàn theo điều khoản ADNI DUA."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "ADNI LONI Controlled Access",
+            "description": "Truy cập yêu cầu nộp đơn và được ADNI phê duyệt DUA.",
+            "access_url": "https://adni.loni.usc.edu/",
+            "data_access": "closed",
+            "format": [
+              "text/csv",
+              "application/x-r-data"
+            ],
+            "byte_size": 74797254,
+            "license": [
+              {
+                "license_ref": "https://adni.loni.usc.edu/terms-of-use/",
+                "start_date": "2026-09-13"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "ADNI Baseline Derived Cohort (adni_baseline_cn_mci_ad.csv)",
+        "description": "Dữ liệu dẫn xuất sau tích hợp 8 bảng ADNIMERGE2 (3.485 bệnh nhân × 33 cột: CN 1.523, MCI 1.432, AD 530). SHA-256: a6572e75edd8d738c0ac08d204cb7457ec6a7cad9956ffcbd4e262e5638cd501. Kèm bảng EDA thô 10 bảng (3.485 × 19).",
+        "type": "tabular_derived",
+        "dataset_id": {
+          "identifier": "sha256:a6572e75edd8d738c0ac08d204cb7457ec6a7cad9956ffcbd4e262e5638cd501",
+          "type": "other"
+        },
+        "personal_data": "no",
+        "sensitive_data": "yes",
+        "data_quality_assurance": [
+          "Assert df['RID'].is_unique (3.485 RID duy nhất).",
+          "Assert Train ∩ Val = Train ∩ Test = Val ∩ Test = ∅ theo RID trong m2_split.py.",
+          "Kiểm chứng tái tạo khớp SHA-256: a6572e75edd8d738c0ac08d204cb7457ec6a7cad9956ffcbd4e262e5638cd501."
+        ],
+        "security_and_privacy": [
+          {
+            "title": "Rủi ro tái định danh dữ liệu bảng",
+            "description": "Đã loại PTID và Diagnosis_Date khỏi đầu vào mô hình (X); RID chỉ dùng nội bộ để chia tập. Ghi nhận rủi ro tổ hợp nhân khẩu học hiếm (ví dụ Race=4 chỉ n=3 ca). Tuyệt đối không commit file CSV dẫn xuất lên GitHub công khai."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "Local Reproduction Only (tái tạo bằng build_cohort.py)",
+            "description": "Không phân phối trực tiếp; người có quyền ADNI tự tái tạo từ bảng gốc qua lệnh python src/src/build_cohort.py --adni-dir <path>.",
+            "data_access": "closed",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 744863,
+            "license": [
+              {
+                "license_ref": "https://adni.loni.usc.edu/terms-of-use/",
+                "start_date": "2026-11-09"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Mã nguồn pipeline, bảng chỉ số tổng hợp, đồ thị và báo cáo (nhom04)",
+        "description": "Toàn bộ script tái lập (src/run_all.py, src/src/*.py), file CSV/JSON kết quả tổng hợp cấp quần thể (results/), 15+ hình vẽ, references.bib đã xác minh Crossref, requirements.txt khóa phiên bản, slide và báo cáo KT1/KT2/KT3. Không chứa bất kỳ dòng dữ liệu bệnh nhân nào.",
+        "type": "software_and_aggregate_results",
+        "dataset_id": {
+          "identifier": "https://github.com/wolfbundau/hmyt-project",
+          "type": "url"
+        },
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "data_quality_assurance": [
+          "Kiểm tra tự động bằng scripts/validate_submission.py ([PASSED]) và scripts/review_project.py --milestone m4 --online.",
+          "Khóa cố định phiên bản thư viện trong requirements.txt và SEED=42.",
+          "Xác minh 19/19 DOI trong report/references.bib trực tiếp qua Crossref REST API."
+        ],
+        "security_and_privacy": [
+          {
+            "title": "Ẩn danh thành viên trên repo công khai",
+            "description": "Thành viên chỉ ghi bằng MSSV (20233800, 20233740); đã che họ tên sinh viên trên trang 1 của kiem_tra_lan_1.pdf."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "GitHub Public Fork & Google Drive SSoT",
+            "description": "Công khai trên GitHub fork wolfbundau/hmyt-project và đồng bộ bản sao lên Google Drive 02 Report/Bai kiem tra/.",
+            "access_url": "https://github.com/wolfbundau/hmyt-project",
+            "data_access": "open",
+            "format": [
+              "text/x-python",
+              "text/markdown",
+              "text/csv",
+              "application/json",
+              "application/pdf",
+              "image/png"
+            ],
+            "available_until": "2031-12-31",
+            "license": [
+              {
+                "license_ref": "https://opensource.org/licenses/MIT",
+                "start_date": "2026-12-26"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "python_version": "3.11.9",
+  "seed": 42,
+  "elapsed_seconds": 1007.79,
+  "n_train": 2439,
+  "n_val": 523,
+  "n_test": 523,
+  "n_numeric_features_with_indicators": 16,
+  "n_categorical_features": 3
+}

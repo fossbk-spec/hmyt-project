@@ -1,0 +1,142 @@
+{
+  "LogisticRegression_main": {
+    "macro_f1": 0.7868,
+    "roc_auc_macro": 0.9147,
+    "per_class": {
+      "CN": {
+        "sensitivity": 0.8246,
+        "specificity": 0.8746
+      },
+      "MCI": {
+        "sensitivity": 0.707,
+        "specificity": 0.8442
+      },
+      "AD": {
+        "sensitivity": 0.8875,
+        "specificity": 0.9391
+      }
+    },
+    "confusion_matrix": [
+      [
+        188,
+        40,
+        0
+      ],
+      [
+        36,
+        152,
+        27
+      ],
+      [
+        1,
+        8,
+        71
+      ]
+    ]
+  },
+  "RandomForest_main": {
+    "macro_f1": 0.7614,
+    "roc_auc_macro": 0.9083,
+    "per_class": {
+      "CN": {
+        "sensitivity": 0.8289,
+        "specificity": 0.8508
+      },
+      "MCI": {
+        "sensitivity": 0.6837,
+        "specificity": 0.8247
+      },
+      "AD": {
+        "sensitivity": 0.8,
+        "specificity": 0.9436
+      }
+    },
+    "confusion_matrix": [
+      [
+        189,
+        39,
+        0
+      ],
+      [
+        43,
+        147,
+        25
+      ],
+      [
+        1,
+        15,
+        64
+      ]
+    ]
+  },
+  "LogisticRegression_ablation": {
+    "macro_f1": 0.8645,
+    "roc_auc_macro": 0.9721,
+    "per_class": {
+      "CN": {
+        "sensitivity": 0.943,
+        "specificity": 0.9695
+      },
+      "MCI": {
+        "sensitivity": 0.8279,
+        "specificity": 0.9253
+      },
+      "AD": {
+        "sensitivity": 0.875,
+        "specificity": 0.9368
+      }
+    },
+    "confusion_matrix": [
+      [
+        215,
+        13,
+        0
+      ],
+      [
+        9,
+        178,
+        28
+      ],
+      [
+        0,
+        10,
+        70
+      ]
+    ]
+  },
+  "RandomForest_ablation": {
+    "macro_f1": 0.8627,
+    "roc_auc_macro": 0.9707,
+    "per_class": {
+      "CN": {
+        "sensitivity": 0.9079,
+        "specificity": 0.9763
+      },
+      "MCI": {
+        "sensitivity": 0.8558,
+        "specificity": 0.8961
+      },
+      "AD": {
+        "sensitivity": 0.8625,
+        "specificity": 0.9458
+      }
+    },
+    "confusion_matrix": [
+      [
+        207,
+        21,
+        0
+      ],
+      [
+        7,
+        184,
+        24
+      ],
+      [
+        0,
+        11,
+        69
+      ]
+    ]
+  }
+}

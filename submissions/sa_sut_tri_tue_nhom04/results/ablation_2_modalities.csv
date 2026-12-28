@@ -1,0 +1,5 @@
+Experiment,Configuration,Macro_F1,Balanced_Acc,ROC_AUC_OvR,AD_Sensitivity,MCI_Sensitivity
+Ablation_2_Modalities,1_Demographics,0.4297,0.4495,0.6244,0.4125,0.3395
+Ablation_2_Modalities,2_Demo+Cognitive,0.7967,0.8165,0.926,0.8875,0.7023
+Ablation_2_Modalities,3_Demo+Cog+APOE,0.7705,0.79,0.9202,0.8625,0.6698
+Ablation_2_Modalities,4_Full_Multimodal,0.776,0.7892,0.9216,0.8375,0.6837
