@@ -1,0 +1,37 @@
+{
+  "rule_version": "2.2-atc-N02BF-repeat-QC",
+  "snapshot_sha256": "a19f40f2c5b7d14a242fb8dda02fa1795e15a475c38f85b5030d3d6597695597",
+  "input_hashes": {
+    "medications": "1519a56f82ff5e7a4dee5a89b60cfa39aae13bef83adb70591c2bb33a630068d",
+    "rxnorm": "a19f40f2c5b7d14a242fb8dda02fa1795e15a475c38f85b5030d3d6597695597",
+    "ddi": "2131278b9d8befb0a562b4b02b127893c1bf6f52282fd7ae73a1f4a0075497d0",
+    "ddi_meta": "a0fafbacb66188c5e00624554b8bd2a4e105076bd41aaf854823df9977717793",
+    "split": "abaa80e1b23cfcbabc42d5c93cd9d9adba04fe4283db942dbd922663f140a508"
+  },
+  "rxclass_cache_hashes": {
+    "M03B.json": "47cee0d0c14fb377b8912bf79ef4313c518c325d36db03f8ae1b3b9068841269",
+    "N02A.json": "457988d8cda144ba5398c876a32d9410f557405fb74cb70ffe38aba538408dcf",
+    "N02BF.json": "e10d85685c317e8e9bc3207752dff7867c9b5ba744b1465cce342c31aadea282",
+    "N03A.json": "8c93917dc83b9aeaefba7e5b4d5d32dadb0f753041ffd1f93862cf74175a949d",
+    "N03AE.json": "dd4d35370500b15523aaa6aa294a8bdd64e70454e40741801cccd941fe27be84",
+    "N05A.json": "5362850d4d9568d277693cd43203047addb593ac4c7d6d15ef204848bb7d1949",
+    "N05BA.json": "8131483f2de41d281193241f064757003b9e04e4ee494fd5f2ca33025e4c28f1",
+    "N05CD.json": "46cce1c0e54c2df402a0ef4e48ef9d55b1fbd77e0aa5d3785e48a91af8aa7826",
+    "N05CF.json": "c6c14a0ee8b636096231bc8a65e408b0fa8bb1f309cd010f8c52f1ec347e233a",
+    "N06AA.json": "da18abcdf2bd60f1c4648adc2b0e2c3099b841fb83a1d7e1872fcbbff7023464",
+    "N06AB.json": "23f367959beb9321b16da5976d3d29e284b82d2989e7937a7af33873347ad894",
+    "N06AX.json": "918b50c4091c6d4277dcc246c2678382066732044032b6260498eec0c8676aaa",
+    "N07BC.json": "504bea2de6abc55719800c290ac710a42f0f748b82dbc96c7554c978d400c893"
+  },
+  "sources": [
+    "https://doi.org/10.1111/jgs.18372",
+    "https://lhncbc.nlm.nih.gov/RxNav/APIs/api-RxClass.getClassMembers.html",
+    "https://atcddd.fhi.no/atc_ddd_index/"
+  ],
+  "n_validation": 39975,
+  "n_hard_stop": 409,
+  "test_evaluated": false,
+  "ml_trained": false,
+  "run_utc": "2026-12-20T23:06:45.829454+00:00",
+  "limitations": "Ingredient-level ATC proxies and Beers Table 7 subset, not exact or exhaustive clinical classification. No confirmed dose, route, indication or concurrent use. Doxepin excluded from R02 counts without dose; R04 exceptions not inferable. Hard-stop is mandatory research review, not a stop-medication order. No detected rule does not establish safety. R01-R04 independent of DDInter pairs; R05 uses documented Major only. R06 flags incomplete information including DDI coverage. R07 flags repeated verified ingredients across distinct reported drug_seq for review; it does not establish overdose or concurrent use. R07 is an additional research rule, not a Beers criterion. Synthetic tests validate logic only."
+}

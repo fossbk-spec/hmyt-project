@@ -1,0 +1,14 @@
+﻿test,expected,actual,state,passed
+three_cns,R01,R01,HARD_STOP_REVIEW,True
+two_cns,,,NO_TARGET_RULE_DETECTED,True
+two_ac,R02,R02,HARD_STOP_REVIEW,True
+opioid_benzo,R03,R03,HARD_STOP_REVIEW,True
+opioid_gaba,R04,R04,PRIORITY_REVIEW,True
+major,R05,R05,MAJOR_REVIEW,True
+unknown,R06,R06,INCOMPLETE_REVIEW,True
+duplicate,R07,R07,PRIORITY_REVIEW,True
+hard_incomplete,R03|R05|R06,R03|R05|R06,HARD_STOP_REVIEW,True
+dose_unknown,R06,R06,INCOMPLETE_REVIEW,True
+gabapentinoid_cns,R01,R01,HARD_STOP_REVIEW,True
+multiple,R01|R03|R04,R01|R03|R04,HARD_STOP_REVIEW,True
+no_match,,,NO_TARGET_RULE_DETECTED,True
