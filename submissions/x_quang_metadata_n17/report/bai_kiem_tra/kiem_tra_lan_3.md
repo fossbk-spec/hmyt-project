@@ -1,7 +1,7 @@
 # Bài kiểm tra lần 3 — n17 — x_quang_metadata
 
 - Fork: https://github.com/pthaianh2006-rgb/hmyt-project. Nhánh nộp: `gd7-ieee-paper`. Nhánh được tạo trong đợt hoàn thiện này; không ghi ngược thành nhánh đã tồn tại ở các mốc trước.
-- Thành viên và phân công nhóm xác nhận ngày 27/12/2026: **202414821 — 60%** (code, mô hình, đánh giá, Data Steward); **202414865 — 20%** (y văn, báo cáo); **202414845 — 20%** (slides, kiểm tra đầu ra). Đây là tỷ lệ tự khai của nhóm; thống kê Git được trình bày riêng.
+- Snapshot phân công tự khai trước khi thay đổi người phụ trách, ngày 27/12/2026: **202414821 — 60%** (code, mô hình, đánh giá, Data Steward); **202414865 — 20%** (y văn, báo cáo); **202414845 — 20%** (slides, kiểm tra đầu ra). Đây là tỷ lệ tự khai trước đó; thống kê Git được trình bày riêng. Cập nhật 28/12: đại diện thông báo hai thành viên còn lại đã rút, phần hoàn thiện hiện do 202414821 đảm nhiệm với AI hỗ trợ; xem C3. Chưa có xác nhận điều chỉnh nhóm của GV.
 - SHA nộp KT2: `9ba640266d7170bc37385fa0e8da931af91dcb98`. [Comment nộp gốc](https://github.com/fossbk-spec/hmyt-project/issues/20#issuecomment-6878946794).
 - KT1 là `kiem_tra_lan_1.pdf`, bản **CheXchoNet Project Exam Answers** được đại diện nhóm xác nhận. Ngày và link nộp gốc trên Teams/Drive chưa được cung cấp.
 - Ngày chuẩn bị: 27/12/2026. SHA cuối được lấy sau commit và kiểm tra; chưa tìm thấy issue theo dõi KT3 của lớp hoặc xác nhận đồng bộ Drive. Hạn nộp phải lấy từ Assignment, không suy từ hạn 12/12 của bộ báo cáo trước.
@@ -170,12 +170,15 @@ Các check M1.LIT_MATRIX, M3.ABLATION và F.PAPER_STRUCTURE chuyển sang PASS t
 
 DOI bị cắt trong lần kiểm lại: công cụ nhận `10.1016/S2589-7500` thay vì DOI đầy đủ `10.1016/S2589-7500(23)00107-3` trong KT2; đồng thời có thể giữ dấu backtick sau DOI dataset. [Phản hồi KT2 của GV](https://github.com/fossbk-spec/hmyt-project/issues/20#issuecomment-6896113532) đã xác nhận DOI Lancet được viết đúng và PhysioNet DOI giải quyết qua doi.org. Đây là giới hạn parser/registration agency, không phải căn cứ xóa nguồn có thật. Mục PMLR thiếu DOI vẫn cần giải trình bằng proceedings URL, không tự tạo DOI.
 
-### B3. Review nội bộ qua PR
-| PR | Tác giả | Reviewer | Nội dung review | Commit sửa | Bài học |
+### B3. Review nội bộ và tự rà soát khi người phụ trách thay đổi
+| PR | Tác giả | Reviewer độc lập | Rà soát hiện có | Sửa và kiểm chứng | Trạng thái yêu cầu B3 |
 |---|---|---|---|---|---|
-| Chưa có—API fork trả 0 PR tại 27/12 | Chưa có PR để gán | Chưa có reviewer độc lập | Chưa đáp ứng ≥2 PR giữa nhánh gd | Không có SHA sửa do review thật | Không tự đóng vai hai người để tạo bằng chứng; fork_snapshot.json |
+| [PR #1](https://github.com/pthaianh2006-rgb/hmyt-project/pull/1) | pthaianh2006-rgb | Chưa có | Đại diện tự rà soát với Codex: assert bị bỏ dưới -O; receipt cũ và đường dẫn receipt trùng input | Bản hoàn thiện trên gd7; tests/test_kt3_optimized.py; docs/solo_technical_review.md | Chưa đạt reviewer khác tác giả; không ghi hai thành viên đã review |
+| [PR #2](https://github.com/pthaianh2006-rgb/hmyt-project/pull/2) | pthaianh2006-rgb | Chưa có | Codex hỗ trợ kiểm manifest exact roles/keys; bổ sung từ chối header CSV trùng | src/verify_kt3_aggregate.py:16; tests/test_kt3_manifest.py; results/kt3/solo_review_receipt.json | Chưa có comment độc lập dẫn tới commit sửa; tự review không thay thế yêu cầu này |
 
-Hai review thật cần thành viên khác tác giả thực hiện. Không mở PR nộp KT3 vào upstream; yêu cầu này khác với PR nội bộ giữa các nhánh trên fork.
+Ngày 28/12, đại diện thông báo hai thành viên còn lại đã rút và yêu cầu tự đảm nhiệm phần hoàn thiện. Đây là thông tin tự khai hiện tại, chưa phải chấp thuận đổi nhóm hay miễn yêu cầu của giảng viên. 13 test methods đã qua ở normal và -O; kiểm aggregate công khai và identity KT1/KT2 vẫn qua. Đây là tự rà soát kỹ thuật có AI hỗ trợ, không phải independent peer review. Phát hiện, lệnh và giới hạn nằm trong docs/solo_technical_review.md.
+
+PR final của toàn bộ đồ án là [upstream #52](https://github.com/fossbk-spec/hmyt-project/pull/52), đang draft. KT3 được xác nhận bằng comment tại issue #50; không mở thêm PR riêng để nộp KT3.
 
 ### B4. Biomedical Reproducibility Checklist
 | Mục | Đạt/Chưa | Bằng chứng | Kế hoạch nếu Chưa |
@@ -236,12 +239,16 @@ N17 AUROC 0,7712/AP 0,4003 không so như leaderboard với Bhave 0,80 internal,
 - `git shortlog -sn origin/submit/x_quang_metadata-n17 -- submissions/x_quang_metadata_n17` → **2 commit alias N17**. Không ánh xạ tài khoản chung sang ba MSSV. `results/kt3/git_statistics.json`.
 
 ### C3. Vai trò và đóng góp
-| Vai trò CRediT hoặc điều phối | MSSV/alias | Sản phẩm phụ trách | Bằng chứng | Khác KT1? |
-|---|---|---|---|---|
-| Methodology, Software, Formal analysis, Data Steward | 202414821 — 60% | Pipeline, fusion, kiểm aggregate và quản lý dữ liệu | Phân công nhóm xác nhận; source completed; receipt KT3 | KT1 không có bảng đóng góp đã xác minh; không dựng lịch sử |
-| Investigation, Writing original draft | 202414865 — 20% | Y văn, manuscript, phần review | KT2 A2; report/Current-20261211.md; receipt KT3 | KT2 B4 là đề xuất, hiện nhóm xác nhận |
-| Visualization, Validation, Writing review | 202414845 — 20% | Slides, kiểm đầu ra, rehearsal | Slides HW12 và receipt KT3 | Không tự nhận đã chạy Grad-CAM |
-| Project administration/review chung | N17; 202414821 điều phối | Soát hồ sơ, SSoT, giao việc | preparation_receipt.json | 60+20+20=100%, không quy đổi từ commit |
+Snapshot tự khai 27/12 là 202414821 60%, 202414865 20%, 202414845 20%; không phải tỷ lệ rút từ Git hay bằng chứng từng sản phẩm đã được mỗi người hoàn thành. Giữ snapshot để truy vết, không sửa KT1/KT2 và không quy lại đóng góp cả kỳ khi chưa có minh chứng.
+
+Theo thông báo hiện tại của đại diện ngày 28/12, hai thành viên còn lại đã rút khỏi phần làm tiếp. Phần hoàn thiện từ thời điểm thông báo được giao lại như sau; chưa có xác nhận điều chỉnh nhóm của GV:
+
+| Vai trò CRediT hoặc điều phối | Phụ trách hoàn thiện hiện tại | Sản phẩm | Bằng chứng |
+|---|---|---|---|
+| Methodology, Software, Formal analysis, Data Steward | 202414821, có Codex hỗ trợ | Checker, tests, kiểm aggregate, quản lý dữ liệu | src/verify_kt3_aggregate.py; results/kt3/solo_review_receipt.json |
+| Investigation, Writing original draft | 202414821, có AI hỗ trợ tổng hợp | Hoàn thiện KT3, phụ lục, tài liệu y văn đã có; không giả định chạy nghiên cứu mới | report/bai_kiem_tra/kiem_tra_lan_3.md; docs/solo_technical_review.md |
+| Visualization, Validation, Writing review | 202414821, có AI hỗ trợ | Poster, bản gộp, PDF, tự rà soát code và soát hồ sơ | Hồ sơ final Drive; docs/solo_technical_review.md; không có độc lập peer review |
+| Project administration | 202414821 | Chốt SHA, SSoT và liên hệ GV về giới hạn review | README và comment xác nhận tại issue #50; bản nháp email chưa gửi |
 
 ### C4. Rủi ro và nhật ký quyết định
 | Rủi ro KT2 B5 | Điều đã xảy ra | Cách xử lý | Bằng chứng |
@@ -348,7 +355,7 @@ Kết quả trả lời ở mức **thử nghiệm nội bộ**: image training 
 | # | Điểm yếu | Bằng chứng | Ảnh hưởng | Sửa trước Final? |
 |---|---|---|---|---|
 | 1 | Thiếu untouched evaluation và CI latest | independent_validation=false; private scores không được cung cấp trong export | Không khẳng định generalization/clinical utility | Có thể tính CI nếu có scores cấp quyền; không tự tạo external mới |
-| 2 | Git/review thật chưa đáp ứng | fork_snapshot: 0 PR, 0 issue tuần, chỉ gd5 trên remote | Thiếu B3 và lịch sử phối hợp có thể kiểm chứng | Cần hai thành viên review thật; không backdate commit/issue |
+| 2 | Review độc lập chưa đáp ứng sau thay đổi người phụ trách | Hai PR nháp đã mở; đại diện thông báo hai người rút; docs/solo_technical_review.md | Tự review có AI không đáp ứng reviewer khác tác giả | Đề nghị GV xem xét cách đánh giá phù hợp; chưa có ngoại lệ được chấp thuận |
 | 3 | Thiếu XAI ảnh/subgroup và DUA/provenance đầy đủ | B4; checksums_current.json; dictionary | Chưa giải thích failure modes và quyền reuse đầy đủ | Nêu giới hạn ngay; phân tích thêm cần dữ liệu/weights có quyền |
 
 ## F. Khai báo dùng AI
@@ -376,3 +383,10 @@ Nhánh gd5 đã được tích hợp vào gd7 bằng merge `6ac25207192865faa62d
 Bảng model_selection.csv của Feature20 chứa 9 dòng tên thuật toán, không có dòng bệnh nhân; cột name bị công cụ hiểu nhầm. Bản công khai lược bỏ bảng CSV không thiết yếu này, giữ biên bản `results/kt3/model_selection_scope_audit.json` và các kết quả aggregate khác. Đây là thay đổi giảm dữ liệu công bố, không đổi kết quả train hoặc sửa KT1/KT2.
 
 Sau khi lược bỏ bảng không thiết yếu, công cụ đã được chạy lại: validator PASSED; review online 30 PASS, 8 WARN, 1 FAIL, 5 MANUAL, 5 NA; I.PHI chuyển PASS và không có critical finding. FAIL còn lại là kiểm citation có giới hạn parser/registration agency đã giải trình ở B2. Không diễn giải kết quả tự động thành đã hoàn thành PR nội bộ, XAI hoặc external validation.
+
+
+## Cập nhật hoàn thiện ngày 28/12 sau thay đổi người phụ trách
+
+Các snapshot 0 PR hoặc chưa có issue KT3 ở các phần trước mô tả thời điểm soạn 27/12. Hiện đã có hai PR nháp nội bộ, PR final upstream #52 và comment xác nhận tại https://github.com/fossbk-spec/hmyt-project/issues/50#issuecomment-8143466979; comment được sửa SHA khi chốt bản cập nhật, không đăng lần hai. Drive đã có poster, bản gộp ba bài, phụ lục riêng và slide/report PDF cùng bản nguồn; cập nhật này tiếp tục đồng bộ bản KT3 mới và bản gộp. Trạng thái Turn in Teams và gửi reply-all chưa được xác minh.
+
+Codex hỗ trợ kiểm chứng và sửa lỗi thật, 13 test methods qua normal/-O; không ghi hai thành viên còn lại đã review và không tạo bằng chứng thay họ. Không có huấn luyện hoặc đánh giá mô hình mới, không thay đổi kết quả chính. KT1 và KT2 giữ nguyên từng byte. Giới hạn independent review vẫn giữ rõ ở B3.
