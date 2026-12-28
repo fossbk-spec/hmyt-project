@@ -1,0 +1,803 @@
+{
+  "context_comparison": {
+    "baseline_context_per_side": 0.15,
+    "candidate_context_per_side": 0.0,
+    "crop_zero_definition": "Exact half-open canonical bbox; no added margin."
+  },
+  "manifest_audit": {
+    "TN5000": {
+      "cross_partition_duplicate_groups_touching_test": 42,
+      "cross_partition_duplicate_hash_groups": 65,
+      "cross_partition_examples": [
+        [
+          {
+            "image_sha256": "becd5907072fabe31e1ee679f8d56b0006a802038b4f0c7f0b35aef27e823d72",
+            "label": "1",
+            "sample_id": "000077",
+            "split": "train"
+          },
+          {
+            "image_sha256": "becd5907072fabe31e1ee679f8d56b0006a802038b4f0c7f0b35aef27e823d72",
+            "label": "1",
+            "sample_id": "000078",
+            "split": "train"
+          },
+          {
+            "image_sha256": "becd5907072fabe31e1ee679f8d56b0006a802038b4f0c7f0b35aef27e823d72",
+            "label": "1",
+            "sample_id": "000079",
+            "split": "val"
+          }
+        ],
+        [
+          {
+            "image_sha256": "8d4c2bc217130164bc4c8672d40cd51d65b660f561ac60470296c5d2c3996a58",
+            "label": "0",
+            "sample_id": "000245",
+            "split": "val"
+          },
+          {
+            "image_sha256": "8d4c2bc217130164bc4c8672d40cd51d65b660f561ac60470296c5d2c3996a58",
+            "label": "0",
+            "sample_id": "000246",
+            "split": "test"
+          }
+        ],
+        [
+          {
+            "image_sha256": "24c871be1434ab568e5622ed70d215cf667e0fb9682f23301cf4178727d6b53b",
+            "label": "0",
+            "sample_id": "000330",
+            "split": "train"
+          },
+          {
+            "image_sha256": "24c871be1434ab568e5622ed70d215cf667e0fb9682f23301cf4178727d6b53b",
+            "label": "0",
+            "sample_id": "000331",
+            "split": "val"
+          }
+        ],
+        [
+          {
+            "image_sha256": "7c3b726c06bdcb446ad83a01d164305fdcc93de66dcfb0731bd634459e5d0eee",
+            "label": "1",
+            "sample_id": "000355",
+            "split": "train"
+          },
+          {
+            "image_sha256": "7c3b726c06bdcb446ad83a01d164305fdcc93de66dcfb0731bd634459e5d0eee",
+            "label": "1",
+            "sample_id": "000386",
+            "split": "val"
+          }
+        ],
+        [
+          {
+            "image_sha256": "2292c0b8db045d155bc4e6a80d18912dab2a6029f676f12135168213f7a19432",
+            "label": "0",
+            "sample_id": "000444",
+            "split": "train"
+          },
+          {
+            "image_sha256": "2292c0b8db045d155bc4e6a80d18912dab2a6029f676f12135168213f7a19432",
+            "label": "0",
+            "sample_id": "000445",
+            "split": "test"
+          }
+        ],
+        [
+          {
+            "image_sha256": "8296ad8ae12a9c00f6eb662e93ae21f4732efbca16b8d706197c7e285a93d4d0",
+            "label": "0",
+            "sample_id": "000572",
+            "split": "train"
+          },
+          {
+            "image_sha256": "8296ad8ae12a9c00f6eb662e93ae21f4732efbca16b8d706197c7e285a93d4d0",
+            "label": "0",
+            "sample_id": "000573",
+            "split": "test"
+          }
+        ],
+        [
+          {
+            "image_sha256": "023940b0422f8707272f686777c8e365d59a8080a0d978b31e85d8be1cda894a",
+            "label": "1",
+            "sample_id": "000627",
+            "split": "val"
+          },
+          {
+            "image_sha256": "023940b0422f8707272f686777c8e365d59a8080a0d978b31e85d8be1cda894a",
+            "label": "1",
+            "sample_id": "000629",
+            "split": "train"
+          }
+        ],
+        [
+          {
+            "image_sha256": "1573300f94715a86afbe368fe690b5876da59dc1a1dcd36ba0486e3eecfe5268",
+            "label": "0",
+            "sample_id": "000630",
+            "split": "test"
+          },
+          {
+            "image_sha256": "1573300f94715a86afbe368fe690b5876da59dc1a1dcd36ba0486e3eecfe5268",
+            "label": "0",
+            "sample_id": "000631",
+            "split": "train"
+          }
+        ],
+        [
+          {
+            "image_sha256": "357a0674627c1a97f4d4d3a9bd9da27a4e7e47c095940f4db0a95f58e3abb7c5",
+            "label": "0",
+            "sample_id": "000648",
+            "split": "train"
+          },
+          {
+            "image_sha256": "357a0674627c1a97f4d4d3a9bd9da27a4e7e47c095940f4db0a95f58e3abb7c5",
+            "label": "0",
+            "sample_id": "000649",
+            "split": "test"
+          }
+        ],
+        [
+          {
+            "image_sha256": "d8f49a157b3b14195ec02a0b5aeec7efe2cf5c69089bf17cf30d6d4452ff1459",
+            "label": "1",
+            "sample_id": "000884",
+            "split": "train"
+          },
+          {
+            "image_sha256": "d8f49a157b3b14195ec02a0b5aeec7efe2cf5c69089bf17cf30d6d4452ff1459",
+            "label": "1",
+            "sample_id": "000885",
+            "split": "val"
+          }
+        ]
+      ],
+      "duplicate_image_hash_groups": 119,
+      "duplicate_label_conflict_groups": 0,
+      "invalid_labels": [],
+      "invalid_or_out_of_bounds_boxes": [],
+      "label_counts": {
+        "0": 1426,
+        "1": 3574
+      },
+      "rows": 5000,
+      "split_counts": {
+        "test": 1000,
+        "train": 3500,
+        "val": 500
+      },
+      "test_rows": 1000,
+      "test_unique_image_hashes": 992
+    },
+    "ThyroidXL": {
+      "cross_partition_duplicate_groups_touching_test": 0,
+      "cross_partition_duplicate_hash_groups": 0,
+      "cross_partition_examples": [],
+      "duplicate_image_hash_groups": 35,
+      "duplicate_label_conflict_groups": 0,
+      "invalid_labels": [],
+      "invalid_or_out_of_bounds_boxes": [],
+      "label_counts": {
+        "0": 8172,
+        "1": 3463
+      },
+      "rows": 11635,
+      "split_counts": {
+        "test": 2094,
+        "train": 7635,
+        "validation": 1906
+      },
+      "test_rows": 2094,
+      "test_unique_image_hashes": 2083
+    }
+  },
+  "samples": [
+    {
+      "dataset": "ThyroidXL",
+      "label": "0",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            244,
+            502,
+            127,
+            327
+          ],
+          "zero_context_crop_xyxy": [
+            244,
+            502,
+            127,
+            327
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            244,
+            502,
+            127,
+            327
+          ],
+          "zero_context_crop_xyxy": [
+            244,
+            502,
+            127,
+            327
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "00000058_2201CE11_0",
+      "source_sha256": "902372c939dc28313c9a03162571a8b80597886edb517211842319a3e30db61c",
+      "split": "train",
+      "tensor_index": 0
+    },
+    {
+      "dataset": "ThyroidXL",
+      "label": "0",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            247,
+            459,
+            57,
+            183
+          ],
+          "zero_context_crop_xyxy": [
+            247,
+            459,
+            57,
+            183
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            247,
+            459,
+            57,
+            183
+          ],
+          "zero_context_crop_xyxy": [
+            247,
+            459,
+            57,
+            183
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "00000127_1914A778_1",
+      "source_sha256": "e67ecae675032bb028affcac466e3467ef2fbc0442c579a44b3f61c837985785",
+      "split": "validation",
+      "tensor_index": 2
+    },
+    {
+      "dataset": "ThyroidXL",
+      "label": "1",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            220,
+            326,
+            86,
+            157
+          ],
+          "zero_context_crop_xyxy": [
+            220,
+            326,
+            86,
+            157
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            220,
+            326,
+            86,
+            157
+          ],
+          "zero_context_crop_xyxy": [
+            220,
+            326,
+            86,
+            157
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "00000132_3D938012_2",
+      "source_sha256": "6c5ab55201fd0b5c684215549b642def181d1299b723f340875b1e5b3216101a",
+      "split": "train",
+      "tensor_index": 5
+    },
+    {
+      "dataset": "ThyroidXL",
+      "label": "1",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            249,
+            415,
+            93,
+            204
+          ],
+          "zero_context_crop_xyxy": [
+            249,
+            415,
+            93,
+            204
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            249,
+            415,
+            93,
+            204
+          ],
+          "zero_context_crop_xyxy": [
+            249,
+            415,
+            93,
+            204
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "00000152_165684A8_0",
+      "source_sha256": "8c06e81ecbe83db0a92889356d9c9e87afa3ded27cf4b2f0eb197bb534ad4946",
+      "split": "validation",
+      "tensor_index": 42
+    },
+    {
+      "dataset": "ThyroidXL",
+      "label": "1",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            313,
+            412,
+            138,
+            211
+          ],
+          "zero_context_crop_xyxy": [
+            313,
+            412,
+            138,
+            211
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            313,
+            412,
+            138,
+            211
+          ],
+          "zero_context_crop_xyxy": [
+            313,
+            412,
+            138,
+            211
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "00000126_418A6BA8_0",
+      "source_sha256": "4a75f3ee71ddf50512859f3cae3e2daadf0c4a0bc418872a927ce26ed1427650",
+      "split": "test",
+      "tensor_index": 9541
+    },
+    {
+      "dataset": "ThyroidXL",
+      "label": "0",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            258,
+            347,
+            148,
+            233
+          ],
+          "zero_context_crop_xyxy": [
+            258,
+            347,
+            148,
+            233
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            258,
+            347,
+            148,
+            233
+          ],
+          "zero_context_crop_xyxy": [
+            258,
+            347,
+            148,
+            233
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "00000220_13D162BC_3",
+      "source_sha256": "29c33be0da2d3090c2593af0a800918d3c36a92d1c2e6495b38aa5c079bf3691",
+      "split": "test",
+      "tensor_index": 9607
+    },
+    {
+      "dataset": "TN5000",
+      "label": "0",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            222,
+            286,
+            89,
+            131
+          ],
+          "zero_context_crop_xyxy": [
+            222,
+            286,
+            89,
+            131
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            222,
+            286,
+            89,
+            131
+          ],
+          "zero_context_crop_xyxy": [
+            222,
+            286,
+            89,
+            131
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "000001",
+      "source_sha256": "b7a1380b6851bfd602ee5eed89554f9f065a6d3062f8841e1a2550a2fd1b857c",
+      "split": "test",
+      "tensor_index": 0
+    },
+    {
+      "dataset": "TN5000",
+      "label": "0",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            487,
+            539,
+            89,
+            130
+          ],
+          "zero_context_crop_xyxy": [
+            487,
+            539,
+            89,
+            130
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            487,
+            539,
+            89,
+            130
+          ],
+          "zero_context_crop_xyxy": [
+            487,
+            539,
+            89,
+            130
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "000002",
+      "source_sha256": "96720c8b308a850e154e7d2edd70c883448d4aefb6e1094794b1d43176ee3302",
+      "split": "train",
+      "tensor_index": 1
+    },
+    {
+      "dataset": "TN5000",
+      "label": "1",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            253,
+            575,
+            152,
+            356
+          ],
+          "zero_context_crop_xyxy": [
+            253,
+            575,
+            152,
+            356
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            253,
+            575,
+            152,
+            356
+          ],
+          "zero_context_crop_xyxy": [
+            253,
+            575,
+            152,
+            356
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "000012",
+      "source_sha256": "8cf2f17342a490f70a521e939824b7f430e5820600d9da3b6414b9be84a6faf4",
+      "split": "train",
+      "tensor_index": 11
+    },
+    {
+      "dataset": "TN5000",
+      "label": "0",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            129,
+            677,
+            67,
+            487
+          ],
+          "zero_context_crop_xyxy": [
+            129,
+            677,
+            67,
+            487
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            129,
+            677,
+            67,
+            487
+          ],
+          "zero_context_crop_xyxy": [
+            129,
+            677,
+            67,
+            487
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "000019",
+      "source_sha256": "61905a5b32c67ebe87c27eb02399dd16170f81de26c40abba7f1a04f6613f9fb",
+      "split": "val",
+      "tensor_index": 18
+    },
+    {
+      "dataset": "TN5000",
+      "label": "1",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            103,
+            230,
+            129,
+            255
+          ],
+          "zero_context_crop_xyxy": [
+            103,
+            230,
+            129,
+            255
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            103,
+            230,
+            129,
+            255
+          ],
+          "zero_context_crop_xyxy": [
+            103,
+            230,
+            129,
+            255
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "000066",
+      "source_sha256": "47b5b89c8fc25d59d07f5ba1096e1879b80a52c9cb790a97dca05efa6c5ff2c7",
+      "split": "val",
+      "tensor_index": 65
+    },
+    {
+      "dataset": "TN5000",
+      "label": "1",
+      "methods": {
+        "run1_histogram": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            148,
+            262,
+            164,
+            301
+          ],
+          "zero_context_crop_xyxy": [
+            148,
+            262,
+            164,
+            301
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        },
+        "run2_nyul": {
+          "baseline_15_tensor_exact_match": true,
+          "bbox_xyxy": [
+            148,
+            262,
+            164,
+            301
+          ],
+          "zero_context_crop_xyxy": [
+            148,
+            262,
+            164,
+            301
+          ],
+          "zero_context_tensor_shape": [
+            3,
+            224,
+            224
+          ]
+        }
+      },
+      "sample_id": "000076",
+      "source_sha256": "22071f01e2b06d9eddf7d26f25f33d2d5449a23d203d6bae0f2eecb81b19537b",
+      "split": "test",
+      "tensor_index": 75
+    }
+  ],
+  "selection": "first canonical row per dataset x split x label",
+  "status": "preflight_complete",
+  "training": "not started"
+}

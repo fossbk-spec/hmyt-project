@@ -2,6 +2,12 @@
 
 *A Systematic Evaluation of Input Pipelines for Cross-Dataset Thyroid Nodule Classification: ROI Extraction, Preprocessing, and Augmentation*
 
+- **Đề tài:** `thyroid_ultrasound_cross_dataset_augmentation` (`N18`)
+- **Nhóm:** `n18` — Thành viên (MSSV): `202414875`, `202414879`
+- **Mô hình chính:** ResNet-18 (50 lượt chạy đa seed: 10 cấu hình pipeline đầu vào × 5 seed) + Logistic Regression baseline (12 đặc trưng thủ công) + Grad-CAM + Calibration (ECE/Brier)
+- **Kết quả nổi bật:** ThyroidXL Internal Test AUC `0.9325 ± 0.0034` (`P_square + Aug`) / `0.9353 ± 0.0018` (`P_percentile + Aug`); TN5000 Zero-Shot External Test AUC `0.8307 ± 0.0173` (`P_square + Aug`, ECE `0.211 ± 0.036`) và `0.8321 ± 0.0266` (`P_square + HP20 + Aug`)
+- **Kho phát triển chính:** https://github.com/trangnguyenthu1002-eng/Thyroidxl-
+
 <p align="left">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch" alt="PyTorch">
@@ -93,46 +99,97 @@ Bảng dưới đây báo cáo `mean ± SD` qua 5 seed cho từng cấu hình Re
 5. **Bất định thống kê & lệch hiệu chuẩn ngược chiều:** Bootstrap theo cụm bệnh nhân (`10.000` lần lặp, 739 bệnh nhân ThyroidXL test) cho nửa độ rộng 95% CI là `±0,014–0,017`, chồng lấn mạnh giữa 5 pipeline có augmentation (xếp hạng nội miền mang tính mô tả). Về hiệu chuẩn, mọi mô hình đều **dự báo quá cao** trên ThyroidXL validation (`26,1%` ác tính) nhưng **đánh giá thấp có hệ thống** trên TN5000 (`73,1%` ác tính, `Mean P = 0,366–0,524`).
 6. **Phân tích Grad-CAM & kiểm toán độ phân giải crop:** Tỷ trọng chú ý trong ROI tương quan mạnh với xác suất dự báo (`r = 0,80` ThyroidXL; `r = 0,70` TN5000); ca âm tính giả (FN) có chú ý trong nhân thấp rõ rệt (`0,44` / `0,40` so với `0,76` / `0,68` ở TP), nhưng chú ý đúng vào nhân vẫn có thể gây dương tính giả tự tin. Ngoài ra, kiểm toán không huấn luyện trên `16.633` ảnh cho thấy `p_squared 224 (BILINEAR)` làm suy hao mạnh tần số cao trên nhân lớn (`>448 px`), định hướng bước tiếp theo sang `Fixed Native-Pixel 384 × 384 (LANCZOS) + roi_mask`.
 
-## 4. Cấu trúc dự án
+## 4. Cấu trúc thư mục nộp bài
 
 ```text
-Thyroidxl-/
-├── analysis_seed/    # Kết quả tổng hợp calibration, ensemble và so sánh Logistic baseline
-├── data/             # Dataset thô và metadata cục bộ (không commit)
-├── deliverables/     # Báo cáo tổng hợp (.docx), slide (.pptx) và bản tóm tắt PDF
-├── docs/             # Khung câu hỏi lâm sàng, kế hoạch thống kê, đánh giá mô hình & Claim Register
-├── notebooks/        # Notebook khám phá và chuẩn bị dữ liệu
-├── outputs/          # Manifest canonical, QC, dự đoán và checkpoint được sinh ra
-├── reports/          # Protocol, audit dữ liệu, bảng kết quả, calibration, Grad-CAM & crop 384
-├── scripts/
-│   ├── audits/       # Audit dữ liệu, augmentation, calibration và suy hao thông tin resize
-│   ├── data_loading/ # Tạo manifest canonical và dataset loader
-│   ├── modeling/     # Kiến trúc ResNet-18 và metrics
-│   ├── preprocessing/# Tiền xử lý ảnh (P_base, P_percentile, P_nyul, P_square, HP) và QC
-│   └── training/     # Huấn luyện, ablation và điều phối thí nghiệm
-└── README.md
+submissions/thyroid_ultrasound_cross_dataset_augmentation_n18/
+├── submission.json                  # Thông tin nhóm, đề tài, MSSV thành viên
+├── README.md                        # Tóm tắt dự án, kết quả chính & hướng dẫn tái lập
+├── requirements.txt                 # Phiên bản thư viện Python cố định (Python 3.12)
+├── report/
+│   ├── FINAL_20261211_176060_N18_Thyroid nodule classification using ultrasound images.docx
+│   ├── Phu_luc_FAIR_TRIPOD_AI_PROBAST_AI_N18.docx
+│   ├── final_results_comparison.md
+│   ├── comparison_report_crop_context.md
+│   ├── reliability_diagram_validation.png
+│   ├── references.bib               # Danh mục tài liệu tham khảo (DOI đã xác minh)
+│   └── bai_kiem_tra/                # Hồ sơ Bài kiểm tra 1, 2, 3 (Exam Sheets 1–3)
+├── slides/
+│   ├── FINAL_20261211_176060_N18_Thyroid nodule classification using ultrasound images.pptx
+│   ├── slides_ban_moi_gradcam.pptx
+│   └── Thyroid_nodule_classification_TN5000_preprocess_metrics.pptx
+├── docs/
+│   ├── 01_CLINICAL_QUESTION_TEMPLATE.md ... 08_PROJECT_REFLECTION_TEMPLATE.md
+│   ├── CLAIM_REGISTER.md            # Sổ đăng ký 14 tuyên bố (C01–C14) gắn bằng chứng
+│   └── ai_disclosure_log.md         # Nhật ký & tuyên bố sử dụng công cụ AI
+├── src/
+│   ├── README.md                    # Hướng dẫn chi tiết từng lệnh chạy
+│   ├── FOLDER_STRUCTURE.md          # Mô tả luồng dữ liệu & kiến trúc mã nguồn
+│   ├── run_gradcam.py               # Sinh Grad-CAM định lượng cho 10 checkpoint
+│   └── scripts/
+│       ├── audits/                  # Audit dữ liệu, augmentation, suy hao thông tin resize
+│       ├── data_loading/            # Tạo manifest canonical và dataset loader
+│       ├── data_preparation/        # Chuẩn bị và khám phá dữ liệu ThyroidXL
+│       ├── modeling/                # Kiến trúc ResNet-18 và bộ độ đo (metrics.py)
+│       ├── preprocessing/           # Profile tiền xử lý (P_base, P_percentile, P_nyul, P_square, HP) & QC
+│       └── training/                # Huấn luyện, ablation, provenance và điều phối thí nghiệm
+└── outputs/
+    ├── analysis_seed/results_A/     # Kết quả tổng hợp calibration, ensemble & reliability diagram
+    ├── gradcam_20261212/            # Bảng tổng hợp Grad-CAM trên ThyroidXL & TN5000
+    ├── explainability_baseline/     # Ảnh minh họa Grad-CAM overlay (mẫu kiểm chứng)
+    ├── crop_context_comparison/     # Preflight & báo cáo so sánh ngữ cảnh crop
+    ├── tn5000_image_quality_audit/  # Kiểm toán chất lượng ảnh TN5000 & biểu đồ phân bố
+    ├── extracted/                   # Tóm tắt kiểm toán TN5000 (`tn5000_data_audit_summary.json`)
+    └── models_summary/              # `summary_metrics.json` của toàn bộ 50 runs & ablation seed 42
 ```
 
-Xem [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) để biết chi tiết cấu trúc và [scripts/README.md](scripts/README.md) để xem đầy đủ lệnh chạy.
+Xem [src/FOLDER_STRUCTURE.md](src/FOLDER_STRUCTURE.md) để biết chi tiết cấu trúc mã nguồn và [src/README.md](src/README.md) để xem đầy đủ lệnh chạy.
 
-## 5. Cài đặt và chạy
+## 5. Cách chạy lại (Reproducibility)
 
-Chạy các lệnh từ thư mục gốc repository trong môi trường Python của dự án (ví dụ `.venv` trên Windows):
+### 5.1. Cài đặt môi trường (`requirements.txt`)
 
-```powershell
-.\.venv\Scripts\python.exe -m scripts.training.train --help
-.\.venv\Scripts\python.exe -m scripts.training.sanity_check_pipeline
+Yêu cầu **Python 3.12** (đã kiểm chứng trên `3.12.5` CPU và `3.12.10` CUDA 12.4):
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+
+# Cài đặt thư viện lõi cố định phiên bản (thêm --extra-index-url https://download.pytorch.org/whl/cu124 nếu dùng GPU CUDA 12.4)
+pip install -r requirements.txt
 ```
 
-Dataset thô và checkpoint mô hình không được lưu trong repository. Chuẩn bị dataset, canonical manifest và Nyúl landmarks theo [scripts/README.md](scripts/README.md) trước khi chạy thí nghiệm:
+### 5.2. Chuẩn bị dữ liệu (Dataset)
 
-```powershell
-# Kiểm tra lệnh sàng lọc tiền xử lý / high-pass (dry-run trước khi chạy thật)
-.\.venv\Scripts\python.exe -m scripts.training.run_preprocessing_screening --seed 42 --dry-run
-.\.venv\Scripts\python.exe -m scripts.training.run_highpass_screening --seed 42 --dry-run
+Dữ liệu ảnh thô và checkpoint nặng không được commit vào Git (theo quy tắc quyền riêng tư và giới hạn 10 MB/tệp):
+- **ThyroidXL:** Đặt dữ liệu tải từ nguồn công bố Duong Viet et al. (MICCAI 2025, DOI https://doi.org/10.1007/978-3-032-05182-0_60) vào `src/data/raw/ThyroidXL/`.
+- **TN5000:** Tải bản phát hành Figshare v1 (`TN5000_forReview.zip`, DOI https://doi.org/10.6084/m9.figshare.28455641.v1, bài báo https://www.nature.com/articles/s41597-025-05757-4) vào `src/data/TN5000_forReview.zip`.
 
-# Tạo QC gallery & diagnostics cho Gaussian high-pass (không tự chạy huấn luyện)
-.\.venv\Scripts\python.exe -m scripts.preprocessing.visualize_highpass_screening --partition validation --sigmas 3 5 7
+### 5.3. Lệnh tái lập pipeline
+
+Chạy từ thư mục `src/` (tất cả lệnh sử dụng đường dẫn tương đối và cố định hạt giống ngẫu nhiên):
+
+```bash
+cd src
+
+# 1. Tạo canonical manifest bất biến từ dữ liệu thô và fit mốc Nyúl CHỈ trên ThyroidXL train
+python -m scripts.data_loading.build_canonical_manifests
+python -m scripts.preprocessing.fit_nyul_landmarks
+
+# 2. Kiểm tra đơn vị & smoke test pipeline
+python -m unittest scripts.preprocessing.test_preprocess_v20 scripts.preprocessing.test_preprocessing_screening scripts.training.test_preprocessing_screening -v
+python -m scripts.training.sanity_check_pipeline
+
+# 3. Huấn luyện sàng lọc / chạy mô hình với seed cố định (dùng --dry-run để xem trước lệnh)
+python -m scripts.training.run_preprocessing_screening --seed 42 --dry-run
+python -m scripts.training.train --help
+
+# 4. Đánh giá sau khóa trên ThyroidXL internal test và TN5000 primary
+python -m scripts.training.run_preprocessing_screening --seed 42 --evaluate-tn5000
+
+# 5. Chạy Grad-CAM định lượng trên các checkpoint đã khóa
+python run_gradcam.py
 ```
 
 Không sử dụng ThyroidXL internal test hoặc TN5000 để chọn profile tiền xử lý, $\sigma$, checkpoint hay ngưỡng phân loại.
@@ -147,6 +204,15 @@ Không sử dụng ThyroidXL internal test hoặc TN5000 để chọn profile ti
 
 ## 7. Tài liệu tham khảo và bằng chứng
 
-- **Bằng chứng nội bộ:** Sổ đăng ký tuyên bố gắn đường dẫn bằng chứng tại `docs/CLAIM_REGISTER.md` (14 tuyên bố `C01–C14`); báo cáo chi tiết về protocol, audit, 50 runs, calibration, Grad-CAM và hướng crop `384` nằm trong `reports/` và `deliverables/`.
+- **Bằng chứng nội bộ:** Sổ đăng ký tuyên bố gắn đường dẫn bằng chứng tại [docs/CLAIM_REGISTER.md](docs/CLAIM_REGISTER.md) (14 tuyên bố `C01–C14`); báo cáo cuối kỳ, phụ lục FAIR/TRIPOD+AI/PROBAST+AI và danh mục BibTeX nằm trong [report/](report/) (`report/references.bib`); kết quả chạy 50 runs, calibration và Grad-CAM nằm trong [outputs/](outputs/).
 - **ThyroidXL:** Duong Viet et al. (MICCAI 2025), DOI [`10.1007/978-3-032-05182-0_60`](https://doi.org/10.1007/978-3-032-05182-0_60)
 - **TN5000:** [Bài báo bộ dữ liệu (Scientific Data, 2025)](https://www.nature.com/articles/s41597-025-05757-4) · [Figshare release v1](https://doi.org/10.6084/m9.figshare.28455641.v1)
+
+## 8. Đóng góp tác giả (CRediT) & Khai báo sử dụng AI
+
+| Thành viên (MSSV) | Vai trò CRediT |
+|---|---|
+| `202414875` | Conceptualization, Data curation, Methodology, Software (pipeline tiền xử lý & huấn luyện Hướng 1, kiểm toán dữ liệu), Validation, Writing – original draft & review |
+| `202414879` | Conceptualization, Formal analysis, Investigation, Software (pipeline Hướng 2 `P_square`/`HP20`, calibration, Grad-CAM, audit suy hao resize), Visualization, Validation, Writing – review & editing |
+
+- **AI and AI-Assisted Technologies Disclosure:** Chi tiết công cụ AI đã sử dụng, mục đích và quy trình kiểm chứng độc lập được ghi nhận đầy đủ tại [docs/ai_disclosure_log.md](docs/ai_disclosure_log.md) và `report/bai_kiem_tra/kiem_tra_lan_3.md` (Mục F). Nhóm chịu trách nhiệm 100% về toàn bộ nội dung khoa học, mã nguồn và số liệu báo cáo.

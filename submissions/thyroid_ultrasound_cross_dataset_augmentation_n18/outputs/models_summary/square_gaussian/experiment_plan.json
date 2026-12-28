@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-08T10:30:23.293733+07:00",
+  "dataset": "ThyroidXL canonical train/validation partitions",
+  "max_epochs": 50,
+  "early_stopping": {
+    "metric": "validation ROC-AUC",
+    "patience": 8,
+    "min_delta": 0.002,
+    "checkpoint": "highest raw validation ROC-AUC"
+  },
+  "seeds": [
+    3,
+    4,
+    5,
+    42,
+    123
+  ],
+  "runs": [
+    {
+      "run_id": "run1_baseline_no_aug",
+      "preprocess_profile": "p_square",
+      "condition": "C0_none",
+      "description": "Square crop baseline, no augmentation"
+    },
+    {
+      "run_id": "run2_baseline_aug",
+      "preprocess_profile": "p_square",
+      "condition": "C7_all",
+      "description": "Square crop baseline, v1.6 augmentation"
+    },
+    {
+      "run_id": "run3_hp20_no_aug",
+      "preprocess_profile": "p_square_hp20",
+      "condition": "C0_none",
+      "description": "[gray, gray, HP sigma=20], no augmentation"
+    },
+    {
+      "run_id": "run4_hp20_aug",
+      "preprocess_profile": "p_square_hp20",
+      "condition": "C7_all",
+      "description": "[gray, gray, HP sigma=20], v1.6 augmentation"
+    }
+  ],
+  "selection_policy": "validation only; no internal held-out test or TN5000 evaluation",
+  "augmentation_profile": "v16 / C7_all",
+  "highpass": {
+    "channel_order": [
+      "gray",
+      "gray",
+      "highpass"
+    ],
+    "sigma": 20,
+    "scale_S": 73,
+    "formula": "clip(127.5 + 127.5 * (I - Gaussian(I, sigma=20)) / 73, 0, 255)",
+    "location": "after aspect-preserving resize of valid image content, before padding and normalization",
+    "boundary": "reflect"
+  },
+  "batch_size": 16
+}

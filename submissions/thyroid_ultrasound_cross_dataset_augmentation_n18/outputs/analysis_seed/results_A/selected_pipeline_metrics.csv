@@ -1,0 +1,37 @@
+﻿selection,profile,condition,split,row_type,seed,seed_auc,seed_auc_mean,seed_auc_sd_sample,ensemble_auc,ensemble_bootstrap_ci95_low,ensemble_bootstrap_ci95_high,delong_ci95_low,delong_ci95_high,delong_status
+selected_by_validation,p_base,C7_all,validation,seed,3,0.9273890325630147,0.9271616926541506,0.001463004482280778,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,validation,seed,4,0.9266957315218494,0.9271616926541506,0.001463004482280778,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,validation,seed,5,0.9282594074025416,0.9271616926541506,0.001463004482280778,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,validation,seed,42,0.9285650025061654,0.9271616926541506,0.001463004482280778,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,validation,seed,123,0.9248992892771818,0.9271616926541506,0.001463004482280778,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,validation,ensemble,,,0.9271616926541506,0.001463004482280778,0.9390809013056337,0.9260484839484029,0.9510669767362158,,,not applicable to ensemble
+selected_by_validation,p_base,C7_all,thyroidxl_test,seed,3,0.9332410530947491,0.9307205192138458,0.00336878516744431,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,thyroidxl_test,seed,4,0.9290586498973308,0.9307205192138458,0.00336878516744431,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,thyroidxl_test,seed,5,0.9255481812848343,0.9307205192138458,0.00336878516744431,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,thyroidxl_test,seed,42,0.9325434511586975,0.9307205192138458,0.00336878516744431,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,thyroidxl_test,seed,123,0.9332112606336169,0.9307205192138458,0.00336878516744431,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,thyroidxl_test,ensemble,,,0.9307205192138458,0.00336878516744431,0.9451323701965386,0.9357103897770607,0.9535798621296567,,,not applicable to ensemble
+selected_by_validation,p_base,C7_all,tn5000_primary,seed,3,0.791612771808321,0.8121209960788306,0.020053423475638654,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,tn5000_primary,seed,4,0.7918317461934103,0.8121209960788306,0.020053423475638654,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,tn5000_primary,seed,5,0.8144777715536997,0.8121209960788306,0.020053423475638654,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,tn5000_primary,seed,42,0.8353363548403523,0.8121209960788306,0.020053423475638654,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,tn5000_primary,seed,123,0.8273463359983704,0.8121209960788306,0.020053423475638654,,,,,,not available: no installed DeLong implementation
+selected_by_validation,p_base,C7_all,tn5000_primary,ensemble,,,0.8121209960788306,0.020053423475638654,0.834791465091409,0.806239624178846,0.8621546061007281,,,not applicable to ensemble
+selected_by_tn5000_posthoc,p_square,C7_all,validation,seed,3,0.9211364710620001,0.9228886448570772,0.0027563574628207297,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,validation,seed,4,0.9222760266353265,0.9228886448570772,0.0027563574628207297,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,validation,seed,5,0.9277638863700299,0.9228886448570772,0.0027563574628207297,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,validation,seed,42,0.9217462332547449,0.9228886448570772,0.0027563574628207297,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,validation,seed,123,0.9215206069632843,0.9228886448570772,0.0027563574628207297,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,validation,ensemble,,,0.9228886448570772,0.0027563574628207297,0.9377999722965187,0.9256067276619261,0.9494955181764826,,,not applicable to ensemble
+selected_by_tn5000_posthoc,p_square,C7_all,thyroidxl_test,seed,3,0.9323101532707538,0.932476074361983,0.003357646839026902,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,thyroidxl_test,seed,4,0.9289885230272807,0.932476074361983,0.003357646839026902,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,thyroidxl_test,seed,5,0.9311179964799061,0.932476074361983,0.003357646839026902,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,thyroidxl_test,seed,42,0.9380234306248165,0.932476074361983,0.003357646839026902,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,thyroidxl_test,seed,123,0.9319402684071575,0.932476074361983,0.003357646839026902,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,thyroidxl_test,ensemble,,,0.932476074361983,0.003357646839026902,0.9485085435611617,0.9392587864843062,0.9569390079568788,,,not applicable to ensemble
+selected_by_tn5000_posthoc,p_square,C7_all,tn5000_primary,seed,3,0.8332382746855426,0.8307063197026021,0.01725785059484892,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,tn5000_primary,seed,4,0.8008809899679177,0.8307063197026021,0.01725785059484892,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,tn5000_primary,seed,5,0.8443754137597392,0.8307063197026021,0.01725785059484892,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,tn5000_primary,seed,42,0.8347150786780058,0.8307063197026021,0.01725785059484892,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,tn5000_primary,seed,123,0.8403218414218059,0.8307063197026021,0.01725785059484892,,,,,,not available: no installed DeLong implementation
+selected_by_tn5000_posthoc,p_square,C7_all,tn5000_primary,ensemble,,,0.8307063197026021,0.01725785059484892,0.8645210571879616,0.840212226918572,0.8885080460355452,,,not applicable to ensemble

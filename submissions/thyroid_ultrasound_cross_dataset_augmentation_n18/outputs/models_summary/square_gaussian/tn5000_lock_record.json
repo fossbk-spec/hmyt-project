@@ -1,0 +1,169 @@
+{
+  "approved": true,
+  "approval_reference": "User authorization in Codex chat on 2026-12-08: evaluate all 20 locked checkpoints on TN5000, using primary_eval=1 as primary and full test as sensitivity.",
+  "dataset": "TN5000 official test split",
+  "tn5000_manifest_sha256": "7a0d78d2ce8018d0b96e7865ca556c573263b7f227c816f21a818e1c83448866",
+  "primary_test_policy": "exclude_004092; use primary_eval=1 as primary and report full test as sensitivity",
+  "runs": [
+    {
+      "run_id": "run1_baseline_no_aug",
+      "seed": 3,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "5d0ca3749db37cfea2378a0802c2b22924c8b4f465fb5b94068f1114052f9352",
+      "locked_validation_threshold": 0.07878257569160552
+    },
+    {
+      "run_id": "run2_baseline_aug",
+      "seed": 3,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "627f09c00d5640f8c63312e55e323d4531e5facf0e5d4b259bd639edcc0fc545",
+      "locked_validation_threshold": 0.3164132366309298
+    },
+    {
+      "run_id": "run3_hp20_no_aug",
+      "seed": 3,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "d72ed96f78b9709277b2c3e474f8b26ff94699025f9a58b2ff8a75b587bb8616",
+      "locked_validation_threshold": 0.5087492062642173
+    },
+    {
+      "run_id": "run4_hp20_aug",
+      "seed": 3,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "817ae9baeb753fe7dc25452063404d05decf0d044092b7a3feab8f1adfdf4d3f",
+      "locked_validation_threshold": 0.110045323478388
+    },
+    {
+      "run_id": "run1_baseline_no_aug",
+      "seed": 4,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "1827c0c974faeea2bf948c4e43ca1c5d8d833b1bb6c8702f2f40222b7a52e7d1",
+      "locked_validation_threshold": 0.2522980801097386
+    },
+    {
+      "run_id": "run2_baseline_aug",
+      "seed": 4,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "15882d213d388d65e03ad65e235381a39db47c1a7d37de10f5d15332eb3eeffa",
+      "locked_validation_threshold": 0.4718007049761019
+    },
+    {
+      "run_id": "run3_hp20_no_aug",
+      "seed": 4,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "eec95eed7d4002b9988f55d0a567f2495b4d372fbfca5914932d31a39a6b7b37",
+      "locked_validation_threshold": 0.19881217341284618
+    },
+    {
+      "run_id": "run4_hp20_aug",
+      "seed": 4,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "8f02b838f7676432e2de394050cc363035a1703fbc1b45196d787f8d46e41d9b",
+      "locked_validation_threshold": 0.5107996551482169
+    },
+    {
+      "run_id": "run1_baseline_no_aug",
+      "seed": 5,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "18646638c6fa31686fdcd8722f1f1d61302dcf243d1a2f9f1ca2adc1a53e7208",
+      "locked_validation_threshold": 0.5275826407624444
+    },
+    {
+      "run_id": "run2_baseline_aug",
+      "seed": 5,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "1f994e31340448c45cd644c46454b45910508f712d76de5cc7fdb25c376daf49",
+      "locked_validation_threshold": 0.40115393416301626
+    },
+    {
+      "run_id": "run3_hp20_no_aug",
+      "seed": 5,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "c788ee19e215437c4a522d95a7b45dacbbee80b3429ab1e4445903e38858498b",
+      "locked_validation_threshold": 0.2529420748248601
+    },
+    {
+      "run_id": "run4_hp20_aug",
+      "seed": 5,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "bafed331b808076b67df0d786f62fcea10d0358f77a4df19cb6419f58c5afa74",
+      "locked_validation_threshold": 0.09607699680495432
+    },
+    {
+      "run_id": "run1_baseline_no_aug",
+      "seed": 42,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "16b8dc9fceb64924ae12ba56a485a73ef2625d2bac40fc43f033011582b2d4bd",
+      "locked_validation_threshold": 0.5529370324031728
+    },
+    {
+      "run_id": "run2_baseline_aug",
+      "seed": 42,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "143d2b089cf37bbec71cbc09aba7513759a1b5f23515eafa74904c0bbd38f99d",
+      "locked_validation_threshold": 0.5029502318308757
+    },
+    {
+      "run_id": "run3_hp20_no_aug",
+      "seed": 42,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "9f73f6932eaf92142aa4e473b40a828d98a7c5053d78b3a3d201f57abfe63469",
+      "locked_validation_threshold": 0.3100490256830735
+    },
+    {
+      "run_id": "run4_hp20_aug",
+      "seed": 42,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "3589c8ea471c92385828e82c15f0d48ca72973ca8c3c38febd0e0596ef181f72",
+      "locked_validation_threshold": 0.34534291739578576
+    },
+    {
+      "run_id": "run1_baseline_no_aug",
+      "seed": 123,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "282addad3024b38ce85c2ac069ce59e4965ec31de199dca87031274da3f76ed9",
+      "locked_validation_threshold": 0.09259769832855234
+    },
+    {
+      "run_id": "run2_baseline_aug",
+      "seed": 123,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square",
+      "checkpoint_sha256": "5c197a399efda39778c0c7ae0fc5bedebec1273c1c822489729dfaf201c1b57a",
+      "locked_validation_threshold": 0.306213066563592
+    },
+    {
+      "run_id": "run3_hp20_no_aug",
+      "seed": 123,
+      "condition": "C0_none",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "ae1a2fa5eb74e80066182dae577f9b8b64295dddaa98bafb0684a0b17997040a",
+      "locked_validation_threshold": 0.4892990278589117
+    },
+    {
+      "run_id": "run4_hp20_aug",
+      "seed": 123,
+      "condition": "C7_all",
+      "preprocess_profile": "p_square_hp20",
+      "checkpoint_sha256": "e15c895604088c040cb44a4e4d8c02e48a7cbad58bbeaa6448f184613372b7ed",
+      "locked_validation_threshold": 0.1627239162052001
+    }
+  ]
+}

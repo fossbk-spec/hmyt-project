@@ -1,0 +1,14 @@
+# Verified core Python dependencies for Team 18 (ThyroidXL -> TN5000 pipeline)
+# Python 3.12 (verified on 3.12.5 CPU and 3.12.10 CUDA 12.4)
+# For GPU (CUDA 12.4) wheels matching training provenance (torch 2.6.0+cu124, torchvision 0.21.0+cu124):
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
+
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.5.4
+pillow==13.0.0
+matplotlib==3.11.2
+
+# Optional packages used only by exploratory Colab data-preparation and resize-loss audit scripts
+# (src/scripts/data_preparation/thyroidxl_data_preparation.py, src/scripts/audits/evaluate_resize_information_loss.py):
+#   opencv-python, pandas, scikit-learn, scipy, kagglehub

@@ -1,0 +1,149 @@
+{
+  "condition": "C7_all",
+  "seed": 15,
+  "best_epoch": 18,
+  "locked_threshold": 0.10388521769562287,
+  "config_hash": "925d398f5afe85efde1b2f48e68cc8317edb3e2ce376bf7460b57a186a74a439",
+  "manifest_hash": "dcaf8b9a45cb84a2a95d4c6b2bfce41db01cbf9d9c11a0e1c3a8ad8d56c2027d",
+  "code_revision": "cc83d38b6917653e2e19bad3facca1ed09211551",
+  "code_sha256": {
+    "D:/thyroidxl_research/scripts/training/train.py": "80830c0945111d957a4d63741c2263d24afdc1f421d8192bdd774fffa00f7982",
+    "D:/thyroidxl_research/scripts/training/run_baseline_augmentation.py": "420bad4401bc08e0e5e36e211b0b8e126c3f0d40280a9f1459578d242450e996",
+    "D:/thyroidxl_research/scripts/training/run_preprocessing_screening.py": "9853682c2764415a5ab9098866985907dd45b62953267c60bb974dddd8b9a1ad",
+    "D:/thyroidxl_research/scripts/training/experiment_config.py": "6986dd2b3b52d2ae5b5986836f2b1daced9083f32b32b72e3d3d15b16ee54b1f",
+    "D:/thyroidxl_research/scripts/training/provenance.py": "22c59842e1b2826816d48a7cca034dcc6d4780c956a9370ad692f3da9e6146db",
+    "D:/thyroidxl_research/scripts/data_loading/dataset.py": "353ee24fe2416064f51a9557e45b2838334779defd64e4f11b0a7e80c12adc58",
+    "D:/thyroidxl_research/scripts/modeling/model.py": "9412ad6e860172450aacd2fb1df37896012928e909a755556bf6a80f2f29a2ca",
+    "D:/thyroidxl_research/scripts/modeling/metrics.py": "4d3c94e668cf6907eeb3607dbcd82d110ef9851aec696d003faa3965b93d3ff7",
+    "D:/thyroidxl_research/scripts/preprocessing/preprocess.py": "fd1f6dcede9c23f43286b21c21a7480232e626db95811e9b8698add5c67779f6",
+    "D:/thyroidxl_research/scripts/preprocessing/fit_nyul_landmarks.py": "3f5fa9d1c4cdf8f90f3daa9074cff45f885a9fd88b86038f13fba581fbbc8fba"
+  },
+  "input_sha256": {
+    "outputs/preprocessing/nyul_landmarks_seed11_15.json": "bd82c9da15c20da6a64b7e7afbf7e23ab9b26f6d46fe3d69acc64a6ae6511877"
+  },
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cuda_version": "12.4",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124"
+  },
+  "checkpoint_path": "outputs\\models\\run4_5_nyul_aug_seed15\\p_nyul_v16_C7_all_seed15\\best_model.pt",
+  "checkpoint_sha256": "67ee4bf6f4b72bdd5fb0468c8b5b8edc35af547abf2a0731e4284d74deb7f2ee",
+  "validation_prediction_path": "outputs\\models\\run4_5_nyul_aug_seed15\\p_nyul_v16_C7_all_seed15\\validation_predictions.csv",
+  "validation_prediction_sha256": "8f36ef1501e07a0d3936e83ac9460b045042cfcc7f640f5a59068244de2d892b",
+  "training_metrics": {
+    "loss": 0.04730475059492974,
+    "accuracy": 0.9871643745907007,
+    "accuracy_threshold": 0.5
+  },
+  "validation_loss": 0.9386320669952422,
+  "validation_accuracy_at_0_5": 0.8719832109129066,
+  "validation_metrics": {
+    "auc": 0.9260067096637064,
+    "threshold": 0.10388521769562287,
+    "sensitivity": 0.8611670020120724,
+    "specificity": 0.8445706174591909,
+    "balanced_accuracy": 0.8528688097356316,
+    "f1": 0.7482517482517482,
+    "accuracy": 0.8488982161594963,
+    "tp": 428,
+    "fp": 219,
+    "tn": 1190,
+    "fn": 69
+  },
+  "training_time_seconds": 3616.2129027843475,
+  "hyperparameters": {
+    "condition": "C7_all",
+    "augmentation_profile": "v16",
+    "preprocess_profile": "p_nyul",
+    "nyul_landmarks": "outputs/preprocessing/nyul_landmarks_seed11_15.json",
+    "seed": 15,
+    "epochs": 50,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "num_workers": 0,
+    "cpu": false,
+    "output_dir": "outputs/models/run4_5_nyul_aug_seed15",
+    "evaluate_external": false,
+    "evaluate_only": false,
+    "evaluate_internal_test_only": false,
+    "validation_only": true
+  },
+  "internal_test_evaluation_mode": "locked_checkpoint_evaluate_only",
+  "internal_test_metrics": {
+    "auc": 0.9260065282961089,
+    "threshold": 0.10388521769562287,
+    "sensitivity": 0.8408624229979466,
+    "specificity": 0.8633928571428572,
+    "balanced_accuracy": 0.8521276400704019,
+    "f1": 0.841726618705036,
+    "accuracy": 0.8529130850047756,
+    "tp": 819,
+    "fp": 153,
+    "tn": 967,
+    "fn": 155
+  },
+  "internal_test_ci": {
+    "auc_ci": [
+      0.9151654124637414,
+      0.9367953902584876
+    ],
+    "sensitivity_ci": [
+      0.8187961296129612,
+      0.8635417197046843
+    ],
+    "specificity_ci": [
+      0.8429960375726135,
+      0.8822495606326889
+    ]
+  },
+  "internal_test_predictions_path": "outputs\\models\\run4_5_nyul_aug_seed15\\p_nyul_v16_C7_all_seed15\\thyroidxl_test_predictions.csv",
+  "external_evaluation_mode": "locked_checkpoint_evaluate_only",
+  "external_tn5000_primary_metrics": {
+    "auc": 0.7991241031364437,
+    "threshold": 0.10388521769562287,
+    "sensitivity": 0.5123287671232877,
+    "specificity": 0.9070631970260223,
+    "balanced_accuracy": 0.709695982074655,
+    "f1": 0.662533215234721,
+    "accuracy": 0.6186186186186187,
+    "tp": 374,
+    "fp": 25,
+    "tn": 244,
+    "fn": 356
+  },
+  "external_tn5000_primary_ci": {
+    "auc_ci": [
+      0.7727474505871662,
+      0.8274105464765558
+    ],
+    "sensitivity_ci": [
+      0.47584785780098277,
+      0.5506285832956307
+    ],
+    "specificity_ci": [
+      0.8725767120503963,
+      0.9409773284313725
+    ]
+  },
+  "external_tn5000_primary_predictions_path": "outputs\\models\\run4_5_nyul_aug_seed15\\p_nyul_v16_C7_all_seed15\\tn5000_primary_predictions.csv",
+  "external_tn5000_full_metrics": {
+    "auc": 0.7993429574603043,
+    "threshold": 0.10388521769562287,
+    "sensitivity": 0.5129958960328317,
+    "specificity": 0.9070631970260223,
+    "balanced_accuracy": 0.7100295465294271,
+    "f1": 0.6631299734748011,
+    "accuracy": 0.619,
+    "tp": 375,
+    "fp": 25,
+    "tn": 244,
+    "fn": 356
+  },
+  "external_tn5000_full_predictions_path": "outputs\\models\\run4_5_nyul_aug_seed15\\p_nyul_v16_C7_all_seed15\\tn5000_full_predictions.csv"
+}

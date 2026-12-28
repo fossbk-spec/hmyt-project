@@ -1,0 +1,94 @@
+{
+  "condition": "C0_none",
+  "seed": 42,
+  "best_epoch": 5,
+  "locked_threshold": 0.20010302097231816,
+  "validation_metrics": {
+    "auc": 0.915595771193589,
+    "threshold": 0.20010302097231816,
+    "sensitivity": 0.8832997987927566,
+    "specificity": 0.8168914123491838,
+    "balanced_accuracy": 0.8500956055709702,
+    "accuracy": 0.8342077649527807,
+    "tp": 439,
+    "fp": 258,
+    "tn": 1151,
+    "fn": 58
+  },
+  "internal_test_metrics": {
+    "auc": 0.9216123690895204,
+    "threshold": 0.20010302097231816,
+    "sensitivity": 0.8542094455852156,
+    "specificity": 0.8383928571428572,
+    "balanced_accuracy": 0.8463011513640364,
+    "accuracy": 0.8457497612225406,
+    "tp": 832,
+    "fp": 181,
+    "tn": 939,
+    "fn": 142
+  },
+  "internal_test_ci": {
+    "auc_ci": [
+      0.9099139375017898,
+      0.9334399109601332
+    ],
+    "sensitivity_ci": [
+      0.8323009336807494,
+      0.8773237707130134
+    ],
+    "specificity_ci": [
+      0.8168138231828355,
+      0.858940666251987
+    ]
+  },
+  "external_tn5000_primary_metrics": {
+    "auc": 0.8300198630107822,
+    "threshold": 0.20010302097231816,
+    "sensitivity": 0.7178082191780822,
+    "specificity": 0.7732342007434945,
+    "balanced_accuracy": 0.7455212099607884,
+    "accuracy": 0.7327327327327328,
+    "tp": 524,
+    "fp": 61,
+    "tn": 208,
+    "fn": 206
+  },
+  "external_tn5000_primary_ci": {
+    "auc_ci": [
+      0.8041613111232493,
+      0.8570922046575221
+    ],
+    "sensitivity_ci": [
+      0.6861098894903023,
+      0.751733944989622
+    ],
+    "specificity_ci": [
+      0.7229968906230947,
+      0.8227158948685857
+    ]
+  },
+  "external_tn5000_full_metrics": {
+    "auc": 0.8302066225600065,
+    "threshold": 0.20010302097231816,
+    "sensitivity": 0.7181942544459644,
+    "specificity": 0.7732342007434945,
+    "balanced_accuracy": 0.7457142275947295,
+    "accuracy": 0.733,
+    "tp": 525,
+    "fp": 61,
+    "tn": 208,
+    "fn": 206
+  },
+  "training_time_seconds": 540.8112144470215,
+  "hyperparameters": {
+    "condition": "C0_none",
+    "seed": 42,
+    "epochs": 5,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "num_workers": 0,
+    "cpu": false,
+    "output_dir": "outputs/models"
+  }
+}

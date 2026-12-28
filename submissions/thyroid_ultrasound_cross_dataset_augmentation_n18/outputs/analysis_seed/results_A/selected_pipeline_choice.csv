@@ -1,0 +1,3 @@
+﻿selection,profile,condition,validation_mean_seed_auc,tn5000_ensemble_auc_posthoc,selection_rule
+selected_by_validation,p_base,C7_all,0.9271616926541506,0.834791465091409,highest mean of five seed-level validation AUCs
+selected_by_tn5000_posthoc,p_square,C7_all,,0.8645210571879616,highest five-seed TN5000 primary ensemble AUC; post-hoc diagnostic only
