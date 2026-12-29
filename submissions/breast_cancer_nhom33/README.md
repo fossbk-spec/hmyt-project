@@ -51,6 +51,7 @@ submissions/breast_cancer_nhom33/
     ├── 176060_N33_Predicting Breast Cancer Outcomes.docx
     ├── 176060_N33_Predicting Breast Cancer Outcomes.pdf
     ├── APPENDIX.docx
+    ├── references.bib
 │   └── docs/
 │       └── ai_disclosure_log.md  # Nhật ký khai báo sử dụng AI
 ├── slides/                       # Slide thuyết trình bảo vệ (.pptx)
