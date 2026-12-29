@@ -23,8 +23,8 @@
 |---|---|---|---|---|---|
 | KT1 | kiem_tra_lan_1.pdf | 26/12/2026 | MS Teams + Drive 02 Report/ | [Drive](https://drive.google.com/drive/folders/1MKbuZvSa_uLzBbvD9zeDFFS84l4qYJWS) | |
 | KT2 | kiem_tra_lan_2.md | 26/12/2026 | gd6-evaluation-xai | 383c7f158e00bd667c2e7d40fbab5adbf200d797 | |
-| KT3 | kiem_tra_lan_3.md | 26/12/2026 | gd6-evaluation-xai | ff68efb93fd7bbcd229ad17ff8305cc18cfe0c24 | |
-| KT3 | kiem_tra_lan_3.md (cập nhật) | 29/12/2026 | gd6-evaluation-xai | 53cff8c463a83a37cfcc8825c6f39f2d0d3e6d1c | |
+| KT3 | kiem_tra_lan_3.md | 26/12/2026-29/12/2026 (cập nhật) | gd6-evaluation-xai | 53cff8c463a83a37cfcc8825c6f39f2d0d3e6d1c | |
+
 ## 1. Môi trường
 
 Python 3.12 (nhóm chạy với Python 3.12.10). Chạy trong thư mục bài nộp:
