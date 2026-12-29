@@ -22,7 +22,7 @@
 | Bài | File | Ngày nộp gốc | Nơi nộp gốc | SHA/link gốc | Ghi chú |
 |---|---|---|---|---|---|
 | KT1 | kiem_tra_lan_1.pdf | 26/12/2026 | MS Teams + Drive 02 Report/ | [Drive](https://drive.google.com/drive/folders/1MKbuZvSa_uLzBbvD9zeDFFS84l4qYJWS) | |
-| KT2 | kiem_tra_lan_2.md | 02/12/2026 | gd5-proposed-model | a1bcf3702b5451704e15c193b8f46e9749f2b919 | |
+| KT2 | kiem_tra_lan_2.md | 02/12/2026 | gd5-proposed-model | 383c7f158e00bd667c2e7d40fbab5adbf200d797 | |
 | KT3 | kiem_tra_lan_3.md | 26/12/2026 | gd6-evaluation-xai | 383c7f158e00bd667c2e7d40fbab5adbf200d797 | |
 
 ## 1. Môi trường
