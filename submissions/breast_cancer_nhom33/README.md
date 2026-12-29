@@ -44,9 +44,18 @@ submissions/breast_cancer_nhom33/
 ├── requirements.txt              # Danh sách 12 thư viện cố định phiên bản
 ├── report/                       # Báo cáo IEEE (.docx), APPENDIX.docx, references.bib
 │   ├── bai_kiem_tra/             # Hồ sơ tự kiểm tra KT1, KT2, KT3 & README đối chiếu
+│       └── README.md             # Cấu trúc thư mục bai_kiem_tra
+        └── kiem_tra_lan_1.pdf
+        └── kiem_tra_lan_2.md
+        └── kiem_tra_lan_3.md
+    ├── 176060_N33_Predicting Breast Cancer Outcomes.docx
+    ├── 176060_N33_Predicting Breast Cancer Outcomes.pdf
+    ├── APPENDIX.docx
 │   └── docs/
 │       └── ai_disclosure_log.md  # Nhật ký khai báo sử dụng AI
 ├── slides/                       # Slide thuyết trình bảo vệ (.pptx)
+    ├── 176060_N33_Predicting_Breast_Cancer_Outcomes.pptx
+    └── 176060_N33_Predicting_Breast_Cancer_Outcomes.pdf
 └── src/
     ├── eda.ipynb                 # Khám phá & thẩm định dữ liệu (EDA)
     ├── preprocessing.ipynb       # Làm sạch, chia tập Zero-Leakage, tiền xử lý, resample
