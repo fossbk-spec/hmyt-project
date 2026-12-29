@@ -26,3 +26,6 @@
 git clone [https://github.com/imissh3r-tester/hmyt-project.git](https://github.com/imissh3r-tester/hmyt-project.git)
 cd hmyt-project/submissions/breast_cancer_nhom33
 pip install -r requirements.txt
+```
+### 3. Thứ tự chạy
+- Chạy lần lượt 3 files: eda.ipynb --> preprocessing.ipynb --> Model_selection.ipynb
