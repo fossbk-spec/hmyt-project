@@ -1,0 +1,25 @@
+{
+  "runs": 50,
+  "bootstrap_replicates": 2000,
+  "bootstrap_random_seed": 20261210,
+  "bootstrap_method": "paired image resampling stratified within label; same resamples across compared predictions",
+  "tn5000_use": "post-hoc diagnostic only; not used for validation-selected pipeline",
+  "delong": "not computed; no installed DeLong implementation found; no packages installed",
+  "selected_by_validation": [
+    "p_base",
+    "C7_all"
+  ],
+  "selected_by_tn5000_posthoc": [
+    "p_square",
+    "C7_all"
+  ],
+  "output_csvs": [
+    "pipeline_diff.csv",
+    "profile_pairwise_differences.csv",
+    "auc_contrasts_bootstrap.csv",
+    "selected_pipeline_metrics.csv",
+    "selected_pipeline_choice.csv",
+    "calibration_per_run.csv",
+    "calibration_config_mean.csv"
+  ]
+}

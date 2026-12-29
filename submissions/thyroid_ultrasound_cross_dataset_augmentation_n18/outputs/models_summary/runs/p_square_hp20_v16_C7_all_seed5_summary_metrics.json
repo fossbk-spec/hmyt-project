@@ -1,0 +1,151 @@
+{
+  "condition": "C7_all",
+  "seed": 5,
+  "best_epoch": 9,
+  "locked_threshold": 0.09607699680495432,
+  "config_hash": "d99e4946df0f07bb4ae7b92b247a556abb92913c36df688c81ae1425655952f6",
+  "manifest_hash": "dcaf8b9a45cb84a2a95d4c6b2bfce41db01cbf9d9c11a0e1c3a8ad8d56c2027d",
+  "code_revision": "e4de2aa0ffd0da9100f28d2e7f4f96be58e8da8c",
+  "code_sha256": {
+    "D:/thyroidxl_research/scripts/training/train.py": "ee2fd1e425451710ac2ac7d87eb4420cdc30ec60af6465d1f1465918867aaf05",
+    "D:/thyroidxl_research/scripts/training/run_baseline_augmentation.py": "420bad4401bc08e0e5e36e211b0b8e126c3f0d40280a9f1459578d242450e996",
+    "D:/thyroidxl_research/scripts/training/run_preprocessing_screening.py": "9853682c2764415a5ab9098866985907dd45b62953267c60bb974dddd8b9a1ad",
+    "D:/thyroidxl_research/scripts/training/run_square_gaussian_experiments.py": "f8ec177ca1e005e76e8ba9f9491c00a05dafe856f8270359469c724a2977af18",
+    "D:/thyroidxl_research/scripts/training/experiment_config.py": "50f7241631cf7db8cf5f5d857c1c621aed64d8e8e75e40b912c98cd930dd0f4c",
+    "D:/thyroidxl_research/scripts/training/provenance.py": "ba41a10e15f7d4c93fc72b5ed1110951e9074f9e1f0e776ab4ffe41b596c914c",
+    "D:/thyroidxl_research/scripts/data_loading/dataset.py": "353ee24fe2416064f51a9557e45b2838334779defd64e4f11b0a7e80c12adc58",
+    "D:/thyroidxl_research/scripts/modeling/model.py": "9412ad6e860172450aacd2fb1df37896012928e909a755556bf6a80f2f29a2ca",
+    "D:/thyroidxl_research/scripts/modeling/metrics.py": "4d3c94e668cf6907eeb3607dbcd82d110ef9851aec696d003faa3965b93d3ff7",
+    "D:/thyroidxl_research/scripts/preprocessing/preprocess.py": "0fedefe679a90b4a4ab668ccf13984cb772aa4518ea725e2800b4d678623ef52",
+    "D:/thyroidxl_research/scripts/preprocessing/fit_nyul_landmarks.py": "3f5fa9d1c4cdf8f90f3daa9074cff45f885a9fd88b86038f13fba581fbbc8fba"
+  },
+  "input_sha256": {},
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cuda_version": "12.4",
+  "package_versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124"
+  },
+  "checkpoint_path": "outputs\\models\\square_gaussian_earlystop_20261208_complete\\run4_hp20_aug\\p_square_hp20_v16_C7_all_seed5\\best_model.pt",
+  "checkpoint_sha256": "bafed331b808076b67df0d786f62fcea10d0358f77a4df19cb6419f58c5afa74",
+  "validation_prediction_path": "outputs\\models\\square_gaussian_earlystop_20261208_complete\\run4_hp20_aug\\p_square_hp20_v16_C7_all_seed5\\validation_predictions.csv",
+  "validation_prediction_sha256": "589affeddfddbb8a0e7dbc6e98efa98d38ec7c92d4b676857398db4be7fb6a4f",
+  "training_metrics": {
+    "loss": 0.19563166572822852,
+    "accuracy": 0.9506221349050425,
+    "accuracy_threshold": 0.5
+  },
+  "validation_loss": 0.7628982831266228,
+  "validation_accuracy_at_0_5": 0.8646379853095488,
+  "validation_metrics": {
+    "auc": 0.9198483983603372,
+    "threshold": 0.09607699680495432,
+    "sensitivity": 0.8933601609657947,
+    "specificity": 0.8019872249822569,
+    "balanced_accuracy": 0.8476736929740258,
+    "f1": 0.7278688524590164,
+    "accuracy": 0.825813221406086,
+    "tp": 444,
+    "fp": 279,
+    "tn": 1130,
+    "fn": 53
+  },
+  "training_time_seconds": 2109.5151901245117,
+  "hyperparameters": {
+    "condition": "C7_all",
+    "augmentation_profile": "v16",
+    "preprocess_profile": "p_square_hp20",
+    "nyul_landmarks": null,
+    "seed": 5,
+    "epochs": 50,
+    "early_stopping_patience": 8,
+    "early_stopping_min_delta": 0.002,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "num_workers": 0,
+    "cpu": false,
+    "output_dir": "outputs\\models\\square_gaussian_earlystop_20261208_complete\\run4_hp20_aug",
+    "evaluate_external": false,
+    "evaluate_only": false,
+    "evaluate_internal_test_only": false,
+    "validation_only": true,
+    "resume": true
+  },
+  "internal_test_evaluation_mode": "locked_checkpoint_evaluate_only",
+  "internal_test_metrics": {
+    "auc": 0.931846766182155,
+    "threshold": 0.09607699680495432,
+    "sensitivity": 0.8891170431211499,
+    "specificity": 0.8133928571428571,
+    "balanced_accuracy": 0.8512549501320035,
+    "f1": 0.8452903855539288,
+    "accuracy": 0.8486150907354346,
+    "tp": 866,
+    "fp": 209,
+    "tn": 911,
+    "fn": 108
+  },
+  "internal_test_ci": {
+    "auc_ci": [
+      0.9216743596398072,
+      0.9418702657923709
+    ],
+    "sensitivity_ci": [
+      0.869120654396728,
+      0.9072362077688996
+    ],
+    "specificity_ci": [
+      0.791217201505749,
+      0.8365014783064869
+    ]
+  },
+  "internal_test_predictions_path": "outputs\\models\\square_gaussian_earlystop_20261208_complete\\run4_hp20_aug\\p_square_hp20_v16_C7_all_seed5\\thyroidxl_test_predictions.csv",
+  "external_evaluation_mode": "locked_checkpoint_evaluate_only",
+  "external_tn5000_primary_metrics": {
+    "auc": 0.8348678537405556,
+    "threshold": 0.09607699680495432,
+    "sensitivity": 0.8027397260273973,
+    "specificity": 0.6914498141263941,
+    "balanced_accuracy": 0.7470947700768957,
+    "f1": 0.8377412437455325,
+    "accuracy": 0.7727727727727728,
+    "tp": 586,
+    "fp": 83,
+    "tn": 186,
+    "fn": 144
+  },
+  "external_tn5000_primary_ci": {
+    "auc_ci": [
+      0.807330914923888,
+      0.8598318353946284
+    ],
+    "sensitivity_ci": [
+      0.7734879032258065,
+      0.8300568644173891
+    ],
+    "specificity_ci": [
+      0.6323441176470588,
+      0.7454108557629694
+    ]
+  },
+  "external_tn5000_primary_predictions_path": "outputs\\models\\square_gaussian_earlystop_20261208_complete\\run4_hp20_aug\\p_square_hp20_v16_C7_all_seed5\\tn5000_primary_predictions.csv",
+  "external_tn5000_full_metrics": {
+    "auc": 0.8349971263271281,
+    "threshold": 0.09607699680495432,
+    "sensitivity": 0.8030095759233926,
+    "specificity": 0.6914498141263941,
+    "balanced_accuracy": 0.7472296950248933,
+    "f1": 0.8379728765167738,
+    "accuracy": 0.773,
+    "tp": 587,
+    "fp": 83,
+    "tn": 186,
+    "fn": 144
+  },
+  "external_tn5000_full_predictions_path": "outputs\\models\\square_gaussian_earlystop_20261208_complete\\run4_hp20_aug\\p_square_hp20_v16_C7_all_seed5\\tn5000_full_predictions.csv"
+}

@@ -1,0 +1,94 @@
+{
+  "condition": "C1_geom",
+  "seed": 42,
+  "best_epoch": 5,
+  "locked_threshold": 0.5525500564961819,
+  "validation_metrics": {
+    "auc": 0.9272512260155528,
+    "threshold": 0.5525500564961819,
+    "sensitivity": 0.8470824949698189,
+    "specificity": 0.8623136976579134,
+    "balanced_accuracy": 0.8546980963138662,
+    "accuracy": 0.8583420776495279,
+    "tp": 421,
+    "fp": 194,
+    "tn": 1215,
+    "fn": 76
+  },
+  "internal_test_metrics": {
+    "auc": 0.9365888099418953,
+    "threshold": 0.5525500564961819,
+    "sensitivity": 0.8347022587268994,
+    "specificity": 0.8910714285714286,
+    "balanced_accuracy": 0.862886843649164,
+    "accuracy": 0.8648519579751671,
+    "tp": 813,
+    "fp": 122,
+    "tn": 998,
+    "fn": 161
+  },
+  "internal_test_ci": {
+    "auc_ci": [
+      0.9264959209732183,
+      0.9467792854119113
+    ],
+    "sensitivity_ci": [
+      0.8108031564004788,
+      0.8572930324996082
+    ],
+    "specificity_ci": [
+      0.8725106780784369,
+      0.9082527913853214
+    ]
+  },
+  "external_tn5000_primary_metrics": {
+    "auc": 0.829653208015909,
+    "threshold": 0.5525500564961819,
+    "sensitivity": 0.6808219178082192,
+    "specificity": 0.8252788104089219,
+    "balanced_accuracy": 0.7530503641085706,
+    "accuracy": 0.7197197197197197,
+    "tp": 497,
+    "fp": 47,
+    "tn": 222,
+    "fn": 233
+  },
+  "external_tn5000_primary_ci": {
+    "auc_ci": [
+      0.8017772884182942,
+      0.8571352746498164
+    ],
+    "sensitivity_ci": [
+      0.647226033270451,
+      0.7152687078832684
+    ],
+    "specificity_ci": [
+      0.7799227799227799,
+      0.8685206194338874
+    ]
+  },
+  "external_tn5000_full_metrics": {
+    "auc": 0.8298404724181364,
+    "threshold": 0.5525500564961819,
+    "sensitivity": 0.6812585499316005,
+    "specificity": 0.8252788104089219,
+    "balanced_accuracy": 0.7532686801702613,
+    "accuracy": 0.72,
+    "tp": 498,
+    "fp": 47,
+    "tn": 222,
+    "fn": 233
+  },
+  "training_time_seconds": 472.22485733032227,
+  "hyperparameters": {
+    "condition": "C1_geom",
+    "seed": 42,
+    "epochs": 5,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "num_workers": 0,
+    "cpu": false,
+    "output_dir": "outputs/models"
+  }
+}

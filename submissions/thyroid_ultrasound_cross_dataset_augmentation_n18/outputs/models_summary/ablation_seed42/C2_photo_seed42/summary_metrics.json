@@ -1,0 +1,94 @@
+{
+  "condition": "C2_photo",
+  "seed": 42,
+  "best_epoch": 5,
+  "locked_threshold": 0.2155373708621876,
+  "validation_metrics": {
+    "auc": 0.9130496194677373,
+    "threshold": 0.2155373708621876,
+    "sensitivity": 0.8913480885311871,
+    "specificity": 0.8168914123491838,
+    "balanced_accuracy": 0.8541197504401854,
+    "accuracy": 0.8363064008394544,
+    "tp": 443,
+    "fp": 258,
+    "tn": 1151,
+    "fn": 54
+  },
+  "internal_test_metrics": {
+    "auc": 0.9179662310597321,
+    "threshold": 0.2155373708621876,
+    "sensitivity": 0.8634496919917864,
+    "specificity": 0.8241071428571428,
+    "balanced_accuracy": 0.8437784174244647,
+    "accuracy": 0.8424068767908309,
+    "tp": 841,
+    "fp": 197,
+    "tn": 923,
+    "fn": 133
+  },
+  "internal_test_ci": {
+    "auc_ci": [
+      0.9056321624472115,
+      0.9301325392692824
+    ],
+    "sensitivity_ci": [
+      0.8419985537190082,
+      0.8848564183626424
+    ],
+    "specificity_ci": [
+      0.8005619634803783,
+      0.8449347793962002
+    ]
+  },
+  "external_tn5000_primary_metrics": {
+    "auc": 0.7810969075471939,
+    "threshold": 0.2155373708621876,
+    "sensitivity": 0.6808219178082192,
+    "specificity": 0.7397769516728625,
+    "balanced_accuracy": 0.7102994347405409,
+    "accuracy": 0.6966966966966966,
+    "tp": 497,
+    "fp": 70,
+    "tn": 199,
+    "fn": 233
+  },
+  "external_tn5000_primary_ci": {
+    "auc_ci": [
+      0.750894519691899,
+      0.8114785427964012
+    ],
+    "sensitivity_ci": [
+      0.646645938947088,
+      0.7139230907477094
+    ],
+    "specificity_ci": [
+      0.6819747831673626,
+      0.7904429929086259
+    ]
+  },
+  "external_tn5000_full_metrics": {
+    "auc": 0.7812997417102073,
+    "threshold": 0.2155373708621876,
+    "sensitivity": 0.6812585499316005,
+    "specificity": 0.7397769516728625,
+    "balanced_accuracy": 0.7105177508022316,
+    "accuracy": 0.697,
+    "tp": 498,
+    "fp": 70,
+    "tn": 199,
+    "fn": 233
+  },
+  "training_time_seconds": 1474.4028780460358,
+  "hyperparameters": {
+    "condition": "C2_photo",
+    "seed": 42,
+    "epochs": 5,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "num_workers": 0,
+    "cpu": false,
+    "output_dir": "outputs/models"
+  }
+}

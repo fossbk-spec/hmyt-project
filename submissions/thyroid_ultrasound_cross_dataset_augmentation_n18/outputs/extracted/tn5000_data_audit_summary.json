@@ -1,0 +1,136 @@
+{
+  "audit_date_utc": "2026-10-26",
+  "archive_path": "D:\\thyroidxl_research\\data\\TN5000_forReview.zip",
+  "archive_size_bytes": 206183840,
+  "md5": "0ec07ce543f45bce651f7266da9f3a13",
+  "sha256": "f513017e2a2c43c1c04e28d1f45e9f89ba6121c18edbedbb2482da7a57f58f88",
+  "expected_official_md5": "0ec07ce543f45bce651f7266da9f3a13",
+  "official_md5_match": true,
+  "zip_crc_check": "PASS",
+  "zip_duplicate_entry_name_count": 0,
+  "image_count": 5000,
+  "xml_count": 5000,
+  "split_list_count": 4,
+  "official_split_list_count": 3,
+  "trainval_list_count": 1,
+  "split_list_names": [
+    "test",
+    "train",
+    "trainval",
+    "val"
+  ],
+  "other_nonimage_nonxml_file_count": 0,
+  "unique_image_basenames": 5000,
+  "unique_xml_basenames": 5000,
+  "duplicate_image_basenames": [],
+  "duplicate_xml_basenames": [],
+  "paired_image_xml_count": 5000,
+  "image_xml_id_sets_match": true,
+  "split_id_count": 5000,
+  "unique_split_id_count": 5000,
+  "duplicate_split_ids": [],
+  "split_ids_without_image": [],
+  "images_without_split": [],
+  "split_id_sets_match_images": true,
+  "split_lists_are_train_val_test": true,
+  "trainval_id_count": 4000,
+  "trainval_unique_id_count": 4000,
+  "trainval_duplicate_ids": [],
+  "trainval_matches_train_plus_val": true,
+  "split_label_counts": {
+    "test": {
+      "total": 1000,
+      "benign": 269,
+      "malignant": 731,
+      "other_labels": {}
+    },
+    "train": {
+      "total": 3500,
+      "benign": 1032,
+      "malignant": 2468,
+      "other_labels": {}
+    },
+    "val": {
+      "total": 500,
+      "benign": 125,
+      "malignant": 375,
+      "other_labels": {}
+    }
+  },
+  "xml_parse_ok": 5000,
+  "xml_one_object_count": 5000,
+  "xml_parse_failures": [],
+  "no_box_count": 0,
+  "xml_label_counts": {
+    "0": 1426,
+    "1": 3574
+  },
+  "published_label_counts": {
+    "0": 1428,
+    "1": 3572
+  },
+  "image_size_counts": {
+    "439x368": 124,
+    "466x349": 6,
+    "492x391": 3,
+    "498x429": 205,
+    "501x458": 9,
+    "677x432": 5,
+    "718x500": 3975,
+    "818x628": 649,
+    "919x646": 24
+  },
+  "published_image_size_counts": {
+    "718x500": 3974,
+    "818x628": 649,
+    "498x429": 206,
+    "439x368": 124,
+    "919x646": 24,
+    "501x458": 9,
+    "466x349": 6,
+    "677x432": 5,
+    "492x391": 3
+  },
+  "image_modes": {
+    "RGB": 5000
+  },
+  "decoded_image_count": 5000,
+  "image_decode_failures": [],
+  "xml_dimension_mismatch_count": 2,
+  "physical_box_out_of_bounds_count": 1,
+  "xml_box_out_of_bounds_count": 1,
+  "annotation_anomalies": [
+    {
+      "image_id": "002589",
+      "split": "train",
+      "xml_size": "818x628",
+      "jpeg_size": "718x500",
+      "label": "0",
+      "bbox": "328,96,629,214",
+      "issue": "XML/JPEG dimension mismatch"
+    },
+    {
+      "image_id": "003813",
+      "split": "train",
+      "xml_size": "718x500",
+      "jpeg_size": "718x500",
+      "label": "1",
+      "bbox": "333,73,719,351",
+      "issue": "box exceeds JPEG bounds (right=1px, bottom=0px); box exceeds XML-declared bounds"
+    },
+    {
+      "image_id": "004092",
+      "split": "test",
+      "xml_size": "677x432",
+      "jpeg_size": "718x500",
+      "label": "1",
+      "bbox": "107,153,327,344",
+      "issue": "XML/JPEG dimension mismatch"
+    }
+  ],
+  "python_version": "3.12.10",
+  "pillow_version": "13.0.0",
+  "archive_checks_pass": true,
+  "annotation_review_required": true,
+  "overall_status": "STRUCTURE PASS; ANNOTATION REVIEW REQUIRED"
+}
