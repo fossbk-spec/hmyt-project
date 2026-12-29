@@ -1,12 +1,14 @@
-# Bài kiểm tra lần 3 – `[CẦN ĐIỀN <ma_nhom>]` – `ptbxl-mi-localization`
+# Bài kiểm tra lần 3 – `N10` – `roi_loan_nhip_tim` (`ptbxl-mi-localization`)
 
-- **Fork:** `[CẦN NHÓM ĐIỀN URL FORK GitHub]` · **Nhánh:** `[CẦN NHÓM ĐIỀN: gd6-evaluation-xai | gd7-ieee-paper]`
+- **Fork:** `https://github.com/giabao1005z-cloud/hmyt-project-N10` · **Nhánh:** `Phân-loại-đa-nhãn-rối-loạn-nhịp-tim-từ-ECG-12-chuyển-đạo_10`
+- **Pull Request:** `https://github.com/fossbk-spec/hmyt-project/pull/26`
 - **Thành viên (MSSV và vai trò — không ghi họ tên theo quy tắc PII):**
   - `202414827` — Data Steward, Quản lý dữ liệu, Feature Engineering (`ENG_*`), GBDTs & Đánh giá Bootstrap/Error Analysis
   - `202414843` — Học sâu dạng bảng (`Tab-AMTL`), `Classifier Chain`, `MultiLabel_Stacking`, Hiệu chuẩn (`Platt Scaling`), Báo cáo IEEE & Slide
-- **SHA nộp KT2:** `[CẦN NHÓM ĐIỀN SHA 40 KÝ TỰ CỦA KT2]` · **Link KT1 trên Drive:** `[CẦN NHÓM ĐIỀN LINK DRIVE KT1]`
+- **Link Google Drive (đầy đủ hồ sơ, dataset, slide PPTX 14.2 MB, poster & 3 bài kiểm tra):** `https://drive.google.com/drive/folders/1gUlWfWQ-kTITgCRg2RwljfJMTkGcMhNJ`
+- **Bản gộp 3 bài kiểm tra:** `report/bai_kiem_tra/Bai_Kiem_Tra_1_2_3.pdf` · **Phụ lục FAIR/TRIPOD+AI/PROBAST+AI:** `report/bai_kiem_tra/TRIPOD_FAIR_PROBAST_PTBXL_MI.docx`
 
-> *Ghi chú phạm vi môi trường cục bộ:* Bản nháp này được sinh từ kho thực nghiệm cục bộ `ptbxl-mi-localization/` (chưa chứa thư mục `.git`, chưa có lịch sử PR/issue của fork `hmyt-project`). Mọi số liệu, `file:line`, SHA-256, và kiểm tra dữ liệu đều trích trực tiếp từ tệp thực thi thật; các mục phụ thuộc trực tiếp vào fork GitHub được đánh dấu rõ `[CẦN NHÓM ĐIỀN TỪ FORK: ...]` để tuyệt đối không bịa đặt SHA hay đường dẫn.
+> *Ghi chú phạm vi môi trường cục bộ:* Báo cáo được tổng hợp từ kho thực nghiệm `ptbxl-mi-localization/` và đồng bộ cùng hồ sơ cuối trên Google Drive của nhóm `N10`. Mọi số liệu, `file:line`, SHA-256, và kiểm tra dữ liệu đều trích trực tiếp từ tệp thực thi thật (`outputs/tables/*.csv`).
 
 ---
 

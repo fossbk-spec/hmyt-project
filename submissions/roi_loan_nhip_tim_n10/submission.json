@@ -5,6 +5,7 @@
   "milestone": "final",
   "submitted_at": "2026-12-29",
   "repo_link_optional": "https://github.com/giabao1005z-cloud/hmyt-project-N10",
+  "drive_url": "https://drive.google.com/drive/folders/1gUlWfWQ-kTITgCRg2RwljfJMTkGcMhNJ",
   "members": [
     "202414827",
     "202414843"
@@ -88,6 +89,10 @@
     "report_html": "report/IEEE_Paper_ML_PTBXL_MI.html",
     "report_md": "report/IEEE_Paper_ML_PTBXL_MI.md",
     "report_docx": "report/IEEE_Paper_ML_PTBXL_MI.docx",
+    "final_report_pdf": "report/176060_N10_Version2_Myocardial_Infarction_Localization_on_PTB-XL.pdf",
+    "final_report_docx": "report/176060_N10_Version2_Myocardial_Infarction_Localization_on_PTB-XL.docx",
+    "literature_review_docx": "report/ECG_MI_Literature_Review_15_Studies.docx",
+    "merged_exams_pdf": "report/bai_kiem_tra/Bai_Kiem_Tra_1_2_3.pdf",
     "report_merged_exams_docx": "report/TONG_HOP_4_FILE_PTBXL_MI.docx",
     "report_tripod_fair_probast_docx": "report/TRIPOD_FAIR_PROBAST_PTBXL_MI.docx",
     "report_references_bib": "report/references.bib",
@@ -96,6 +101,8 @@
     "outputs_tables_dir": "outputs/tables",
     "ai_disclosure_log": "docs/ai_disclosure_log.md",
     "src_dir": "src",
+    "final_slide_pdf": "slides/176060_N10_FINAL_Myocardial_Infarction_Localization_on_PTB-XL.pdf",
+    "poster_pdf": "slides/Poster.pdf",
     "slides_pptx": "slides/ML_Presentation_PTBXL_MI_VI_with_notes.pptx",
     "slides_html": "slides/ML_Presentation_PTBXL_MI_VI.html",
     "transcript_md": "slides/ML_PRESENTATION_TRANSCRIPT_VI.md",

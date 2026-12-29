@@ -1,9 +1,11 @@
 # Định vị Nhồi máu Cơ tim Đa nhãn Đuôi dài trên PTB-XL (Machine Learning Submission)
 
-- **Mã đề tài (`topic_slug`):** `ptbxl-mi-localization`
-- **Nhóm (`group_id`):** `nhom-bao-huy` *(đổi tên thư mục sang mã nhóm chính thức nếu cần khi mở PR)*
-- **Thành viên:** Đoàn Gia Bảo (`202414827`), Hoàng Gia Huy (`202414843`) — Đại học Bách khoa Hà Nội (HUST)
-- **Bộ dữ liệu:** PTB-XL v1.0.3 + PTB-XL+ 12SL v1.0.1 (`5,288` ECGs / `4,514` bệnh nhân MI, `0` trùng `patient_id` giữa các split; không đính kèm `data/raw/` để đảm bảo giới hạn dung lượng GitHub).
+- **Mã đề tài (`topic_slug`):** `roi_loan_nhip_tim` (Topic ID `1.2` — trọng tâm định vị MI 9 nhãn PTB-XL)
+- **Nhóm (`group_code`):** `n10` (`N10`)
+- **Thành viên (MSSV):** `202414827`, `202414843` — Đại học Bách khoa Hà Nội (HUST)
+- **Kho Google Drive đầy đủ:** https://drive.google.com/drive/folders/1gUlWfWQ-kTITgCRg2RwljfJMTkGcMhNJ *(chứa toàn bộ 22 PDF tài liệu tham khảo, bản PPTX cuối `14.2 MB`, `Poster.pdf`, dữ liệu raw/processed `12sl_features.csv` `88.9 MB`, `cohort_unimputed.csv` `20.3 MB`, code và 3 bài kiểm tra)*
+- **Pull Request:** https://github.com/fossbk-spec/hmyt-project/pull/26
+- **Bộ dữ liệu:** PTB-XL v1.0.3 + PTB-XL+ 12SL v1.0.1 (`5,288` ECGs / `4,514` bệnh nhân MI, `0` trùng `patient_id` giữa các split; các file `> 10 MB` như PPTX `14.2 MB` và CSV thô/đã xử lý được lưu trữ trên Google Drive để tuân thủ giới hạn `10 MB`/file của CI GitHub).
 
 ## 1. Tóm tắt Phương pháp
 - **Kiểm chứng chống rò rỉ:** 5-fold `StratifiedGroupKFold` trên Folds 1–8 (phân tầng theo nhãn hiếm nhất: `PMI` `3/3/2/3/2`, `IPMI` `5/5/5/6/5`, `IPLMI` `9/8/8/8/8`). Test Fold 10 (`532` ECGs / `460` bệnh nhân) được khóa hoàn toàn đến Phase 6.
@@ -30,27 +32,39 @@
 - **Khôi phục nhãn cực hiếm:** `IPMI` (`n = 3`) phục hồi từ `F1 = 0.000` → **`0.333`** (`MultiLabel_Stacking`, AUROC `0.989`).
 - **SHAP toàn cục:** `78` biến `ENG_*` (`26.0%` số biến Top-300) đóng góp **`28.01%`** tổng `|SHAP|`.
 
-## 3. Cấu trúc Thư mục Nộp bài
+## 3. Cấu trúc Thư mục Nộp bài (đồng bộ từ Google Drive)
 ```text
-ptbxl-mi-localization_nhom-bao-huy/
-├── submission.json              # Metadata nhóm + checklist tái lập + metrics
-├── README.md                    # Tóm tắt bài làm & hướng dẫn chạy lại
+roi_loan_nhip_tim_n10/
+├── submission.json              # Metadata nhóm N10 + link Drive/Repo + checklist + metrics
+├── README.md / README.docx      # Tóm tắt bài làm & hướng dẫn chạy lại
+├── docs/
+│   └── ai_disclosure_log.md     # Nhật ký khai báo công cụ AI
+├── outputs/tables/              # 13 file CSV kết quả thực nghiệm (đối chiếu I.RESULT_TRACE)
 ├── report/
+│   ├── 176060_N10_Version2_Myocardial_Infarction_Localization_on_PTB-XL.(pdf|docx)
 │   ├── IEEE_Paper_ML_PTBXL_MI.(html|md|docx)
+│   ├── ECG_MI_Literature_Review_15_Studies.docx
+│   ├── TRIPOD_FAIR_PROBAST_PTBXL_MI.docx
+│   ├── TONG_HOP_4_FILE_PTBXL_MI.docx
+│   ├── references.bib           # 16 mục BibTeX [1]-[16]
+│   ├── bai_kiem_tra/            # Bai_Kiem_Tra_1_2_3.pdf, kiem_tra_lan_1..3, TRIPOD/FAIR/PROBAST, dmp.json, README
 │   ├── figures/                 # 6 hình ML (fig_ml1..6) + 2 hình EDA (fig02, fig03)
 │   └── tables/                  # Toàn bộ bảng CSV ml_v2_*.csv
 ├── src/
 │   ├── configs/config.yaml
-│   ├── requirements.txt
-│   ├── utils.py
-│   ├── build_docx_pure.py
+│   ├── requirements.txt         # 19/19 gói ghim phiên bản ==
+│   ├── tests/test_pipeline.py
+│   ├── utils.py / build_docx_pure.py
 │   ├── ml_v2/                   # data_cv, tabular_dl, builders
 │   └── experiments/             # Phase 1 -> Phase 6 scripts
 └── slides/
-    ├── ML_Presentation_PTBXL_MI_VI_with_notes.pptx  (17 slides + notes)
+    ├── 176060_N10_FINAL_Myocardial_Infarction_Localization_on_PTB-XL.pdf
+    ├── Poster.pdf
+    ├── ML_Presentation_PTBXL_MI_VI_with_notes.pptx
     ├── ML_Presentation_PTBXL_MI_VI.html
     └── ML_PRESENTATION_TRANSCRIPT_VI.(md|docx)
 ```
+> *Ghi chú dung lượng CI (`≤ 10 MB`/file):* Các tệp lớn trên Google Drive gồm `176060_N10_FINAL_...pptx` (`14.2 MB`), `12sl_features.csv` (`88.9 MB`), `cohort_unimputed.csv` (`20.3 MB`), `train_144_scaled.csv` (`11.7 MB`) và PDF tham khảo `10.4 MB` được lưu trữ đầy đủ trên Google Drive (link phía trên).
 
 ## 4. Hướng dẫn Tái lập (Reproducibility)
 Lưu ý: các script trong `src/experiments/` sử dụng đường dẫn gốc repository `ptbxl-mi-localization/` (tải `data/raw/` từ PhysioNet bên ngoài Git để tránh vượt dung lượng PR).
