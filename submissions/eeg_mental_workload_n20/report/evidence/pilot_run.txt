@@ -1,0 +1,19 @@
+segments [(0.0, 191.0), (196.6016, 200.6016)]
+trial, format, Hz, first_run_s, markers_total, markers_in_interval, candidates, kept, rejected_starts_s
+1 EDF+D 256.0 191.0 11 8 54 54 []
+segments [(0.0, 208.0)]
+trial, format, Hz, first_run_s, markers_total, markers_in_interval, candidates, kept, rejected_starts_s
+2 EDF+C 256.0 208.0 9 6 54 54 []
+segments [(0.0, 192.0)]
+trial, format, Hz, first_run_s, markers_total, markers_in_interval, candidates, kept, rejected_starts_s
+3 EDF+C 256.0 192.0 9 6 54 54 []
+segments [(0.0, 183.0)]
+trial, format, Hz, first_run_s, markers_total, markers_in_interval, candidates, kept, rejected_starts_s
+4 EDF+C 256.0 183.0 10 8 54 53 [60]
+segments [(0.0, 189.0)]
+trial, format, Hz, first_run_s, markers_total, markers_in_interval, candidates, kept, rejected_starts_s
+5 EDF+C 256.0 189.0 13 10 54 54 []
+segments [(0.0, 186.0)]
+trial, format, Hz, first_run_s, markers_total, markers_in_interval, candidates, kept, rejected_starts_s
+6 EDF+C 256.0 186.0 11 9 54 54 []
+[0.9732510288065843, 0.9860237596086654, 0.8954046639231824] 0.951559817446144
