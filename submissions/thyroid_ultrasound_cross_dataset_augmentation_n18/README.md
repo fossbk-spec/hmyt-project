@@ -210,9 +210,9 @@ Không sử dụng ThyroidXL internal test hoặc TN5000 để chọn profile ti
 
 ## 8. Đóng góp tác giả (CRediT) & Khai báo sử dụng AI
 
-| Thành viên (MSSV) | Vai trò CRediT |
+| Thành viên (MSSV) | Phân điểm |
 |---|---|
-| `202414875` | Conceptualization, Data curation, Methodology, Software (pipeline tiền xử lý & huấn luyện Hướng 1, kiểm toán dữ liệu), Validation, Writing – original draft & review |
-| `202414879` | Conceptualization, Formal analysis, Investigation, Software (pipeline Hướng 2 `P_square`/`HP20`, calibration, Grad-CAM, audit suy hao resize), Visualization, Validation, Writing – review & editing |
+| `202414875` | 50% |
+| `202414879` | 50% |
 
 - **AI and AI-Assisted Technologies Disclosure:** Chi tiết công cụ AI đã sử dụng, mục đích và quy trình kiểm chứng độc lập được ghi nhận đầy đủ tại [docs/ai_disclosure_log.md](docs/ai_disclosure_log.md) và `report/bai_kiem_tra/kiem_tra_lan_3.md` (Mục F). Nhóm chịu trách nhiệm 100% về toàn bộ nội dung khoa học, mã nguồn và số liệu báo cáo.
