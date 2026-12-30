@@ -1,0 +1,20 @@
+# Public coursework contains only code and aggregate evidence.
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.joblib
+*.npz
+*.dcm
+*.nii
+*.nii.gz
+**/Images_Cropped/
+**/raw_data/
+**/private/
+**/checkpoints/
+**/oof_predictions.csv
+**/test_predictions.csv
+**/refuge_manifest.csv
+**/events.out.tfevents.*
+__pycache__/
+.venv/

@@ -1,0 +1,3 @@
+# Optional post-hoc reporting tools only; does not alter original training dependencies.
+tensorboard==2.22.0
+tensorboardX==2.6.5

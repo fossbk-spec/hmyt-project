@@ -1,0 +1,165 @@
+{
+  "n": 800,
+  "positives": 80,
+  "threshold": 0.0427973084151744,
+  "hybrid": {
+    "auc": 0.94890625,
+    "average_precision": 0.8677654832060747,
+    "sensitivity": 0.8875,
+    "specificity": 0.9694444444444444,
+    "precision": 0.7634408602150538,
+    "f1": 0.8208092485549133,
+    "accuracy": 0.96125,
+    "counts": {
+      "TP": 71,
+      "FN": 9,
+      "FP": 22,
+      "TN": 698
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "auc": 0.8793402777777778,
+        "sensitivity": 0.8125,
+        "specificity": 0.9722222222222222,
+        "precision": 0.7647058823529411,
+        "f1": 0.7878787878787878,
+        "accuracy": 0.95625,
+        "counts": {
+          "TP": 13,
+          "FN": 3,
+          "FP": 4,
+          "TN": 140
+        }
+      },
+      {
+        "fold": 2,
+        "auc": 0.9830729166666667,
+        "sensitivity": 0.9375,
+        "specificity": 0.9930555555555556,
+        "precision": 0.9375,
+        "f1": 0.9375,
+        "accuracy": 0.9875,
+        "counts": {
+          "TP": 15,
+          "FN": 1,
+          "FP": 1,
+          "TN": 143
+        }
+      },
+      {
+        "fold": 3,
+        "auc": 0.9947916666666666,
+        "sensitivity": 1.0,
+        "specificity": 0.9722222222222222,
+        "precision": 0.8,
+        "f1": 0.8888888888888888,
+        "accuracy": 0.975,
+        "counts": {
+          "TP": 16,
+          "FN": 0,
+          "FP": 4,
+          "TN": 140
+        }
+      },
+      {
+        "fold": 4,
+        "auc": 0.8975694444444445,
+        "sensitivity": 0.75,
+        "specificity": 0.9444444444444444,
+        "precision": 0.6,
+        "f1": 0.6666666666666666,
+        "accuracy": 0.925,
+        "counts": {
+          "TP": 12,
+          "FN": 4,
+          "FP": 8,
+          "TN": 136
+        }
+      },
+      {
+        "fold": 5,
+        "auc": 0.9296875,
+        "sensitivity": 0.9375,
+        "specificity": 0.9652777777777778,
+        "precision": 0.75,
+        "f1": 0.8333333333333334,
+        "accuracy": 0.9625,
+        "counts": {
+          "TP": 15,
+          "FN": 1,
+          "FP": 5,
+          "TN": 139
+        }
+      }
+    ],
+    "mean_sample_sd": {
+      "auc": {
+        "mean": 0.9368923611111111,
+        "sample_sd": 0.050978959851212854
+      },
+      "sensitivity": {
+        "mean": 0.8875,
+        "sample_sd": 0.10269797953221865
+      },
+      "specificity": {
+        "mean": 0.9694444444444444,
+        "sample_sd": 0.017430417219459923
+      },
+      "precision": {
+        "mean": 0.7704411764705882,
+        "sample_sd": 0.12070967701293661
+      },
+      "f1": {
+        "mean": 0.8228535353535353,
+        "sample_sd": 0.10396138327439317
+      },
+      "accuracy": {
+        "mean": 0.96125,
+        "sample_sd": 0.023551804601770955
+      }
+    },
+    "fixed_cutoff_ci": {
+      "sensitivity": [
+        0.825,
+        0.95
+      ],
+      "specificity": [
+        0.9555555555555556,
+        0.9819444444444444
+      ],
+      "precision": [
+        0.6922897196261683,
+        0.8414634146341463
+      ],
+      "f1": [
+        0.7643890817106889,
+        0.8757396449704142
+      ],
+      "accuracy": [
+        0.9475,
+        0.97375
+      ]
+    }
+  },
+  "class_prior": {
+    "auc": 0.5,
+    "average_precision": 0.1,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "precision": null,
+    "f1": 0.0,
+    "accuracy": 0.9,
+    "counts": {
+      "TP": 0,
+      "FN": 80,
+      "FP": 0,
+      "TN": 720
+    }
+  },
+  "camera_auc": {
+    "Zeiss": 0.9253472222222223,
+    "Canon": 0.9663888888888889
+  },
+  "limitations": "Bootstrap conditional on fixed OOF scores and cutoff. Patient grouping unverified; no independent test metrics."
+}

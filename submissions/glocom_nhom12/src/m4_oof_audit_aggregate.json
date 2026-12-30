@@ -1,0 +1,164 @@
+{
+  "protocol": "Archived original M4 OOF, not F0; 800 development images, no test opened",
+  "original_csv_sha256": "e07512b8cfce8dbe45133cbcc4dbf8ad67e1c7c0ec4e08672245c66292ee3a08",
+  "n": 800,
+  "positives": 80,
+  "image_names_unique": 800,
+  "folds": [
+    {
+      "fold": 1,
+      "train": 640,
+      "validation": 160,
+      "train_positive": 64,
+      "validation_positive": 16,
+      "image_id_intersection": 0
+    },
+    {
+      "fold": 2,
+      "train": 640,
+      "validation": 160,
+      "train_positive": 64,
+      "validation_positive": 16,
+      "image_id_intersection": 0
+    },
+    {
+      "fold": 3,
+      "train": 640,
+      "validation": 160,
+      "train_positive": 64,
+      "validation_positive": 16,
+      "image_id_intersection": 0
+    },
+    {
+      "fold": 4,
+      "train": 640,
+      "validation": 160,
+      "train_positive": 64,
+      "validation_positive": 16,
+      "image_id_intersection": 0
+    },
+    {
+      "fold": 5,
+      "train": 640,
+      "validation": 160,
+      "train_positive": 64,
+      "validation_positive": 16,
+      "image_id_intersection": 0
+    }
+  ],
+  "holdout_coverage_all_once": true,
+  "patient_eye_independence": "not established; no patient or eye grouping in archive",
+  "preprocessing_crops_provenance": "upstream crop generation unavailable",
+  "original_threshold": 0.0427973084151744,
+  "score_metrics": {
+    "roc_auc": 0.94890625,
+    "average_precision": 0.8677654832060747,
+    "brier": 0.02925760505238238,
+    "log_loss": 0.11854684779027949,
+    "ece_10_equal_width": 0.015729004798922645
+  },
+  "fixed_oof_score_bootstrap_95ci": {
+    "roc_auc": [
+      0.9081861979166668,
+      0.9799344618055557
+    ],
+    "average_precision": [
+      0.7996435343048517,
+      0.9305820745260244
+    ],
+    "brier": [
+      0.020267211498903863,
+      0.03834702318683918
+    ]
+  },
+  "bootstrap_replicates": 2000,
+  "confusion_counts": {
+    "TP": 71,
+    "FN": 9,
+    "FP": 22,
+    "TN": 698
+  },
+  "reliability_bins": [
+    {
+      "bin": 0,
+      "left": 0.0,
+      "right": 0.1,
+      "n": 722,
+      "mean_score": 0.023658461768149126,
+      "observed_positive_fraction": 0.018005540166204988
+    },
+    {
+      "bin": 1,
+      "left": 0.1,
+      "right": 0.2,
+      "n": 3,
+      "mean_score": 0.18025199075539908,
+      "observed_positive_fraction": 0.6666666666666666
+    },
+    {
+      "bin": 2,
+      "left": 0.2,
+      "right": 0.3,
+      "n": 3,
+      "mean_score": 0.2286762694517771,
+      "observed_positive_fraction": 1.0
+    },
+    {
+      "bin": 3,
+      "left": 0.3,
+      "right": 0.4,
+      "n": 4,
+      "mean_score": 0.36307720839977264,
+      "observed_positive_fraction": 0.5
+    },
+    {
+      "bin": 4,
+      "left": 0.4,
+      "right": 0.5,
+      "n": 2,
+      "mean_score": 0.4559671878814697,
+      "observed_positive_fraction": 1.0
+    },
+    {
+      "bin": 5,
+      "left": 0.5,
+      "right": 0.6,
+      "n": 4,
+      "mean_score": 0.5342199951410294,
+      "observed_positive_fraction": 0.5
+    },
+    {
+      "bin": 6,
+      "left": 0.6,
+      "right": 0.7,
+      "n": 1,
+      "mean_score": 0.6185468435287476,
+      "observed_positive_fraction": 1.0
+    },
+    {
+      "bin": 7,
+      "left": 0.7,
+      "right": 0.8,
+      "n": 6,
+      "mean_score": 0.746957004070282,
+      "observed_positive_fraction": 0.6666666666666666
+    },
+    {
+      "bin": 8,
+      "left": 0.8,
+      "right": 0.9,
+      "n": 3,
+      "mean_score": 0.8553821047147115,
+      "observed_positive_fraction": 0.6666666666666666
+    },
+    {
+      "bin": 9,
+      "left": 0.9,
+      "right": 1.0,
+      "n": 52,
+      "mean_score": 0.9716654030176309,
+      "observed_positive_fraction": 0.9423076923076923
+    }
+  ],
+  "caveats": "Conditional image-level bootstrap of archived OOF scores; not model retraining or independent test, no calibration fitting. Image-ID audit detects exact identifier overlaps only, not patient or pixel duplicates."
+}

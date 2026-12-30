@@ -1,0 +1,38 @@
+{
+  "artifact_scope": "Original November 26 2026 backup; SHA-256 obtained from the retained local files on 29 December. No original image archive checksum or patient/eye grouping recovered.",
+  "source": "REFUGE organizer-controlled data; historic prepared Kaggle mirror arnavjain1/glaucoma-datasets/REFUGE; version 4 observed at later source check, historic archive hash unverified",
+  "oof": {
+    "file": "glaucoma_v2/oof_predictions.csv",
+    "sha256": "e07512b8cfce8dbe45133cbcc4dbf8ad67e1c7c0ec4e08672245c66292ee3a08",
+    "rows": 800,
+    "positive": 80
+  },
+  "checkpoints": [
+    {
+      "file": "glaucoma_v2/fold0_ema_fp16.pth",
+      "sha256": "07c0479e2215ba3cfd06150749eafd4165d524f04f591f9d5244b8ae66045dfb",
+      "size_bytes": 123245595
+    },
+    {
+      "file": "glaucoma_v2/fold1_ema_fp16.pth",
+      "sha256": "f2611294a4f45c678795da4323d939d9e33909693bc9892e3e7637470a6f2e2e",
+      "size_bytes": 123245595
+    },
+    {
+      "file": "glaucoma_v2/fold2_ema_fp16.pth",
+      "sha256": "d774e3a3bbe8e608e65ce448e4df9ec18c73592dbc5ecda0192b418b0c1bb56e",
+      "size_bytes": 123245595
+    },
+    {
+      "file": "glaucoma_v2/fold3_ema_fp16.pth",
+      "sha256": "ade9e2e6e55cf7fb2c48a1e8796069df91e75e76e42d7870d1b34f49f7e34599",
+      "size_bytes": 123245595
+    },
+    {
+      "file": "glaucoma_v2/fold4_ema_fp16.pth",
+      "sha256": "c4308ae39bbeb03f06a52d26133d9dfbe8215bf0f3b450ef8910da4d5d84ba1f",
+      "size_bytes": 123245595
+    }
+  ],
+  "distribution": "SHA-256 only; no checkpoints, row-level predictions, images or credentials publicly distributed. Hashes identify retained artifacts, not proof of new inference or training."
+}
