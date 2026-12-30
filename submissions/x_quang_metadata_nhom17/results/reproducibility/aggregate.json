@@ -1,0 +1,27 @@
+{
+  "scope": "Arithmetic and source-file identity; not new training, inference, independent evaluation or calibration CI",
+  "kt1_identity": true,
+  "kt2_identity": true,
+  "original": {
+    "images": 2212,
+    "f1": 0.37725118483412323,
+    "f2": 0.5209424083769634,
+    "fnr": 0.3017543859649123,
+    "fpr": 0.2963155163466528
+  },
+  "candidate_threshold_result": {
+    "images": 2212,
+    "f1": 0.3673469387755102,
+    "f2": 0.512157268494568,
+    "fnr": 0.30526315789473685,
+    "fpr": 0.30877010897768553
+  },
+  "split_totals": {
+    "images": 71589,
+    "patients": 24689,
+    "positive_images": 9861
+  },
+  "status": "PASSED",
+  "run_id": "c3132908c5d6481f947461ac5062c29a",
+  "started_at_utc": "2026-12-30T00:08:01.953734+00:00"
+}

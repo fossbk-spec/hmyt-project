@@ -1,0 +1,29 @@
+{
+  "status": "PASSED",
+  "scope": "saved-count arithmetic and synthetic fixtures only",
+  "trained_model_inference": false,
+  "retraining": false,
+  "auc_recomputed": false,
+  "independent_validation": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "tests_per_mode": 13,
+  "checks": [
+    {
+      "name": "aggregate",
+      "exit_code": 0
+    },
+    {
+      "name": "normal",
+      "exit_code": 0
+    },
+    {
+      "name": "optimized",
+      "exit_code": 0
+    }
+  ],
+  "retained_fnr": 0.3017543859649123,
+  "retained_fpr": 0.2963155163466528,
+  "candidate_fnr": 0.30526315789473685,
+  "candidate_fpr": 0.30877010897768553
+}

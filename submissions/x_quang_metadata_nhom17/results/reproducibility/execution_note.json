@@ -1,0 +1,23 @@
+{
+  "checked_source_sha": "7cf0a661ea054d7e7bfc23719a35bcd40b45bc0c",
+  "checked_source_tree_sha": "151e3d21785d476a0177e2b8496853eb0468954f",
+  "local_clean_export_commit": "2102f1c",
+  "tree_equality_verified": true,
+  "source_method": "git archive of clean committed tree; remote source tree SHA exactly matches local source tree",
+  "reviewed_final_sha": "afac41b153e6cec44be5eab389ee611d7ee0c889",
+  "kt3_confirmed_sha": "afac41b153e6cec44be5eab389ee611d7ee0c889",
+  "python": "3.12.14",
+  "execution": "CPU, Windows; no third-party packages, no patient data",
+  "outcome": "PASSED",
+  "tests_per_mode": 13,
+  "modes": [
+    "normal",
+    "optimized"
+  ],
+  "initial_sandbox_attempt": "FAILED: temporary-directory write permission; not counted as successful verification",
+  "fix": "Subprocess temporary directory explicitly set under writable output directory",
+  "fresh_model_training": false,
+  "model_inference_in_this_smoke": false,
+  "auc_recomputed": false,
+  "independent_validation": false
+}
