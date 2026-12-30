@@ -1,0 +1,50 @@
+# =============================================================================
+# Fall-risk prediction from polypharmacy and drug classes
+# Group 15 - ET4248 Machine Learning for Medical Applications
+# Hanoi University of Science and Technology
+#
+# Python 3.13.18   (environment recorded 2026-12-27)
+#
+# Install:
+#     python -m venv .venv
+#     source .venv/bin/activate          # Windows: .venv\Scripts\activate
+#     pip install -r requirements.txt
+#
+# Check the environment matches:
+#     pip list
+#
+# Versions are pinned with == on purpose: a rerun on these exact versions
+# reproduces the published numbers (ROC-AUC 0.7460, Brier 0.0666) and the
+# output checksums. Source-data SHA-256 checksums are in Appendix A1;
+# reproduction commands are in Appendix A3.
+# =============================================================================
+
+# --- Core: imported by every script ------------------------------------------
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+
+# Logistic regression with robust standard errors.
+# Used by: nhanes_pipeline.py, acb_score.py, calibration_check.py,
+#          model_benchmark.py
+statsmodels==0.15.0
+
+# Model persistence (fall_risk_model.joblib).
+# Used by: train_fall_model.py, predict_fall_risk.py, hard_stops.py
+joblib==1.6.0
+
+# --- Figures ------------------------------------------------------------------
+# Used by: nhanes_eda.py (6 figures), calibration_check.py (calibration curve)
+matplotlib==3.11.2
+
+# --- Model comparison only ----------------------------------------------------
+# Used by model_benchmark.py alone. Remove these two lines if the 7-model
+# benchmark is not needed; no other script imports them.
+xgboost==3.4.1
+interpret==0.7.8          # Explainable Boosting Machine (EBM)
+
+# --- Transitive, pinned deliberately -----------------------------------------
+# No script imports scipy directly, but scikit-learn and statsmodels both
+# depend on it and the solver behaviour behind their fits is version-sensitive.
+# Pinned so the environment is fully determined.
+scipy==1.18.1
