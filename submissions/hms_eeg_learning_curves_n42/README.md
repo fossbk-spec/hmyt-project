@@ -44,7 +44,7 @@ committed results (Kaggle runs of 17–19 November).
 ## Folder
 
 - `report/`: final paper (`N42_final_paper.pdf`, `.docx`), Lab 1 report, literature matrix (`.md`, `.xlsx`),
-  `references.bib`, Milestone 2 report, progress test 2 (`kiem_tra_lan_2.md`); `figures/fig_pipeline.py` draws the
+  `references.bib`, Milestone 2 report, progress tests 1–3 (`bai_kiem_tra/`: Test 1 PDF, Test 2 unchanged, Test 3); `figures/fig_pipeline.py` draws the
   paper's pipeline diagram (Fig. 1); Fig. 2 is `figures/lab1_figure_1.png` (Lab 1); Figs. 3–9 come from
   `results/final_cv/analysis/report_figures.py`
 - `src/`: data preparation and split, scoring, metrics, explainability, run scripts, models, curve notebook, tests,
