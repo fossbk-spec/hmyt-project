@@ -1,0 +1,15 @@
+# Direct dependencies, exact versions.
+# Tested on Python 3.13.18 (Linux): the classical pipeline (logreg / SVM / RF), run_official_disjoint.py,
+# --summary and make_figures.py ran end to end on a synthetic dataset (make_synthetic_data.py).
+# requirements-lock.txt is the full `pip freeze` of that environment (including transitive packages).
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+librosa==1.0.1
+soundfile==0.14.0
+matplotlib==3.11.2
+# CNN / CRNN only. NOT installed or run by the packager (the CPU wheel host was blocked there), so this
+# pin is the newest release on PyPI, not a tested version. The reported CNN/CRNN numbers came from Colab's
+# preinstalled torch: run print_versions.py in that Colab runtime and replace this line with its output.
+torch==2.15.0

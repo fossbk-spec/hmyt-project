@@ -1,0 +1,134 @@
+{
+  "dmp": {
+    "title": "DMP rút gọn: team06, respiratory_sound (ICBHI 2017, tổng quát hóa theo thiết bị)",
+    "description": "Bản máy đọc của mục D2 trong kiem_tra_lan_3.md. Data Steward và địa chỉ liên hệ đang để giữ chỗ.",
+    "language": "vie",
+    "created": "2026-12-26T00:00:00Z",
+    "modified": "2026-12-27T13:00:00Z",
+    "dmp_id": {
+      "identifier": "https://github.com/MountTung/hmyt-project",
+      "type": "url"
+    },
+    "contact": {
+      "name": "team06 Data Steward",
+      "mbox": "data-steward@example.org",
+      "contact_id": {
+        "identifier": "https://github.com/MountTung/hmyt-project",
+        "type": "other"
+      }
+    },
+    "ethical_issues_exist": "yes",
+    "ethical_issues_description": "Dùng lại dữ liệu âm phổi người bệnh. Giấy phép bản Kaggle là unknown. Bản ghi có thể lẫn giọng nói; nhóm chưa nghe rà soát. Không phân phối lại audio và đặc trưng.",
+    "dataset": [
+      {
+        "title": "ICBHI 2017 Respiratory Sound Database (dùng lại, dữ liệu thô)",
+        "dataset_id": {
+          "identifier": "https://www.kaggle.com/datasets/vbookshelf/respiratory-sound-database",
+          "type": "url"
+        },
+        "description": "920 bản ghi wav, 126 bệnh nhân, 6898 chu kỳ; chú thích, chẩn đoán và split dạng txt. Kaggle v2, tải 11/10/2026. SHA-256 archive 631ff3c4a6afb3fbe2e00f7f94bfe7ec549f519a32006c83509424b99d150005.",
+        "personal_data": "yes",
+        "sensitive_data": "yes",
+        "preservation_statement": "Không đưa lên repo; lấy lại từ nguồn và kiểm SHA-256. Bản sao của nhóm xóa trong 30 ngày sau khi có điểm (đề xuất).",
+        "security_and_privacy": [
+          {
+            "title": "Không phân phối lại",
+            "description": "Không commit audio; chỉ công bố số tổng hợp; không dùng tuổi, giới làm đầu vào."
+          }
+        ],
+        "distribution": [
+          {
+            "title": "Tải từ Kaggle",
+            "data_access": "shared",
+            "format": [
+              "audio/wav",
+              "text/plain"
+            ],
+            "access_url": "https://www.kaggle.com/datasets/vbookshelf/respiratory-sound-database"
+          }
+        ]
+      },
+      {
+        "title": "Đặc trưng dẫn xuất (cache npz)",
+        "dataset_id": {
+          "identifier": "team06-feat-cache",
+          "type": "other"
+        },
+        "description": "log-Mel 6898x64x157 float16 và vector 6898x90 float32, khoảng 141 MB tính từ kích thước mảng. Tái sinh được từ mã.",
+        "personal_data": "yes",
+        "sensitive_data": "yes",
+        "preservation_statement": "Không chia sẻ; xóa sau học phần (đề xuất).",
+        "distribution": [
+          {
+            "title": "Cache cục bộ/Colab",
+            "data_access": "closed",
+            "format": [
+              "application/octet-stream"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Kết quả tổng hợp (results.csv)",
+        "dataset_id": {
+          "identifier": "https://github.com/MountTung/hmyt-project/tree/gd6-evaluation-xai/submissions/respiratory_sound_team06/results",
+          "type": "url"
+        },
+        "description": "Năm file csv theo mô hình và fold (SHA-256 lượt chạy lại 27/12: 90dd75be1c93f40f4b9dbcfb98a6c80a3deb0fbb884c017cd8963ddb0527521c). SHA-256 v2: 742600dea7de8b117572ce52c3659a038a5b9dfe7aa726985751534ac1143396; lượt đầu: fce1c20117b94ba630e05a64b885764661fcbcbc0834fe1214e8cec8c6606ebe. Mã sinh kết quả nằm trong src/ cùng repo. Không lưu trọng số mô hình.",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "preservation_statement": "Công khai trên GitHub; gắn release khi nộp Final. Chưa có DOI.",
+        "data_quality_assurance": [
+          "Đề xuất: mỗi PR kiểm SHA-256 của results.csv khớp README và validate_submission.py PASSED."
+        ],
+        "distribution": [
+          {
+            "title": "runs_team06_v2/results.csv",
+            "data_access": "open",
+            "format": [
+              "text/csv"
+            ],
+            "access_url": "https://github.com/MountTung/hmyt-project",
+            "byte_size": 12265
+          },
+          {
+            "title": "runs_team06/results.csv",
+            "data_access": "open",
+            "format": [
+              "text/csv"
+            ],
+            "access_url": "https://github.com/MountTung/hmyt-project",
+            "byte_size": 15945
+          },
+          {
+            "title": "runs_repro/results.csv",
+            "data_access": "open",
+            "format": [
+              "text/csv"
+            ],
+            "access_url": "https://github.com/MountTung/hmyt-project",
+            "byte_size": 14115
+          },
+          {
+            "title": "runs_repro_ablation/results.csv",
+            "data_access": "open",
+            "format": [
+              "text/csv"
+            ],
+            "access_url": "https://github.com/MountTung/hmyt-project",
+            "byte_size": 12572
+          },
+          {
+            "title": "runs_repro_dur35/results.csv",
+            "data_access": "open",
+            "format": [
+              "text/csv"
+            ],
+            "access_url": "https://github.com/MountTung/hmyt-project",
+            "byte_size": 4335
+          }
+        ]
+      }
+    ]
+  }
+}
