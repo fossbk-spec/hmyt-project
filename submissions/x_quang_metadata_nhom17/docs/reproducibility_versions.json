@@ -1,0 +1,16 @@
+{
+  "group_code": "nhom17",
+  "repository": "https://github.com/pthaianh2006-rgb/hmyt-project",
+  "submission_directory": "submissions/x_quang_metadata_nhom17",
+  "final_snapshot_reviewed_by_instructor": "afac41b153e6cec44be5eab389ee611d7ee0c889",
+  "kt3_confirmed_snapshot": "afac41b153e6cec44be5eab389ee611d7ee0c889",
+  "same_commit_different_scopes": true,
+  "final_scope": "Whole group submission, PR fossbk-spec/hmyt-project#52",
+  "kt3_scope": "report/bai_kiem_tra/ and issue #50 confirmation",
+  "report_version": "report/Current-20261211.md in the reviewed final snapshot",
+  "followup_scope": "Reproducibility documentation and public smoke checks; not a replacement training run",
+  "public_smoke_python": "3.12.14",
+  "public_smoke_hardware": "CPU; no GPU and no patient data",
+  "training_environment_source": "results/completed_20261211/retrain90/public/frozen_training_plan.json",
+  "fresh_independent_end_to_end_rerun": false
+}

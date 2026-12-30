@@ -52,6 +52,16 @@ Source: [split summary](results/completed_20261211/retrain90/public/split_summar
 
 ## Reproduce the checks
 
+Instructor follow-up: [snapshot identity, observed environment, expected output and evidence limits](docs/REPRODUCIBILITY.md); [separate Final/KT3 version map](docs/reproducibility_versions.json). Both confirmed historical snapshots currently equal `afac41b153e6cec44be5eab389ee611d7ee0c889` but have different scopes.
+
+Quick public check, Python **3.12.14**, CPU, standard library only:
+
+```sh
+python submissions/x_quang_metadata_nhom17/src/reproducibility_smoke.py --output-dir verification-n17
+```
+
+Expected: `PASSED`, 13 synthetic tests in each of normal/optimized modes; retained FNR/FPR 30.1754%/29.6316%, candidate 30.5263%/30.8770%. ROC-AUC/AP are **not recomputed** from a confusion matrix. [Execution logs and receipts](results/reproducibility/) identify the exact checked snapshot and runtime.
+
 From the repository root, Python's standard library is sufficient for the aggregate and file-identity checker and the synthetic KT3 regression tests:
 
 ```sh
