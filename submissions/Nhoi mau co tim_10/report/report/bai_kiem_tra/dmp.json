@@ -1,0 +1,234 @@
+{
+  "dmp": {
+    "title": "Data Management Plan — Long-Tailed Multi-Label MI Localization on PTB-XL",
+    "description": "Concise machine-actionable DMP (maDMP) aligned with Section D2 of kiem_tra_lan_3.md for ET4248 Biomedical Machine Learning (HUST).",
+    "created": "2026-12-22T07:38:00+07:00",
+    "modified": "2026-12-22T07:42:00+07:00",
+    "language": "eng",
+    "ethical_issues_exist": "no",
+    "ethical_issues_description": "Uses publicly available, de-identified PhysioNet datasets (PTB-XL v1.0.3 and PTB-XL+ v1.0.1) under CC-BY-4.0. Only cohort-level aggregate metrics are published; student full names are redacted to MSSV IDs in bai_kiem_tra/.",
+    "ethical_issues_report": "report/bai_kiem_tra/kiem_tra_lan_3.md#d2-dmp-rut-gon",
+    "dmp_id": {
+      "identifier": "local:hmyt-project/ptbxl-mi-localization/dmp/v1.0",
+      "type": "other"
+    },
+    "contact": {
+      "contact_id": {
+        "identifier": "hust:202414827",
+        "type": "other"
+      },
+      "name": "Data Steward (MSSV: 202414827)",
+      "mbox": "202414827@sis.hust.edu.vn"
+    },
+    "contributor": [
+      {
+        "contributor_id": {
+          "identifier": "hust:202414827",
+          "type": "other"
+        },
+        "name": "Member 1 (MSSV: 202414827)",
+        "mbox": "202414827@sis.hust.edu.vn",
+        "role": [
+          "Data Steward",
+          "Data Curator",
+          "Feature Engineering & GBDT Lead"
+        ]
+      },
+      {
+        "contributor_id": {
+          "identifier": "hust:202414843",
+          "type": "other"
+        },
+        "name": "Member 2 (MSSV: 202414843)",
+        "mbox": "202414843@sis.hust.edu.vn",
+        "role": [
+          "Deep Learning (Tab-AMTL) Lead",
+          "Calibration & Reporting Lead"
+        ]
+      }
+    ],
+    "project": [
+      {
+        "title": "Anatomy-Aware Multi-Task Learning, Cross-Label Stacking, and Post-Hoc Calibration for Long-Tailed MI Localization on PTB-XL",
+        "description": "Multi-label MI localization across 9 SCP-ECG labels strictly within an MI-labeled cohort (5,288 ECGs / 4,514 unique patients) using patient-disjoint splits.",
+        "start": "2026-09-01",
+        "end": "2026-12-31"
+      }
+    ],
+    "dataset": [
+      {
+        "title": "PTB-XL v1.0.3 metadata & SCP-ECG statements (raw, local only)",
+        "description": "Official 12-lead ECG metadata table (21,799 ECGs) and SCP-ECG statement mapping; NOT committed to Git.",
+        "type": "dataset",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "data_quality_assurance": [
+          "SHA-256 verified before pipeline execution",
+          "Zero patient overlap verified via assert across Train/Val/Test and 5-fold StratifiedGroupKFold",
+          "Known upstream issue documented in D5: 117 records contain HIPAA sentinel age=300.0 (>=90 years)"
+        ],
+        "dataset_id": {
+          "identifier": "sha256:7600de9c1b27d181d850b3c6038a35d7c3ddb6bb33b702e3a20252a6859d216b",
+          "type": "other"
+        },
+        "distribution": [
+          {
+            "title": "ptbxl_database.csv",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 6594879,
+            "data_access": "open",
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2026-09-01"
+              }
+            ],
+            "access_url": "https://physionet.org/content/ptb-xl/1.0.3/"
+          },
+          {
+            "title": "scp_statements.csv",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 9720,
+            "data_access": "open",
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2026-09-01"
+              }
+            ],
+            "access_url": "https://physionet.org/content/ptb-xl/1.0.3/"
+          }
+        ],
+        "metadata": [
+          {
+            "description": "SCP-ECG label ontology mapped via scp_statements.csv",
+            "language": "eng",
+            "metadata_standard_id": {
+              "identifier": "https://physionet.org/content/ptb-xl/1.0.3/",
+              "type": "url"
+            }
+          }
+        ],
+        "security_and_privacy": [
+          {
+            "title": "De-identification & Access Control",
+            "description": "Publicly de-identified dataset (pseudonymous patient_id; ages >=90 encoded as 300.0). Raw files excluded from public GitHub fork."
+          }
+        ]
+      },
+      {
+        "title": "PTB-XL+ v1.0.1 GE Marquette 12SL features (raw, local only)",
+        "description": "782 numeric 12SL ECG morphological features plus feature_description.csv with partial LOINC mappings; NOT committed to Git.",
+        "type": "dataset",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "data_quality_assurance": [
+          "SHA-256 verified before execution",
+          "Missingness audited across all 782 features (min=0.00%, median=0.00%, max=13.56%, 8 columns with NaN, 0 all-NaN columns)"
+        ],
+        "dataset_id": {
+          "identifier": "sha256:cd805ec672c305d0d5079bb87c83d629b91cf3534ce18d3717a960998d5e8b29",
+          "type": "other"
+        },
+        "distribution": [
+          {
+            "title": "12sl_features.csv",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 93203750,
+            "data_access": "open",
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2026-09-01"
+              }
+            ],
+            "access_url": "https://physionet.org/content/ptb-xl-plus/1.0.1/"
+          },
+          {
+            "title": "feature_description.csv",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 18772,
+            "data_access": "open",
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2026-09-01"
+              }
+            ],
+            "access_url": "https://physionet.org/content/ptb-xl-plus/1.0.1/"
+          }
+        ],
+        "metadata": [
+          {
+            "description": "Partial LOINC concept IDs provided in feature_description.csv (e.g., PR_Interval=3007794, QT_Interval=3025809, HR_Ventr_Global=21490872); lead-level features lack LOINC codes.",
+            "language": "eng",
+            "metadata_standard_id": {
+              "identifier": "https://loinc.org/",
+              "type": "url"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Derived MI Localization Cohort & Evaluation Tables",
+        "description": "Matched MI cohort (5,288 ECGs / 4,514 patients, cohort_unimputed.csv) and aggregate ML evaluation CSVs (ml_v2_*.csv). Only aggregate tables and code are shared in GitHub submission.",
+        "type": "dataset",
+        "personal_data": "no",
+        "sensitive_data": "no",
+        "data_quality_assurance": [
+          "Exact cohort flow verified: 21,799 -> 5,469 -> 5,288 -> 4,235/521/532",
+          "Zero NaNs verified in all macro_* metric columns across all Phase 1-6 CSVs",
+          "All 46 OOF/Val/Test prediction CSVs verified for exact row counts (4235/521/532)"
+        ],
+        "dataset_id": {
+          "identifier": "sha256:56e863f2451c301c69c38e6ffe182cfcb354c31e4d19c9be3a240fe18b457138",
+          "type": "other"
+        },
+        "distribution": [
+          {
+            "title": "cohort_unimputed.csv (local derived cohort)",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 21288867,
+            "data_access": "shared",
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2026-12-22"
+              }
+            ]
+          },
+          {
+            "title": "ml_v2_phase6_test_summary_boot2000.csv (public aggregate results)",
+            "format": [
+              "text/csv"
+            ],
+            "byte_size": 7006,
+            "data_access": "open",
+            "license": [
+              {
+                "license_ref": "https://creativecommons.org/licenses/by/4.0/",
+                "start_date": "2026-12-22"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "technical_resource": [
+      {
+        "name": "Local Compute Environment",
+        "description": "Python 3.11.6, Intel 4C/8T CPU (OMP_NUM_THREADS=4), 15.85 GB RAM, NVIDIA GTX 1650 4 GB (CPU PyTorch 2.14.1+cpu used for tabular DL), 8.57 GB free disk on C:. Fixed random seed = 42."
+      }
+    ]
+  }
+}

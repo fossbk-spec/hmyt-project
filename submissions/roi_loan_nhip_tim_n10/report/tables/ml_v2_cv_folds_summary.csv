@@ -1,0 +1,6 @@
+fold,n_train,n_val,n_train_patients,n_val_patients,val_pos_AMI,val_pos_ASMI,val_pos_ALMI,val_pos_IMI,val_pos_ILMI,val_pos_LMI,val_pos_IPMI,val_pos_IPLMI,val_pos_PMI
+0,3388,847,2868,716,58,372,46,413,76,31,5,9,3
+1,3388,847,2868,716,58,374,46,419,77,32,5,8,3
+2,3388,847,2867,717,56,372,48,430,77,32,5,8,2
+3,3387,848,2867,717,56,383,46,436,76,33,6,8,3
+4,3389,846,2866,718,54,386,46,445,77,33,5,8,2
