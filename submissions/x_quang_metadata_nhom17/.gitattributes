@@ -1,0 +1,8 @@
+# Preserve source/export checksums across Windows and Linux checkouts.
+* text=auto eol=lf
+*.docx -text
+*.pptx -text
+*.png -text
+results/test_metrics.csv -text
+results/dl_training_history.csv -text
+results/selected_thresholds.json -text

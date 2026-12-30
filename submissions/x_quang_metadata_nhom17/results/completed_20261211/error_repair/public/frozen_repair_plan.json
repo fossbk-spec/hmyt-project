@@ -1,0 +1,31 @@
+{
+  "source_run_id": "20261211T052934Z_7661e300",
+  "source_decision_sha256": "771a42617ffc04ddbe711e2c1809130d673571162f9d03ae56c5ee1bdc191511",
+  "source_sha256": {
+    "fusion_protocol.py": "be924cf48b55265857da55fc7eb03a3073cd19f3a17fc6f33b3283764e65ce29",
+    "objective90.py": "4a32dc53678584621f8f4f44aef0a139d367ace0596fea7e5be67b324cadc8c8",
+    "repair_audit.py": "3cca383f445f8c5fee76b1bcc7c48e57d8872ba089eee741211f012fb5b3b4fd",
+    "repair_fusion.py": "7e6f678abc399c74a19b81f1ba98786be3fa9e909725d979030b784f1e5a44c5",
+    "repair_training.py": "4c9c120eeed2a35b19a5508bdb02925b60525e6823a4e8616fa41dc658a4f057",
+    "training90.py": "24d26b59ec8058f95df4b6111385cb5810bbf000a7d106b17a4f99d2996b6650",
+    "workflow90.py": "99a246675679cd163e0f9bfa332d22eea2af5a7e5a65807fc025583a4d258173"
+  },
+  "config": {
+    "epochs": 6,
+    "patience": 2,
+    "warmup_epochs": 1,
+    "batch_size": 16,
+    "workers": 0,
+    "seed": 20261211,
+    "backbone_lr": 1e-05,
+    "head_lr": 0.0001,
+    "ranking_weight": 0.1,
+    "pretraining": "densenet121-res224-nih"
+  },
+  "objective": "recall>=.90 AND specificity>=.90",
+  "fusion_gate": "OOF max-min gain>=.01 and conditional patient bootstrap lower bound>0",
+  "metadata": "age/sex ablated; never forced into final candidate",
+  "original_files_preserved": true,
+  "historical_used": false,
+  "echo_date_limitation": "Source echo pairing within12 months uses maxima; per-exam echo lag is unavailable, never infer it from cxr_time_offset"
+}

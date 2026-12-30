@@ -1,0 +1,61 @@
+{
+  "target_recall": 0.9,
+  "target_specificity": 0.9,
+  "target_interpretation": "<=10% FNR AND <=10% FPR; not accuracy",
+  "role_digest": "1e9ec1209af40c8e3582f1eb3a3cdfa36a24fa64b0c1fcce2f34da9f5b13c425",
+  "metadata_sha256": "656af761d7d21924d3a52e18e8fcd58fc98e3dea6b290f90ea11a87097b97184",
+  "arms": {
+    "dense_full": {
+      "architecture": "densenet121",
+      "seed": 42,
+      "loss": "sqrt_balanced",
+      "epochs": 12,
+      "patience": 3,
+      "warmup_epochs": 1,
+      "batch_size": 16,
+      "workers": 2,
+      "backbone_lr": 3e-05,
+      "head_lr": 0.0003
+    },
+    "eff_full": {
+      "architecture": "efficientnet_b0",
+      "seed": 43,
+      "loss": "unweighted",
+      "epochs": 12,
+      "patience": 3,
+      "warmup_epochs": 1,
+      "batch_size": 32,
+      "workers": 2,
+      "backbone_lr": 3e-05,
+      "head_lr": 0.0003
+    }
+  },
+  "source_sha256": {
+    "training90.py": "24d26b59ec8058f95df4b6111385cb5810bbf000a7d106b17a4f99d2996b6650",
+    "fusion_protocol.py": "be924cf48b55265857da55fc7eb03a3073cd19f3a17fc6f33b3283764e65ce29",
+    "objective90.py": "4a32dc53678584621f8f4f44aef0a139d367ace0596fea7e5be67b324cadc8c8",
+    "workflow90.py": "99a246675679cd163e0f9bfa332d22eea2af5a7e5a65807fc025583a4d258173"
+  },
+  "initialisation": "Fresh task heads; ImageNet backbone; NO old CheXchoNet weights",
+  "branch_checkpoint": "Maximum specificity at recall>=90% on branch_val; AP tie-break",
+  "fusion": "age/sex metadata ML trained on train; grouped3-fold CV on fusion_fit selects expert or C=.01,.1,1 logistic fusion by maximum minimum(recall,specificity)",
+  "calibration": "separate calibration patients, unweighted sigmoid",
+  "threshold": "separate threshold patients; minimise maximum(FNR,FPR), report target_met false if unattainable",
+  "historical": "previously viewed; no fitting; optional final frozen comparison only",
+  "independent_validation": false,
+  "labels_changed": false,
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  }
+}

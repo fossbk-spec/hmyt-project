@@ -1,0 +1,34 @@
+{
+  "test_methods": 13,
+  "scope": "Synthetic regression tests and arithmetic verification; no independent human review or new model training",
+  "checks": [
+    {
+      "check": "original_bugs_reproduced",
+      "exit_code": 1,
+      "expected_success": false
+    },
+    {
+      "check": "fixed_normal",
+      "exit_code": 0,
+      "expected_success": true
+    },
+    {
+      "check": "fixed_optimized",
+      "exit_code": 0,
+      "expected_success": true
+    },
+    {
+      "check": "actual_public_aggregates",
+      "exit_code": 0,
+      "expected_success": true
+    }
+  ],
+  "prepared_on": "2026-12-28",
+  "completion_owner": "N17; technical checks assisted by Codex at representative request",
+  "independent_human_review_complete": false,
+  "contribution_self_report": {
+    "202414821": 60,
+    "202414865": 20,
+    "202414845": 20
+  }
+}

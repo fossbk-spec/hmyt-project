@@ -1,0 +1,10 @@
+{
+  "checked_on": "2026-12-27",
+  "doi": "10.13026/kp08-ws25",
+  "registration_agency": "DataCite",
+  "state": "findable",
+  "url": "https://physionet.org/content/chexchonet/1.0.0/",
+  "api": "https://api.datacite.org/dois/10.13026%2Fkp08-ws25",
+  "crossref_warning": "Crossref-only lookup cannot validate this DataCite dataset DOI.",
+  "tan2019": "Official PMLR 97 proceedings URL used; no DOI invented."
+}

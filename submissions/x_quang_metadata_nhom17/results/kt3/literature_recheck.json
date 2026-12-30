@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-12-27",
+  "seed": 42,
+  "eligible_paper_ids": [
+    2,
+    5,
+    11
+  ],
+  "selection": "random.Random(42).sample([2,5,11],3)",
+  "selected_order": [
+    11,
+    2,
+    5
+  ],
+  "eligibility_reason": "Three locally readable full PDFs with a numerical claim in KT2; Bhave local .pdf is unreadable and is excluded before sampling. This is not random sampling across all twelve papers.",
+  "checks": [
+    {
+      "paper": 11,
+      "claim": "27 main checklist items",
+      "pdf_page": 7,
+      "match": true
+    },
+    {
+      "paper": 2,
+      "claim": "ViT AUROC 0.816 (0.781–0.850)",
+      "pdf_page": 7,
+      "location": "Results and Table 1",
+      "match": true
+    },
+    {
+      "paper": 5,
+      "claim": "EfficientNet-B3 mean AUROC 0.85538 to 0.88205",
+      "pdf_page": 4,
+      "location": "Table I",
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "prepared_on": "2026-12-27",
+  "review_base_sha": "98fba86d40ace6c059704c0ee6e525e991d26fdb",
+  "kt2_original_sha": "9ba640266d7170bc37385fa0e8da931af91dcb98",
+  "kt2_file_sha256": "01edff854323ac1b0ffe46e45c38ebf87dce5461adfd1a0fde8cdfc1fd1339b5",
+  "kt2_submission_comment": "https://github.com/fossbk-spec/hmyt-project/issues/20#issuecomment-6878946794",
+  "kt2_original_submission_local_time": "2026-11-14T21:37:00+07:00",
+  "kt1_original_submission_date": null,
+  "kt1_confirmation": "User explicitly selected Project Exam Answers as KT1 on 2026-12-27.",
+  "kt1_file_sha256": "90b5b22e47b2fb89bae99413e1d2ef2e329da1fba39915c9440965851786215c",
+  "kt1_student_names_found": false,
+  "review_tooling_upstream_sha": "1e80ef79b889f1e16d0c65808e73f856088410f0",
+  "contribution_self_report": {
+    "202414821": 60,
+    "202414865": 20,
+    "202414845": 20
+  },
+  "contribution_basis": "User-confirmed allocation; not inferred from Git commit authors.",
+  "data_steward_current_assignment": "202414821",
+  "final_submission_sha": null,
+  "tracking_issue_kt3": null,
+  "drive_sync_verified": false,
+  "new_gpu_training_performed_for_kt3": false,
+  "gd5_integrated": true,
+  "gd5_merge_commit": "6ac25207192865faa62dacad402f4dcb16142502",
+  "kt2_move": "git mv report/kiem_tra_lan_2.md report/bai_kiem_tra/kiem_tra_lan_2.md",
+  "publication_requested_by_user": true,
+  "publication_scope": "User-authorized publication to gd7 on the fork; no upstream KT3 issue found"
+}

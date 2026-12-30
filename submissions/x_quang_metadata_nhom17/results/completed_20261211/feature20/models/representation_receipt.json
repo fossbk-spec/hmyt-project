@@ -1,0 +1,14 @@
+{
+  "train_rows": 50233,
+  "pca_fit_sample_rows": 4096,
+  "pca_dimensions": 128,
+  "pca_variance_retained": 0.5290747880935669,
+  "PLS_components": 8,
+  "auxiliary_labels": [
+    "ivsd",
+    "lvpwd",
+    "lvidd"
+  ],
+  "auxiliary_labels_role": "train only; never predictors",
+  "validation_or_threshold_in_transform_fit": false
+}

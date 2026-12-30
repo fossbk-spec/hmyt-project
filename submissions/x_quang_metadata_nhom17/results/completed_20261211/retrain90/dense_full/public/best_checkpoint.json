@@ -1,0 +1,13 @@
+{
+  "epoch": 6,
+  "checkpoint_sha256": "aa91261d05de54e40e9d8f3abd10a8e9c65f9d20a2e26d2e5b40ca523420249a",
+  "selection": {
+    "epoch": 6,
+    "loss": 0.7844088110467854,
+    "branch_specificity_at_recall90": 0.5219755323969189,
+    "branch_recall": 0.9002932551319648,
+    "branch_ap": 0.40539532138623446,
+    "seconds": 554.3176676890002,
+    "amp_skipped_batches": 0
+  }
+}

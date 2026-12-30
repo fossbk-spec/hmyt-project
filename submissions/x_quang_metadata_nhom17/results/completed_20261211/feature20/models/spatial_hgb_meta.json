@@ -1,0 +1,29 @@
+{
+  "name": "spatial_hgb_meta",
+  "config": {
+    "name": "spatial_hgb_meta",
+    "representation": "spatial",
+    "kind": "hgb",
+    "metadata": true
+  },
+  "role": "fusion_fit",
+  "seconds": 12.200820983999847,
+  "utility": 0.6878612716763006,
+  "images": 3956,
+  "positive_images": 669,
+  "threshold": 0.3977552006602677,
+  "tp": 461,
+  "fn": 208,
+  "fp": 1026,
+  "tn": 2261,
+  "recall": 0.6890881913303438,
+  "specificity": 0.6878612716763006,
+  "fnr": 0.3109118086696562,
+  "fpr": 0.3121387283236994,
+  "accuracy": 0.6880687563195147,
+  "precision": 0.31002017484868866,
+  "worst_class_error": 0.3121387283236994,
+  "target_met": false,
+  "roc_auc": 0.7649753092651534,
+  "average_precision": 0.4736119463120119
+}

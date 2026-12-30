@@ -1,0 +1,61 @@
+{
+  "selected": "dense_full_probability",
+  "metadata_used": false,
+  "target_met": false,
+  "balanced_point": {
+    "images": 2212,
+    "positive_images": 285,
+    "threshold": 0.10204513971218761,
+    "tp": 195,
+    "fn": 90,
+    "fp": 615,
+    "tn": 1312,
+    "recall": 0.6842105263157895,
+    "specificity": 0.6808510638297872,
+    "fnr": 0.3157894736842105,
+    "fpr": 0.3191489361702128,
+    "accuracy": 0.6812839059674503,
+    "precision": 0.24074074074074073,
+    "worst_class_error": 0.3191489361702128,
+    "target_met": false,
+    "roc_auc": 0.7566875153633955,
+    "average_precision": 0.35430380809271034
+  },
+  "recall90_point": {
+    "images": 2212,
+    "positive_images": 285,
+    "threshold": 0.04203390972693169,
+    "tp": 257,
+    "fn": 28,
+    "fp": 1237,
+    "tn": 690,
+    "recall": 0.9017543859649123,
+    "specificity": 0.35806953814218995,
+    "fnr": 0.09824561403508769,
+    "fpr": 0.6419304618578101,
+    "accuracy": 0.428119349005425,
+    "precision": 0.17202141900937082,
+    "worst_class_error": 0.6419304618578101,
+    "target_met": false,
+    "roc_auc": 0.7566875153633955,
+    "average_precision": 0.35430380809271034
+  },
+  "candidate_only": true,
+  "original_run_preserved": true,
+  "delta_fn_vs_old": 4,
+  "delta_fp_vs_old": 44,
+  "both_error_counts_lower": false,
+  "conditional_patient_bootstrap_delta_ci95": {
+    "fn": [
+      -13.0,
+      25.0
+    ],
+    "fp": [
+      1.9750000000000014,
+      91.02499999999998
+    ]
+  },
+  "independent_validation": false,
+  "historical_used": false,
+  "scope": "Reused threshold-selection data; no future90/90 guarantee or independent superiority claim"
+}

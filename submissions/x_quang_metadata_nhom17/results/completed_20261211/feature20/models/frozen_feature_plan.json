@@ -1,0 +1,74 @@
+{
+  "cache_plan_sha256": "13b4bb7cfbe0313678c145b0c39c2cc6008f9b7e217eac4e678e5192e9668169",
+  "cache_index_sha256": "3cd56de1ceb4724dcbe48bcf64f2517e397ee7303386f4da4db0f2e03ecfa3e5",
+  "grid": [
+    {
+      "name": "global_lr_C.001",
+      "representation": "global",
+      "kind": "lr",
+      "C": 0.001,
+      "metadata": false
+    },
+    {
+      "name": "global_lr_C.01",
+      "representation": "global",
+      "kind": "lr",
+      "C": 0.01,
+      "metadata": false
+    },
+    {
+      "name": "global_lr_C.1_meta",
+      "representation": "global",
+      "kind": "lr",
+      "C": 0.1,
+      "metadata": true
+    },
+    {
+      "name": "spatial_lr_C.01",
+      "representation": "spatial",
+      "kind": "lr",
+      "C": 0.01,
+      "metadata": false
+    },
+    {
+      "name": "spatial_lr_C.1_meta",
+      "representation": "spatial",
+      "kind": "lr",
+      "C": 0.1,
+      "metadata": true
+    },
+    {
+      "name": "spatial_hgb",
+      "representation": "spatial",
+      "kind": "hgb",
+      "metadata": false
+    },
+    {
+      "name": "spatial_hgb_meta",
+      "representation": "spatial",
+      "kind": "hgb",
+      "metadata": true
+    },
+    {
+      "name": "spatial_rbf_meta",
+      "representation": "spatial",
+      "kind": "rbf",
+      "metadata": true
+    },
+    {
+      "name": "structural_pls_hgb_meta",
+      "representation": "structural",
+      "kind": "hgb",
+      "metadata": true
+    }
+  ],
+  "model_fit_role": "train",
+  "model_selection_role": "fusion_fit",
+  "calibration_role": "calibration",
+  "operating_point_role": "threshold",
+  "test_target": "FNR<.20 AND FPR<.20",
+  "evaluate_threshold_only_if_selection_utility_at_least": 0.78,
+  "historical_used": false,
+  "source_sha256": "a1095958244efd0cabd384f7208176119337cf22bb32f11f74473c30c6c187bd",
+  "independence": "all development previously viewed, not external validation"
+}

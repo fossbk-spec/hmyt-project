@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-11-11",
+  "dataset": "CheXchoNet",
+  "version": "1.0.0",
+  "dataset_doi": "10.13026/kp08-ws25",
+  "access": "Restricted; registered-user agreement required",
+  "licence": "PhysioNet Restricted Health Data License 1.5.0",
+  "original_download_date": null,
+  "manifest_sha256": "1a4546e113517ddcf546f6c0bf844f8374245d4220b0601d29570032ef6795d7",
+  "manifest_scope": "Full local processed split manifest; not archive checksum or train-only checksum",
+  "manifest_matches_historical_validation_receipt": true,
+  "archive_checksum": null,
+  "train_only_file_checksum": null,
+  "colab_export_hashes_match_original_receipt": true,
+  "source_hashes_match_public_source_receipt": true,
+  "checkout_handling": ".gitattributes preserves byte-exact Colab exports; source uses canonical LF. Notebook hash change is line-ending-only, not a new training run.",
+  "archived_public_source_sha256": {
+    "src/N17_CheXchoNet_ML_Support_DL_Colab.ipynb": "87bbb8fcc6e59ee29b4f3a048a3a8ffac0868bb39206515ef0d33459262b4cb3",
+    "src/chexchonet_pipeline_ml_support_dl.py": "9b22e090de8c8d54263b43461b6cb3d152ec1a9ab0c0d2f6cdfa29285082392e"
+  },
+  "canonical_lf_public_source_sha256": {
+    "src/N17_CheXchoNet_ML_Support_DL_Colab.ipynb": "5adc4306898ae45ee32be70f1f3baec94b7751380ec059921b6341974aec7ee2",
+    "src/chexchonet_pipeline_ml_support_dl.py": "9b22e090de8c8d54263b43461b6cb3d152ec1a9ab0c0d2f6cdfa29285082392e"
+  },
+  "privacy": "No patient records, images, keys, raw predictions or credentials are included in these receipts",
+  "dua_status": "Individual access/DUA evidence must be confirmed privately; not inferred from possession of files"
+}

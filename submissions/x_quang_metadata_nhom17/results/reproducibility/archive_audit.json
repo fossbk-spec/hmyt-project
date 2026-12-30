@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 2905808151,
+  "archive_sha256": "07a81e1c844614869b13d67bd1f4c6b7b49cf01ea0687d2682d7026f22dacf20",
+  "zip_format_valid": true,
+  "metadata_entry_count": 1,
+  "metadata_sha256": "656af761d7d21924d3a52e18e8fcd58fc98e3dea6b290f90ea11a87097b97184",
+  "metadata_matches_frozen": true,
+  "image_entries": 71589,
+  "zip_crc_all_entries_passed": true
+}

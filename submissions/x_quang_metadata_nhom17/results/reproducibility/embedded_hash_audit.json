@@ -1,0 +1,8 @@
+{
+  "embedded_manifest_sha256": "4071b94ce0bea78284188d1b9d914d0a1cd2ccb5ffe1dcf5addfd3a1f1ef4bfa",
+  "checked_files": 71591,
+  "mismatched_files": 0,
+  "missing_files": 0,
+  "all_embedded_hashes_match": true,
+  "scope": "Match against checksum manifest embedded in supplied archive; not a new download or proof of original training-time archive identity"
+}

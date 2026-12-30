@@ -1,0 +1,60 @@
+{
+  "source": "results/test_metrics.csv",
+  "source_sha256": "934a349c31f5c30b989efc27c3aaa384cda1b57e3fade561b33e5445bd065609",
+  "computed_on": "2026-11-11",
+  "kind": "Arithmetic from existing aggregate exports; not a new experiment",
+  "models": {
+    "ML: HistGradientBoosting": {
+      "model": "ML: HistGradientBoosting",
+      "threshold": 0.07,
+      "precision": 0.14268366727383122,
+      "recall": 0.9985835694050992,
+      "f2": 0.45396007726980037,
+      "roc_auc": 0.6058823696533454,
+      "pr_auc": 0.19187228594001726
+    },
+    "DL: EfficientNet-B0": {
+      "model": "DL: EfficientNet-B0",
+      "threshold": 0.5549999999999999,
+      "precision": 0.24254278728606357,
+      "recall": 0.7025495750708215,
+      "f2": 0.5093448346683097,
+      "roc_auc": 0.7380830583284037,
+      "pr_auc": 0.31413255389430517
+    },
+    "Fusion: ML supports DL": {
+      "model": "Fusion: ML supports DL",
+      "threshold": 0.42999999999999994,
+      "precision": 0.23085061362674567,
+      "recall": 0.7726628895184136,
+      "f2": 0.5258338153074995,
+      "roc_auc": 0.7413079870017949,
+      "pr_auc": 0.31715151285841553
+    }
+  },
+  "comparator_minus_fusion": {
+    "image_only": {
+      "f2": -0.0164889806391898,
+      "pr_auc": -0.003018958964110363,
+      "roc_auc": -0.003224928673391192
+    },
+    "metadata_only": {
+      "f2": -0.07187373803769914,
+      "pr_auc": -0.12527922691839827,
+      "roc_auc": -0.1354256173484495
+    }
+  },
+  "fusion_minus_image_percentage_points": {
+    "recall": 7.011331444759206,
+    "precision": -1.1692173659317906
+  },
+  "test_cohort_binding_verified": false,
+  "not_computed": [
+    "raw-prediction AUROC/AP",
+    "confidence intervals",
+    "calibration",
+    "Brier score",
+    "statistical significance",
+    "patient-level scores"
+  ]
+}

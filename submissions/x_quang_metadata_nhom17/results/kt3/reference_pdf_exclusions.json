@@ -1,0 +1,9 @@
+{
+  "excluded_from_public_package": [
+    "report/HW12-15/references/03_Pal_2025.pdf",
+    "report/HW12-15/references/05_Tan_2019.pdf",
+    "report/HW12-15/references/06_Van_Calster_2019.pdf",
+    "report/HW12-15/references/07_Collins_2024.pdf",
+    "report/HW12-15/references/08_Moons_2025.pdf"
+  ]
+}

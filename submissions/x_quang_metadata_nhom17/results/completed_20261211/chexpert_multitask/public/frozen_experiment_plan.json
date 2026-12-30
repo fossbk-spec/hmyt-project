@@ -1,0 +1,46 @@
+{
+  "config": {
+    "epochs": 6,
+    "patience": 2,
+    "warmup_epochs": 1,
+    "batch_size": 24,
+    "workers": 2,
+    "seed": 20261212,
+    "backbone_lr": 2e-05,
+    "head_lr": 0.0002,
+    "auxiliary_weight": 0.2,
+    "ranking_weight": 0.05,
+    "weight_decay": 0.0001
+  },
+  "arms": {
+    "chex_direct": false,
+    "chex_auxiliary": true
+  },
+  "source_sha256": {
+    "repair_fusion.py": "7e6f678abc399c74a19b81f1ba98786be3fa9e909725d979030b784f1e5a44c5",
+    "research_training.py": "2aa5e886fac4327ca7889b8945860f93efc2d2703b6012126ba79b3b9d8c171c",
+    "fusion_protocol.py": "be924cf48b55265857da55fc7eb03a3073cd19f3a17fc6f33b3283764e65ce29",
+    "training90.py": "24d26b59ec8058f95df4b6111385cb5810bbf000a7d106b17a4f99d2996b6650",
+    "research_fusion.py": "83fc471dd28e66594571d9ad7770af2028e2a78111a8021e8e1bec0b9ae1d8c8",
+    "workflow90.py": "99a246675679cd163e0f9bfa332d22eea2af5a7e5a65807fc025583a4d258173",
+    "objective90.py": "4a32dc53678584621f8f4f44aef0a139d367ace0596fea7e5be67b324cadc8c8",
+    "source_locator.py": "41f1acaec3ab02b06d1fe927dccf014766043b32049d135796544d6acd3c77d6",
+    "repair_audit.py": "3cca383f445f8c5fee76b1bcc7c48e57d8872ba089eee741211f012fb5b3b4fd",
+    "research_workflow.py": "6c8e6cf8cd9888033055f5781c0baf300ee58930fd5370b4ecb8e3dc3c5d3385"
+  },
+  "metadata_sha256": "656af761d7d21924d3a52e18e8fcd58fc98e3dea6b290f90ea11a87097b97184",
+  "pretraining_sha256": "1a914ae802170187a4852e594708206c12468eeeefd66aa4e8e26141649d61a4",
+  "source_manifest_sha256": "231adc69cb711db91b02b6b9d573baafd26b49032676f27af9ef039cae91b446",
+  "old_final_scores_sha256": "bf709aae3c69f6a601839fba49d35258cf7364971a159adc07b429ee399b6e35",
+  "model_training_role": "train",
+  "checkpoint_selection_role": "branch_val",
+  "fusion_selection_role": "fusion_fit grouped OOF",
+  "calibration_role": "calibration",
+  "threshold_role": "threshold",
+  "goal": "FNR<.20 AND FPR<.20 on all 2212 images",
+  "original_labels_changed": false,
+  "observed_echo_used_as_predictor": false,
+  "historical_used": false,
+  "independent_validation": false,
+  "compute_location": "Google Colab only"
+}
