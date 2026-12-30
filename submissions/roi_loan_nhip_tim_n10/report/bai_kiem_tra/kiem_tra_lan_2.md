@@ -1,6 +1,6 @@
-# Progress Test 2 — `[TEAM_CODE]` — `ptbxl-mi-localization`
+# Progress Test 2 — `N10` — `roi_loan_nhip_tim` (`ptbxl-mi-localization`)
 
-- **Fork:** `[FILL FORK URL]` · **Branch:** `gd5-proposed-model`
+- **Fork:** `https://github.com/giabao1005z-cloud/hmyt-project-N10` · **Branch:** `Phân-loại-đa-nhãn-rối-loạn-nhịp-tim-từ-ECG-12-chuyển-đạo_10`
 - **Members (student ID or alias) and roles:**
   - `202414827` — Data Steward, cohort QC, literature search (Papers #1–#6), domain feature engineering (`ENG_*`), GBDT baselines & tuning, bootstrap/error analysis
   - `202414843` — Literature review (Papers #7–#11), gaps & PROBAST+AI appraisal, PyTorch `Tab-AMTL`, Classifier Chain, `MultiLabel_Stacking`, calibration & reporting
