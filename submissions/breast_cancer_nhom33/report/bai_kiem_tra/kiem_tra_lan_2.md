@@ -86,10 +86,10 @@ So sánh kết quả của nhóm trên tập test độc lập (XGBoost / Gradie
 ### B4. Timeline đến khi hoàn thành
 | Việc | Phụ trách (MSSV / vai trò) | Mốc (M3 tuần 10 · M4 tuần 12 · Final tuần 15) | Ngày dự kiến | Trạng thái (Chưa / Đang / Xong + bằng chứng) |
 |---|---|---|---|---|
-| Thu thập dữ liệu SEER Nov 2024 (n = 100,000), EDA, xử lý mã thiếu đặc thù SEER & xây dựng pipeline `preprocessing.ipynb` | Trần Hải Đăng (202414830) | M2 / M3 (Tuần 7–10) | Hoàn thành tuần 7 | **Xong** (`preprocessing.ipynb`, Fig. 1–11) |
-| Tổng quan y văn 20 bài, phân tích VIF/Odds Ratio, chạy 5-fold CV & đánh giá tập Test độc lập (`Model_selection.ipynb`) | Đặng Gia Khánh (202414846) & Trần Hải Đăng | M3 (Tuần 10) | Hoàn thành tuần 7 | **Xong** (`Model_selection.ipynb`, Table I–IV, Fig. 12–14) |
-| Bổ sung phân tích SHAP cục bộ/toàn cục cho mô hình cây (XGBoost/GB) & thực nghiệm Ablation chi tiết từng thành phần (bỏ SMOTETomek, bỏ Yeo-Johnson, so sánh chia nhóm bệnh nhân) | Đặng Gia Khánh (202414846) | M4 (Tuần 12) | Tuần 12 | **Đang** (Đã có OR cho LR; đang triển khai SHAP & bảng ablation mở rộng) |
-| Bổ sung khoảng tin cậy 95% CI bằng Bootstrap (1,000 lần lặp) cho toàn bộ chỉ số Test (ROC-AUC, PR-AUC, Calibration Slope, Brier) & hoàn thiện báo cáo TRIPOD+AI | Trần Hải Đăng (202414830) & Đặng Gia Khánh (202414846) | Final (Tuần 15) | Tuần 15 | **Chưa** |
+| Thu thập dữ liệu SEER Nov 2024 (n = 100,000), EDA, xử lý mã thiếu đặc thù SEER & xây dựng pipeline `preprocessing.ipynb` | 202414830 | M2 / M3 (Tuần 7–10) | Hoàn thành tuần 7 | **Xong** (`preprocessing.ipynb`, Fig. 1–11) |
+| Tổng quan y văn 20 bài, phân tích VIF/Odds Ratio, chạy 5-fold CV & đánh giá tập Test độc lập (`Model_selection.ipynb`) | 202414846 & 202414830 | M3 (Tuần 10) | Hoàn thành tuần 7 | **Xong** (`Model_selection.ipynb`, Table I–IV, Fig. 12–14) |
+| Bổ sung phân tích SHAP cục bộ/toàn cục cho mô hình cây (XGBoost/GB) & thực nghiệm Ablation chi tiết từng thành phần (bỏ SMOTETomek, bỏ Yeo-Johnson, so sánh chia nhóm bệnh nhân) | 202414846 | M4 (Tuần 12) | Tuần 12 | **Đang** (Đã có OR cho LR; đang triển khai SHAP & bảng ablation mở rộng) |
+| Bổ sung khoảng tin cậy 95% CI bằng Bootstrap (1,000 lần lặp) cho toàn bộ chỉ số Test (ROC-AUC, PR-AUC, Calibration Slope, Brier) & hoàn thiện báo cáo TRIPOD+AI | 202414830 & 202414846 | Final (Tuần 15) | Tuần 15 | **Chưa** |
 
 ### B5. Rủi ro / đang vướng / câu hỏi cho GV
 - **Rủi ro về cấu trúc cấp bệnh nhân (Multi-primary records):** Qua phân tích `Sequence number` (Fig. 2), có 32.52% bản ghi thuộc nhóm đa khối u nguyên phát (`2nd of 2 or more primaries`, `1st of 2 or more primaries`, v.v.), nhưng bản trích xuất SEER công khai ẩn mã định danh duy nhất của bệnh nhân (`Patient ID` chỉ là số thứ tự bản ghi) nên chưa thể dùng `GroupShuffleSplit` theo bệnh nhân thực sự.
