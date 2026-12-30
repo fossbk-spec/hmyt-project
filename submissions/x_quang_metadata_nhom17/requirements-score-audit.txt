@@ -1,0 +1,7 @@
+# CPU score audit only; verified with Python 3.12.14. No torch/GPU required.
+numpy==2.5.5
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0

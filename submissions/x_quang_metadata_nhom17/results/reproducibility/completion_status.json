@@ -1,0 +1,9 @@
+{
+  "archive_checksum": "verified_valid_archive_and_all_embedded_hashes",
+  "dua": "verified_privately_existing_signed_agreement",
+  "original_saved_score_auc_ap": "recomputed_and_matches_final_report",
+  "fresh_training": "not_started_user_requested_no_new_GPU_run",
+  "gpu_training_started": false,
+  "independent_validation": false,
+  "private_data_published": false
+}

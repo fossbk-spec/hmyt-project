@@ -79,6 +79,10 @@ Full image-training reproduction requires authorized [PhysioNet CheXchoNet acces
 - Latest fusion ROC-AUC/AP and calibration slope/intercept patient-clustered confidence intervals, formal Riley sample-size calculations, complete image XAI and subgroup evaluation remain incomplete.
 - The metadata-only bootstrap confidence interval belongs to that metadata model and cannot be attached to the fusion ROC-AUC 0.7712.
 - Independent human PR review is not complete. AI-assisted technical checking and contribution percentages do not satisfy the separate KT3 requirement for a reviewer different from the author.
-- The personal PhysioNet DUA confirmation identifier has not been supplied. A local invalid ZIP hash does not authenticate the image archive; see [checksum scope](docs/data_access/checksums_current.json).
+- The existing project-specific PhysioNet DUA was verified privately (signed 5 October 2026); its personal record ID is not published. A valid 2,905,808,151-byte archive and its embedded checksums were verified; see [checksum scope](docs/data_access/checksums_current.json). No new GPU training was started, at the user’s explicit request.
 
 Code, evidence synthesis and documentation received Codex assistance, disclosed in [AI log](docs/ai_disclosure_log.md) and KT3 Part F. No model training, independent reviewer, confidence interval or approval is invented. The original `topic_id` is preserved pending the instructor's official identification of the self-proposed topic.
+
+## Completed checksum, DUA and original-score follow-up
+
+[Updated evidence](docs/REPRODUCTION-CHECKS.md): a valid archive containing 71,589 images passed CRC and all 71,591 embedded file hashes. Existing DUA verified privately. AUC/AP recalculated from original saved scores match both final retained and candidate reports. This is saved-score reanalysis, not new inference, training or independent validation. Fresh training was explicitly cancelled before starting.

@@ -1,0 +1,43 @@
+{
+  "status": "PASSED",
+  "scope": "recompute from original saved per-examination predictions, not fresh inference or training",
+  "images": 2212,
+  "patients": 741,
+  "positive_images": 285,
+  "role": "threshold development, reused",
+  "frozen_role_digest_matches": true,
+  "independent_validation": false,
+  "fresh_inference": false,
+  "retraining": false,
+  "sources_sha256": {
+    "retained_scores": "bf709aae3c69f6a601839fba49d35258cf7364971a159adc07b429ee399b6e35",
+    "candidate_scores": "32e43e6d0f5448820a26beba0d0fbbf1de4e297e5a94e1b5541ef92bf29ec8bb",
+    "manifest": "231adc69cb711db91b02b6b9d573baafd26b49032676f27af9ef039cae91b446"
+  },
+  "results": {
+    "retained": {
+      "threshold": 0.11968134557055485,
+      "roc_auc": 0.7711942024235473,
+      "average_precision": 0.40032164306586443,
+      "tp": 199,
+      "fn": 86,
+      "fp": 571,
+      "tn": 1356,
+      "fnr": 0.3017543859649123,
+      "fpr": 0.2963155163466528,
+      "all_reported_metrics_match": true
+    },
+    "candidate": {
+      "threshold": 0.11414755438117691,
+      "roc_auc": 0.7702728539043509,
+      "average_precision": 0.4034298314980814,
+      "tp": 198,
+      "fn": 87,
+      "fp": 595,
+      "tn": 1332,
+      "fnr": 0.30526315789473685,
+      "fpr": 0.30877010897768553,
+      "all_reported_metrics_match": true
+    }
+  }
+}
