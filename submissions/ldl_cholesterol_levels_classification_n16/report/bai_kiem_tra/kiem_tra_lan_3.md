@@ -47,7 +47,7 @@ Quy ước: đường dẫn trong bài tính từ thư mục `submissions/ldl_ch
 | 12 | Kim (2024): concordance ghi 85,1% ở A2 nhưng 82,5% ở B3 | KT2 A2, B3 | Hai bảng không nhất quán; báo cáo hiện dùng 85,1% | Báo cáo, ma trận y văn dòng \#6 |
 | 13 | Đảo số thứ tự: A4 gọi Ahmed là \#10 (đúng là \#11), B3 gọi Orhan là \#12 (đúng là \#10) | KT2 A4, B3 | Không cập nhật số sau khi sắp lại ma trận | KT2 A2 |
 | 14 | Ma trận y văn bản đầu có 10/11 DOI không tồn tại, đã thay bằng 13 bài có DOI kiểm được trước khi chốt KT2 | KT2 A2 (vòng góp ý 10/11) | Nhóm dùng tài liệu do AI gợi ý mà chưa tra DOI; thầy phát hiện | Issue \#20 của repo lớp; f1b0545 |
-| 15 | File KT2 trong nhánh gd5 bị sửa ngày 12/12 sau khi đã nộp (e7c2abc), và `report/bai_kiem_tra/README.md` từng ghi nhầm SHA này cùng ngày 02/12 | KT2 (toàn file) | Nhóm viết thêm phụ lục vào nhầm file. Nay trả `kiem_tra_lan_2.md` về đúng bản đã nộp f1b0545 và sửa README | `report/bai_kiem_tra/README.md`, `report/bai_kiem_tra/kiem_tra_lan_2.md` |
+| 15 | File KT2 bị sửa sau khi đã nộp: 6 commit từ 11/12 (c66384d) đến 12/12 (e7c2abc). Bảng B1 bị bỏ dòng Logistic Regression và đổi tên LightGBM thành CatBoost trong khi giữ nguyên số của LightGBM (test macro-F1 0,8963; CV 0,8594 ± 0,0184 là của LightGBM). B2, B3, B4 bị sửa, mục C bị thay bằng phụ lục. Bản đã sửa được chép tiếp sang nhánh gd6 | KT2 (toàn file) | Nhóm cập nhật nội dung mới vào nhầm file đã nộp. Nay khôi phục `kiem_tra_lan_2.md` đúng bản f1b0545; mọi đính chính ghi tại mục 0.2 này. `report/bai_kiem_tra/README.md` từng ghi sai SHA và ngày nộp KT2, đã sửa | c66384d, e7c2abc; `report/bai_kiem_tra/kiem_tra_lan_2.md`, `report/bai_kiem_tra/README.md` |
 | 16 | Phân công khác kế hoạch: KT2 ghi 202414823 huấn luyện, 202414851 tiền xử lý; thực tế ngược lại | KT2 phần đầu, B4 | Đổi việc khi làm; bảng CRediT trong báo cáo là bản đúng | 101843a, `report/report_n16.docx` |
 
 ## A. Pipeline end-to-end và tái lập
@@ -384,7 +384,7 @@ Bảng gồm 62 đặc trưng ứng viên, tính trên 3.115 người. Kịch b�
 ### D5. Lỗi thượng nguồn
 
 - Lỗi: Định nghĩa nhãn không kiểm nguồn gốc. KT1 coi LDL-C là "đo trực tiếp hoặc tính toán" và đưa TC, HDL-C, TG vào làm đầu vào, trong khi `LBDLDL` được tính từ chính ba biến này.  
-- Phát hiện ở đâu, khi nào: Khi thử công thức Friedewald làm baseline, trước khi nộp KT2 ngày 10/11 (KT2 B5, f1b0545): R² 0,9999, sai khác trung vị 0,20 mg/dL.  
+- Phát hiện ở đâu, khi nào: Khi thử công thức Friedewald làm baseline, trước khi nộp KT2 (KT2 B5; bản nộp f1b0545 ngày 11/11): R² 0,9999, sai khác trung vị 0,20 mg/dL.  
 - Gốc ở giai đoạn: 1\. Lập kế hoạch, do chưa đọc tài liệu của biến `LBDLDL` trước khi chốt đề tài.  
 - Chi phí sửa: Phải thêm các kịch bản bỏ lipid, chạy lại 6 mô hình cho 3 kịch bản, viết lại G2 và đổi kết luận chính: từ mô hình đạt điểm cao thành biến không xâm lấn mang ít thông tin. Nhóm không ghi lại số giờ.  
 - Mục DMP lẽ ra đã chặn: Mục 1 (loại dữ liệu: ghi rõ biến đo hay biến tính) và từ điển dữ liệu có cột nguồn gốc của nhãn.
