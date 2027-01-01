@@ -1,0 +1,11 @@
+﻿analysis,variant,Scenario,Model,n_selected,Test accuracy,Test macro-F1,Test balanced-acc,Test QWK
+preproc ablation,full (VERSION 4),A,Random Forest,9,0.8764,0.8389,0.8470,0.9367
+preproc ablation,no corr,A,Random Forest,9,0.8764,0.8042,0.8036,0.9380
+preproc ablation,no VIF,A,Random Forest,9,0.8764,0.8389,0.8470,0.9367
+preproc ablation,no kbest,A,Random Forest,17,0.8523,0.8026,0.8027,0.9273
+preproc ablation,no embedded,A,Random Forest,15,0.8186,0.8006,0.8241,0.9147
+preproc ablation,full (VERSION 4),C,Random Forest,10,0.3820,0.2372,0.2370,0.1054
+preproc ablation,no corr,C,Random Forest,10,0.3499,0.2083,0.2086,0.1034
+preproc ablation,no VIF,C,Random Forest,10,0.3820,0.2372,0.2370,0.1054
+preproc ablation,no kbest,C,Random Forest,17,0.4222,0.2474,0.2498,0.1625
+preproc ablation,no embedded,C,Random Forest,15,0.4093,0.2222,0.2302,0.1328

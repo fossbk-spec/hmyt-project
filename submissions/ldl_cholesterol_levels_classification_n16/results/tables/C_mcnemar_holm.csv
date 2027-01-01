@@ -1,0 +1,16 @@
+﻿A,B,A đúng B sai,A sai B đúng,p,p_Holm,có ý nghĩa (p_Holm
+Logistic Regression,Random Forest,68,152,0.0000,0.0000,True
+Logistic Regression,XGBoost,63,158,0.0000,0.0000,True
+Logistic Regression,CatBoost,54,142,0.0000,0.0000,True
+Logistic Regression,MLP,69,108,0.0042,0.0249,True
+Logistic Regression,TabNet,91,121,0.0461,0.2307,False
+Random Forest,XGBoost,54,65,0.3594,1.0000,False
+Random Forest,CatBoost,54,58,0.7770,1.0000,False
+Random Forest,MLP,105,60,0.0006,0.0040,True
+Random Forest,TabNet,117,63,0.0001,0.0006,True
+XGBoost,CatBoost,64,57,0.5856,1.0000,False
+XGBoost,MLP,115,59,0.0000,0.0002,True
+XGBoost,TabNet,127,62,0.0000,0.0000,True
+CatBoost,MLP,90,41,0.0000,0.0002,True
+CatBoost,TabNet,106,48,0.0000,0.0000,True
+MLP,TabNet,84,75,0.5259,1.0000,False

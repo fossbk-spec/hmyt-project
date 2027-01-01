@@ -1,0 +1,5 @@
+﻿analysis,Scenario,n_input_features,Model,Test accuracy,Test macro-F1,Test balanced-acc,Test QWK
++BIOPRO,A,77,Random Forest,0.8748,0.8465,0.8440,0.9397
++BIOPRO,A,77,XGBoost,0.9165,0.8786,0.8709,0.9595
++BIOPRO,C,71,Random Forest,0.3949,0.2360,0.2374,0.1630
++BIOPRO,C,71,XGBoost,0.4061,0.2424,0.2425,0.1158

@@ -1,0 +1,55 @@
+case,ldl_c,true,pred,p_very_high,base_value,feature,value,shap
+TP1,301.0,Very high,Very high,1.0,0.0193,Total cholesterol (mg/dL),389.0,0.9797
+TP1,301.0,Very high,Very high,1.0,0.0193,HDL cholesterol (mg/dL),49.0,0.0107
+TP1,301.0,Very high,Very high,1.0,0.0193,Triglycerides (mg/dL),196.0,-0.009
+TP1,301.0,Very high,Very high,1.0,0.0193,Upper arm length,34.0,-0.0004
+TP1,301.0,Very high,Very high,1.0,0.0193,Diastolic BP (reading 1),91.0,-0.0002
+TP1,301.0,Very high,Very high,1.0,0.0193,Family income-to-poverty ratio,2.19,-0.0001
+TP1,301.0,Very high,Very high,1.0,0.0193,Standing height,154.1,0.0
+TP1,301.0,Very high,Very high,1.0,0.0193,Pulse (reading 1),81.0,0.0
+TP1,301.0,Very high,Very high,1.0,0.0193,Age (years),53.0,-0.0
+TP2,207.0,Very high,Very high,1.0,0.0193,Total cholesterol (mg/dL),287.0,0.906
+TP2,207.0,Very high,Very high,1.0,0.0193,Triglycerides (mg/dL),108.0,0.0398
+TP2,207.0,Very high,Very high,1.0,0.0193,HDL cholesterol (mg/dL),58.0,0.0361
+TP2,207.0,Very high,Very high,1.0,0.0193,Upper arm length,35.2,-0.0027
+TP2,207.0,Very high,Very high,1.0,0.0193,Family income-to-poverty ratio,5.0,0.0017
+TP2,207.0,Very high,Very high,1.0,0.0193,Pulse (reading 1),53.0,-0.0013
+TP2,207.0,Very high,Very high,1.0,0.0193,Diastolic BP (reading 1),69.0,0.0009
+TP2,207.0,Very high,Very high,1.0,0.0193,Standing height,161.6,0.0001
+TP2,207.0,Very high,Very high,1.0,0.0193,Age (years),44.0,-0.0001
+TP3,194.0,Very high,Very high,0.8429,0.0193,Total cholesterol (mg/dL),301.0,0.8121
+TP3,194.0,Very high,Very high,0.8429,0.0193,Triglycerides (mg/dL),307.0,-0.1738
+TP3,194.0,Very high,Very high,0.8429,0.0193,HDL cholesterol (mg/dL),46.0,0.1711
+TP3,194.0,Very high,Very high,0.8429,0.0193,Family income-to-poverty ratio,,0.0066
+TP3,194.0,Very high,Very high,0.8429,0.0193,Upper arm length,38.2,0.0053
+TP3,194.0,Very high,Very high,0.8429,0.0193,Standing height,159.9,0.0009
+TP3,194.0,Very high,Very high,0.8429,0.0193,Diastolic BP (reading 1),74.0,0.0008
+TP3,194.0,Very high,Very high,0.8429,0.0193,Age (years),61.0,0.0004
+TP3,194.0,Very high,Very high,0.8429,0.0193,Pulse (reading 1),69.0,0.0002
+FN1,191.0,Very high,High,0.4727,0.0193,Total cholesterol (mg/dL),265.0,0.4799
+FN1,191.0,Very high,High,0.4727,0.0193,HDL cholesterol (mg/dL),44.0,0.1812
+FN1,191.0,Very high,High,0.4727,0.0193,Triglycerides (mg/dL),152.0,-0.1398
+FN1,191.0,Very high,High,0.4727,0.0193,Family income-to-poverty ratio,0.86,-0.0356
+FN1,191.0,Very high,High,0.4727,0.0193,Upper arm length,36.0,-0.018
+FN1,191.0,Very high,High,0.4727,0.0193,Diastolic BP (reading 1),85.0,-0.0172
+FN1,191.0,Very high,High,0.4727,0.0193,Pulse (reading 1),71.0,0.0019
+FN1,191.0,Very high,High,0.4727,0.0193,Standing height,164.4,0.0005
+FN1,191.0,Very high,High,0.4727,0.0193,Age (years),58.0,0.0003
+FP1,188.0,High,Very high,0.7069,0.0193,Total cholesterol (mg/dL),260.0,0.4252
+FP1,188.0,High,Very high,0.7069,0.0193,Triglycerides (mg/dL),48.0,0.2892
+FP1,188.0,High,Very high,0.7069,0.0193,HDL cholesterol (mg/dL),62.0,-0.0414
+FP1,188.0,High,Very high,0.7069,0.0193,Family income-to-poverty ratio,5.0,0.0293
+FP1,188.0,High,Very high,0.7069,0.0193,Pulse (reading 1),50.0,-0.0156
+FP1,188.0,High,Very high,0.7069,0.0193,Upper arm length,38.9,0.0151
+FP1,188.0,High,Very high,0.7069,0.0193,Diastolic BP (reading 1),81.0,-0.0094
+FP1,188.0,High,Very high,0.7069,0.0193,Age (years),32.0,-0.0025
+FP1,188.0,High,Very high,0.7069,0.0193,Standing height,178.0,-0.0023
+FP2,187.0,High,Very high,0.5695,0.0193,Total cholesterol (mg/dL),272.0,0.5617
+FP2,187.0,High,Very high,0.5695,0.0193,HDL cholesterol (mg/dL),69.0,-0.1472
+FP2,187.0,High,Very high,0.5695,0.0193,Triglycerides (mg/dL),78.0,0.1084
+FP2,187.0,High,Very high,0.5695,0.0193,Family income-to-poverty ratio,5.0,0.0309
+FP2,187.0,High,Very high,0.5695,0.0193,Upper arm length,35.8,-0.0195
+FP2,187.0,High,Very high,0.5695,0.0193,Diastolic BP (reading 1),69.0,0.0087
+FP2,187.0,High,Very high,0.5695,0.0193,Pulse (reading 1),74.0,0.0052
+FP2,187.0,High,Very high,0.5695,0.0193,Standing height,157.0,0.0022
+FP2,187.0,High,Very high,0.5695,0.0193,Age (years),54.0,-0.0002

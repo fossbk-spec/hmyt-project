@@ -1,0 +1,5 @@
+﻿analysis,Scenario,Model,Test accuracy,Test macro-F1,Test balanced-acc,Test QWK
+4 lớp (High+Very high),A,Random Forest,0.8700,0.8516,0.8564,0.9325
+4 lớp (High+Very high),A,XGBoost,0.9438,0.9354,0.9356,0.9703
+4 lớp (High+Very high),C,Random Forest,0.3997,0.3035,0.3048,0.1794
+4 lớp (High+Very high),C,XGBoost,0.3852,0.2792,0.2834,0.1120

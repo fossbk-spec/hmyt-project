@@ -1,0 +1,5 @@
+﻿analysis,Scenario,Model,Test accuracy,Test macro-F1,Test balanced-acc,Test QWK
+hồi quy rồi cắt ngưỡng,A,Ridge,0.9839,0.9826,0.9769,0.9922
+hồi quy rồi cắt ngưỡng,A,Random Forest Regressor,0.9454,0.9169,0.9105,0.9735
+hồi quy rồi cắt ngưỡng,C,Ridge,0.3644,0.1637,0.2223,0.1149
+hồi quy rồi cắt ngưỡng,C,Random Forest Regressor,0.4093,0.2065,0.2432,0.1615
