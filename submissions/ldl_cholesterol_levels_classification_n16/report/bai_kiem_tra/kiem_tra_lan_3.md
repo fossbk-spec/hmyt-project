@@ -3,7 +3,7 @@
 - Fork: [https\://github.com/ngocmai300706-a11y/hymt-project](https://github.com/ngocmai300706-a11y/hymt-project) · Nhánh: gd6-evaluation-xai  
 - Thành viên (MSSV hoặc alias) và vai trò:  
   - 202414823: tiền xử lý và chia dữ liệu, kiểm tra rò rỉ, phân tích độ nhạy, y văn, báo cáo, slide.  
-  - 202414851: huấn luyện và dò siêu tham số, kiểm thử, SHAP, y văn, báo cáo, slide.  
+  - 202414851: huấn luyện và dò siêu tham số, kiểm thử, SHAP, y văn, báo cáo, slide.   
 - SHA nộp KT2: f1b054504688ed5cb0146596d28a9d1305a81fa3 · Link KT1 trên Drive: [https\://drive.google.com/drive/folders/1MKbuZvSa\_uLzBbvD9zeDFFS84l4qYJWS](https://drive.google.com/drive/folders/1MKbuZvSa_uLzBbvD9zeDFFS84l4qYJWS)
 
 Quy ước: đường dẫn trong bài tính từ thư mục `submissions/ldl_cholesterol_levels_classification_n16/`. Số dòng mã nguồn lấy theo commit f6dac88 (27/12/2026). "Báo cáo" là `report/ldl_cholesterol_levels_classification.md`.
